@@ -122,3 +122,13 @@ Avant la migration complète, décider des six pages de catégories, de leur
 retour depuis une fiche et des URL historiques à maintenir. Le même gabarit
 pourra ensuite recevoir les 71 identifiants du catalogue, en contrôlant les
 alias et la casse. Aucun déploiement couvert par cette phase.
+
+## Phase 4 — Preview Vercel
+
+Le fichier `vercel.json` définit l'installation reproductible (`npm ci`),
+le build (`npm run build`) et la sortie statique (`_site`). Le schéma aide
+à valider la configuration. Node 24.x est fourni par `package.json`.
+Les réglages du projet, le preset Other et les domaines restent gérés dans Vercel.
+La publication de `refonte` est limitée à Preview. La production reste liée
+à `main` et GitHub Pages à `dev`. En cas de problème, corriger sur `refonte`
+et vérifier le SHA du nouveau Preview. Ne pas promouvoir ce Preview.
