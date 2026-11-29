@@ -1,7 +1,7 @@
 // scripts/page-liens.js
 
 // Données des liens utiles
-window.LIENS_UTILES = [
+const usefulLinks = [
   {
     label: "Kandaku's World",
     url: "http://kandaku.free.fr/index.html",
@@ -23,14 +23,16 @@ window.LIENS_UTILES = [
 ];
 
 
+if (typeof module === 'object') module.exports = usefulLinks;
+
 // Construit les cartes de liens dans #linksGrid
-window.renderLiensUtiles = function () {
+if (typeof window !== 'undefined') window.renderLiensUtiles = function () {
   const container = document.getElementById("linksGrid");
   if (!container) return;
 
   container.innerHTML = "";
 
-  (window.LIENS_UTILES || []).forEach((lien) => {
+  usefulLinks.forEach((lien) => {
     const card = document.createElement("article");
     card.className = "link-card";
 

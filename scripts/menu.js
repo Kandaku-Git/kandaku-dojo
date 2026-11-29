@@ -3,16 +3,6 @@
 // Logique et données de navigation pour Kandaku Dojo.
 
 // Définition des entrées du menu
-window.MENUITEMS = [
-  { type: "item", label: "Accueil",       buttonClass: "menu-item", dataSection: "accueil" },
-  { type: "item", label: "Techniques",    buttonClass: "menu-item", dataSection: "techniques-categories" },
-  { type: "item", label: "Vidéos",        buttonClass: "menu-item", dataSection: "videos" },
-  { type: "item", label: "Lexique",       buttonClass: "menu-item", dataSection: "lexique" },
-  { type: "item", label: "Histoires",     buttonClass: "menu-item", dataSection: "histoires" },
-  { type: "item", label: "Liens",         buttonClass: "menu-item", dataSection: "liens" },
-  { type: "item", label: "Tuto du site",  buttonClass: "menu-item", dataSection: "tuto" },
-  { type: "item", label: "Me contacter",  buttonClass: "menu-item", dataSection: "contact" }
-];
 
 /* UTILITAIRES */
 
@@ -188,6 +178,11 @@ function initMenu() {
     btn.addEventListener("click", () => {
       const section = btn.getAttribute("data-section");
       if (!section) return;
+
+      if (section === "liens") {
+        location.assign("/liens/");
+        return;
+      }
 
       // Reset uniquement quand la navigation vient du menu
       resetSectionState(section);
@@ -451,6 +446,19 @@ document.addEventListener("DOMContentLoaded", () => {
     window.renderContactForm();
   }
 
-  // 3. Afficher l’accueil
+  // Passerelle temporaire pour les pages encore présentes dans le OnePage.
+  function openLinkedSection() {
+    const section = window.MENUITEMS.find((item) => item.url === "/" + location.hash)?.dataSection;
+    const button = section && document.querySelector(`.menu-item[data-section="${section}"]`);
+    if (button) button.click();
+  }
   activerSection("accueil");
+  openLinkedSection();
+  window.addEventListener("hashchange", () => {
+    if (location.hash) {
+      openLinkedSection();
+    } else {
+      document.querySelector('.menu-item[data-section="accueil"]')?.click();
+    }
+  });
 });

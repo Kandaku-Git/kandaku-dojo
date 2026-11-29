@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title | escape }} — Kandaku Dojo</title>
+  <meta name="description" content="{{ description | escape }}">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&amp;family=Oswald:wght@400;600&amp;family=Lobster&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/scripts/styles.css">
+  <style>
+    #sideMenu a.menu-item { font-family: Arial, sans-serif; line-height: normal; text-decoration: none; }
+  </style>
+  <noscript><style>
+    #headerMenuButton { display: none; }
+    #sideMenu { position: static; max-width: 100%; width: auto; }
+    .app-layout { display: block; }
+  </style></noscript>
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo-title">
+      <a href="/" class="logo-shotokan" aria-label="Kandaku Dojo — Accueil">
+        <img src="/images/logo2.png" alt="" class="logo-image">
+      </a>
+      <div class="title-block">
+        <h1>Kandaku Dojo</h1>
+        <p class="subtitle">A virtual Shotokan Experience</p>
+      </div>
+    </div>
+    <button class="header-menu-button" id="headerMenuButton" type="button"
+            aria-label="Ouvrir le menu" aria-controls="sideMenu" aria-expanded="true">MENU</button>
+  </header>
+  <div class="app-layout">
+    <nav id="sideMenu" class="side-menu is-visible" aria-label="Navigation principale">
+      <ul class="menu-root" id="menuRoot">
+        {% for item in site.navigation %}
+        <li><a href="{{ item.url | escape }}" class="menu-item{% if item.dataSection == section %} is-active{% endif %}"{% if item.dataSection == section %} aria-current="page"{% endif %}>{{ item.label | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <main class="main-content">{{ content | safe }}</main>
+  </div>
+  <script src="/scripts/navigation-multipage.js"></script>
+  {% for script in pageScripts %}<script defer src="{{ script | escape }}"></script>{% endfor %}
+</body>
+</html>

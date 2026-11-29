@@ -1,0 +1,20 @@
+---
+layout: base.njk
+title: Liens utiles
+description: Trois sites pour découvrir le karaté Shotokan et compléter les ressources de Kandaku Dojo.
+section: liens
+permalink: /liens/index.html
+---
+<section id="section-liens" class="content-section is-active" aria-labelledby="links-title">
+  <h2 id="links-title">Liens utiles</h2>
+  <div class="links-grid" id="linksGrid">
+    {% for link in site.links %}
+    <article class="link-card">
+      <h3>{{ link.label | escape }}</h3>
+      {% if link.comment %}<p class="lexique-definition">{{ link.comment | escape }}</p>{% endif %}
+      <a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer" class="btn-link">Visiter</a>
+      <br>
+    </article>
+    {% endfor %}
+  </div>
+</section>
