@@ -132,3 +132,14 @@ Les réglages du projet, le preset Other et les domaines restent gérés dans Ve
 La publication de `refonte` est limitée à Preview. La production reste liée
 à `main` et GitHub Pages à `dev`. En cas de problème, corriger sur `refonte`
 et vérifier le SHA du nouveau Preview. Ne pas promouvoir ce Preview.
+
+Le premier Preview est prêt sur le SHA publié
+`56bdadfdc39463254d66a7ac11dfd40a8addb983` (déploiement
+`DZaB6BahsRHvtC4LKV5WP88qm7Uf`).
+- Déploiement exact : https://kandaku-dojo-1kyvoyenr-kandakus-projects-83e3035f.vercel.app/
+- Alias de branche : https://kandaku-dojo-git-refonte-kandakus-projects-83e3035f.vercel.app/
+- Protection : redirection 302 anonyme avec `X-Robots-Tag: noindex` sur les deux URL.
+- Build Vercel : 461 fichiers recopiés, quatre pages générées, 71 fiches et 343 images contrôlées. Les six URL attendues sont accessibles en session authentifiée. Une URL inexistante affiche le 404 Vercel.
+- Les 74 images pilotes ont été décodées dans le navigateur. Le statut, le MIME, la taille et l'empreinte de chaque réponse authentifiée restent à vérifier. Les vues desktop, mobile et paysage ont été sondées en émulation. Le retour du sous-diaporama Heisoku Dachi restaure la première image de Tekki Shodan.
+- Les métadescriptions des deux katas héritent d'un double échappement des apostrophes, déjà présent dans le build local. Le texte visible est intact.
+- Les références `main` et `dev`, le déploiement de production et le déploiement GitHub Pages sont préservés. Le commit de compte rendu reste local pour éviter un nouveau Preview.
