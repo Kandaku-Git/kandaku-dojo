@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const pilotRoutes = require("./scripts/techniques-pilotes.js");
 
 module.exports = function (config) {
   const rootDocument = fs.readFileSync("index.html", "utf8");
@@ -13,6 +14,7 @@ module.exports = function (config) {
     "index.html",
     "techniques/Tekki_Shodan/tekkishodan.html",
     "scripts/navigation-multipage.js",
+    "scripts/kplayer-page.js",
     ...[...rootDocument.matchAll(/(?:src|href)="(scripts\/[^"]+)"/g)]
       .map((match) => match[1])
       .filter((file) => file !== "scripts/vocabulaire.js")
@@ -49,6 +51,11 @@ module.exports = function (config) {
   }
 
   const outputs = new Set(["liens/index.html"]);
+  for (const route of Object.values(pilotRoutes)) {
+    const output = `${route.slice(1)}index.html`.toLowerCase();
+    if (outputs.has(output)) throw new Error(`Collision de sortie : ${output}`);
+    outputs.add(output);
+  }
   for (const file of assets) {
     const output = file.toLowerCase();
     if (outputs.has(output)) throw new Error(`Collision de sortie : ${file}`);

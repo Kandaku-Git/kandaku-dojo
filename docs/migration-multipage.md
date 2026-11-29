@@ -51,7 +51,7 @@ Décider ultérieurement si deux valeurs dans localStorage doivent les conserver
 - Référence avant modification capturée dans le navigateur Codex. Pilote comparé sur ordinateur et à 390 px. Contrôles du menu, du clavier, de l'accès direct, du logo et de l'aller-retour avec le OnePage.
 - Fiche Age Empi Uchi ouverte depuis le OnePage généré. Safari iOS et Chrome Android réels restent à qualifier.
 - Les deux 404 locaux de la racine, vocabulaire historique et script Speed Insights hébergé par Vercel, sont antérieurs au pilote. La page historique Tekki Shodan conserve aussi ses anciennes références manquantes.
-- Étape suivante après validation : pilote KPlayer avec Age Empi Uchi, Tekki Shodan et Heian Godan. Les six pages de catégories restent une décision ouverte. Elles peuvent partager un modèle et le catalogue existant, avec un accès en un clic depuis les tuiles. Vérifier le retour et l'état de la catégorie avant de choisir.
+- Le pilote KPlayer est détaillé ci-dessous. Les six pages de catégories restent une décision ouverte. Elles peuvent partager un modèle et le catalogue existant, avec un accès en un clic depuis les tuiles. Vérifier le retour et l'état de la catégorie avant de choisir.
 
 ## Production et retour arrière
 
@@ -66,3 +66,59 @@ En local, consulter la référence avec un clone de lecture au SHA de base.
 
 Le mode hors ligne reste une phase ultérieure. Les identifiants, les scripts
 de fiche et les chemins d'image sont conservés.
+
+## Phase 3 — Pilotes KPlayer
+
+Trois pages sont produites par `src/techniques/fiche.njk`, avec le gabarit commun.
+`techniques-pilotes.js` contient les trois identifiants retenus et dérive leurs URL.
+`techniquePilots.js` lit les libellés existants et extrait un premier paragraphe
+des descriptions littérales simples, sans exécuter de fiche. Age Empi Uchi
+utilise une description générique à cause du HTML ancien de sa description.
+Le contenu affiché par le lecteur reste celui de la fiche d'origine.
+
+`index.html` charge la liste des routes avant le menu du OnePage. Dans
+`menu.js`, le gestionnaire réel du catalogue aiguille les trois identifiants,
+dont l'alias Tate Empi Uchi, vers leurs pages. Toutes les autres fiches
+conservent le parcours OnePage. Le bouton maison des pilotes est un lien
+vers le catalogue à la racine. Les renvois internes utilisent le mécanisme
+existant de sous-diaporama, même quand la cible n'a pas de page multipage.
+
+`kplayer-page.js` monte une instance à partir du conteneur de la fiche.
+`diaporama.js` utilise des chemins à la racine pour les données, les images,
+le lexique et l'illustration de secours. Le retour est un lien natif lorsqu'une
+destination est fournie. Le comportement du bouton maison OnePage est conservé.
+Le build vérifie les collisions des sorties et copie le script d'initialisation.
+
+Référence avant modification : trois fiches capturées à 1280 × 720 et
+390 × 844. Comparaison après build sur les mêmes formats. Age Empi Uchi
+charge 1 GIF, Tekki Shodan 39 GIF et Heian Godan 34 PNG. Contrôles navigateur :
+accès direct, rafraîchissement mobile, retour au catalogue, navigation par
+l'alias, historique arrière et avant, infobulle Coude, renvoi de Tekki Shodan
+vers Heisoku Dachi, pause et avancement clavier sur Heian Godan. Le plein
+écran est le mode visuel CSS du lecteur. Appareils physiques, gestes tactiles
+et reprise d'onglet restent à qualifier. Le navigateur a aussi affiché
+les trois cartes Liens utiles dans un iframe sandboxé sans autorisation
+d'exécuter des scripts. Le bouton MENU est masqué dans ce cas.
+
+La règle Arial et la suppression du soulignement de Liens utiles sont dans
+`src/_includes/base.njk`. Le recours au magasin Windows était limité aux
+processus npm de phase 2 et gardait la validation TLS active. Aucun réglage
+global Git ou npm n'a été changé. L'identité Codex est fournie par commande
+lorsqu'aucune identité Git locale n'est configurée.
+
+L'ancienne URL Tekki Shodan est toujours servie. Son code appelle des scripts
+et des visuels hérités absents de la référence. Une redirection vers la
+nouvelle fiche pourra être décidée après qualification et validation,
+en gardant l'URL historique jusqu'à cette décision.
+
+Les couleurs appliquées au document courant sont réinitialisées lors d'une
+navigation entre documents. Une évolution possible est de lire dans
+localStorage uniquement les deux clés prévues, d'accepter strictement les
+couleurs hexadécimales attendues et d'ignorer une valeur invalide ou une
+exception de stockage. Les identifiants de fiche et les chemins de ressources
+restent déterministes. L'horodatage des scripts de fiche est conservé.
+
+Avant la migration complète, décider des six pages de catégories, de leur
+retour depuis une fiche et des URL historiques à maintenir. Le même gabarit
+pourra ensuite recevoir les 71 identifiants du catalogue, en contrôlant les
+alias et la casse. Aucun déploiement couvert par cette phase.

@@ -183,7 +183,7 @@ class Diaporama {
 
       const script = document.createElement("script");
       script.id = "diaporama-data-script";
-      script.src = `techniques/${techniqueName}/${techniqueName}.js?t=${new Date().getTime()}`;
+      script.src = `/techniques/${techniqueName}/${techniqueName}.js?t=${new Date().getTime()}`;
 
       script.onload = () => {
         if (window.COUNT !== undefined) this.config.nombrePhotos = parseInt(window.COUNT);
@@ -221,7 +221,7 @@ class Diaporama {
 
       // 2. Sinon on charge le script
       const script = document.createElement("script");
-      script.src = "scripts/page-lexique.js"; // <--- CHANGEMENT DE FICHIER
+      script.src = "/scripts/page-lexique.js"; // <--- CHANGEMENT DE FICHIER
       script.onload = () => {
         if (window.LEXIQUE && Array.isArray(window.LEXIQUE)) {
           this.buildVocabularyFromLexique(window.LEXIQUE);
@@ -301,7 +301,7 @@ class Diaporama {
     const { technique, nombrePhotos, extension } = this.config;
     this.config.images = [];
     for (let i = 1; i <= nombrePhotos; i++) {
-      this.config.images.push(`techniques/${technique}/${technique}_${i}${extension}`);
+      this.config.images.push(`/techniques/${technique}/${technique}_${i}${extension}`);
     }
   }
 
@@ -762,7 +762,7 @@ enrichTextWithVocabulary(htmlText) {
         (url, index) => `
         <div class="diaporama-slide" data-index="${index}">
           <div class="diaporama-slide-bg" style="background-image: url('${url}');">
-            <img src="${url}" style="display:none;" onerror="this.parentElement.style.backgroundImage = 'url(images/travaux.png)'; this.closest('.diaporama-slide').classList.add('is-error');">
+            <img src="${url}" style="display:none;" onerror="this.parentElement.style.backgroundImage = 'url(/images/travaux.png)'; this.closest('.diaporama-slide').classList.add('is-error');">
           </div>
           <div class="diaporama-details">
             <div class="diaporama-description-content">
@@ -844,7 +844,7 @@ enrichTextWithVocabulary(htmlText) {
             </svg>
           </button>
 
-          <a href="index.html" class="diaporama-btn" id="diaporama-home" title="Accueil"
+          <a href="${this.config.catalogueUrl || "index.html"}" class="diaporama-btn" id="diaporama-home" title="${this.config.catalogueUrl ? "Retour au catalogue" : "Accueil"}"
              style="text-decoration:none;display:flex;align-items:center;justify-content:center;">
             <svg class="diaporama-icon" viewBox="0 0 24 24">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="#ff0000ff" stroke-width="1.5" stroke-linejoin="round"></path>
@@ -915,7 +915,7 @@ enrichTextWithVocabulary(htmlText) {
     b.back.onclick = () => this.restoreParentDiaporama();
 
     // 🏠 Bouton maison : fermer le diaporama et retourner au menu
-    if (b.home) {
+    if (b.home && !this.config.catalogueUrl) {
       b.home.onclick = (event) => {
         event.preventDefault();
         event.stopPropagation();

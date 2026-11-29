@@ -276,6 +276,10 @@ function initTechniques() {
       event.preventDefault();
       const techniqueName = link.getAttribute("data-technique");
       if (!techniqueName) return;
+      if (Object.hasOwn(techniquePilotRoutes, techniqueName)) {
+        location.assign(techniquePilotRoutes[techniqueName]);
+        return;
+      }
 
       activerSection("techniques");
 
