@@ -77,15 +77,6 @@ function activerSection(sectionName) {
   const targetId = "section-" + sectionName;
   const sections = $all(".content-section");
 
-  // Gestion spécifique du wrapper diaporama techniques
-  if (sectionName !== "techniques") {
-    const wrapper = $("#mon-conteneur-wrapper");
-    if (wrapper) wrapper.classList.remove("is-visible");
-  } else {
-    const wrapper = $("#mon-conteneur-wrapper");
-    if (wrapper) wrapper.classList.add("is-visible");
-  }
-
   sections.forEach((sec) => {
     if (sec.id === targetId) sec.classList.add("is-active");
     else sec.classList.remove("is-active");
@@ -95,15 +86,6 @@ function activerSection(sectionName) {
 /* Reset des états internes (tuiles + contenus) pour une section */
 
 function resetSectionState(sectionName) {
-  // Techniques : catégories + liste
-  if (sectionName === "techniques-categories") {
-    const techTiles = document.querySelectorAll(".tech-category-tile.is-active");
-    techTiles.forEach((t) => t.classList.remove("is-active"));
-
-    const itemsContainer = document.getElementById("techniquesItemsContainer");
-    if (itemsContainer) itemsContainer.innerHTML = "";
-  }
-
   // Vidéos : catégories + grille
   if (sectionName === "videos") {
     const videoTiles = document.querySelectorAll("#section-videos .video-card-tile.is-active");
@@ -156,18 +138,6 @@ function initMenu() {
       (b) => b.getAttribute("data-section") === targetSection
     );
 
-    // Cas particuliers : sous-sections techniques -> bouton "Techniques"
-    if (
-      targetSection.includes("-waza") ||
-      targetSection.includes("dachi") ||
-      targetSection.includes("kata")
-    ) {
-      targetSection = "techniques-categories";
-      targetButton = $all(".menu-item").find((b) =>
-        b.textContent?.trim().startsWith("Techniques")
-      );
-    }
-
     $all(".menu-item").forEach((b) => b.classList.remove("is-active"));
     if (targetButton) targetButton.classList.add("is-active");
   }
@@ -179,8 +149,9 @@ function initMenu() {
       const section = btn.getAttribute("data-section");
       if (!section) return;
 
-      if (section === "liens") {
-        location.assign("/liens/");
+      const target = window.MENUITEMS.find((item) => item.dataSection === section)?.url;
+      if (target && target !== "/" && !target.startsWith("/#")) {
+        location.assign(target);
         return;
       }
 
@@ -244,63 +215,11 @@ function initMenu() {
       const section = el.getAttribute("data-section");
       if (!section) return;
 
-      // Si on clique depuis le contenu vers une autre section que le diaporama plein écran
-      if (section !== "techniques") {
-        const wrapper = $("#mon-conteneur-wrapper");
-        if (wrapper) wrapper.classList.remove("is-visible");
-      }
-
       // Ici on ne fait PAS de resetSectionState pour conserver l’état interne
       activerSection(section);
       setMainButtonActive(section);
     });
   });
-}
-
-/* TECHNIQUES : ouverture diaporama depuis une ligne/tuile */
-
-function initTechniques() {
-  const wrapper = document.getElementById("mon-conteneur-wrapper");
-
-  // 1. On détache tous les anciens listeners
-  const oldLinks = $all("[data-technique]");
-  oldLinks.forEach((link) => {
-    const clone = link.cloneNode(true);
-    link.parentNode.replaceChild(clone, link);
-  });
-
-  // 2. On récupère de nouveau TOUS les éléments data-technique
-  const techniqueLinks = $all("[data-technique]");
-  techniqueLinks.forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      const techniqueName = link.getAttribute("data-technique");
-      if (!techniqueName) return;
-      if (Object.hasOwn(techniquePilotRoutes, techniqueName)) {
-        location.assign(techniquePilotRoutes[techniqueName]);
-        return;
-      }
-
-      activerSection("techniques");
-
-      const sideMenu = document.getElementById("sideMenu");
-      const headerMenuButton = document.getElementById("headerMenuButton");
-
-      if (sideMenu) sideMenu.classList.remove("is-visible");
-      if (headerMenuButton) headerMenuButton.setAttribute("aria-expanded", "false");
-
-      if (wrapper) wrapper.classList.add("is-visible");
-
-      if (typeof window.afficherTechnique === "function") {
-        window.afficherTechnique(techniqueName);
-      }
-    });
-  });
-}
-
-// Placeholder pour une éventuelle version accordéon
-function initTechniquesAccordion() {
-  // Pour évolution future si besoin
 }
 
 /* VÍDEOS : catégories + filtre */
@@ -400,16 +319,7 @@ function initLogoAccueil() {
 
 /* PERSONNALISATION (optionnel) */
 
-function initPersonnalisation() {
-  const colorInputs = $all("[data-css-var]");
-  colorInputs.forEach((input) => {
-    const cssVar = input.getAttribute("data-css-var");
-    if (!cssVar) return;
-    input.addEventListener("input", () => {
-      document.documentElement.style.setProperty(cssVar, input.value);
-    });
-  });
-}
+
 
 /* LANCEMENT GLOBAL */
 
@@ -426,19 +336,11 @@ document.addEventListener("DOMContentLoaded", () => {
     window.renderTutoSection();
   }
 
-  // 2. Rendre les autres sections
-  if (typeof window.renderTechniquesSections === "function") {
-    window.renderTechniquesSections(contentRoot);
-  }
-
   construireMenu();
   initMenu();
-  initTechniques();
-  initTechniquesAccordion();
   initVideos();
   initLexique();
   initLogoAccueil();
-  initPersonnalisation();
 
   if (typeof window.renderHistoryTiles === "function") {
     window.renderHistoryTiles();
@@ -452,6 +354,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Passerelle temporaire pour les pages encore présentes dans le OnePage.
   function openLinkedSection() {
+    if (["#section-techniques-categories", "#section-techniques"].includes(location.hash)) {
+      location.replace("/techniques/");
+      return;
+    }
     const section = window.MENUITEMS.find((item) => item.url === "/" + location.hash)?.dataSection;
     const button = section && document.querySelector(`.menu-item[data-section="${section}"]`);
     if (button) button.click();

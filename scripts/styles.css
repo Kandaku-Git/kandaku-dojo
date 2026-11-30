@@ -2090,3 +2090,19 @@ body:has(#section-accueil.is-active)::before {
   height: 48px !important;  /* même hauteur */
   object-fit: contain;
 }
+
+/* Les tuiles et les lignes techniques sont des liens HTML. */
+.technique-link {
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  line-height: normal;
+}
+
+.technique-category-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.technique-category-heading img { object-fit: contain; }
+.technique-category-heading h2 { margin: 0; }

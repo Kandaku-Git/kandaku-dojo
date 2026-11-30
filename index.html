@@ -1,6 +1,7 @@
 <!DOCTYPE html> <!-- Déclaration du type de document HTML5 -->
 <html lang="fr"> <!-- Langue principale du document : français -->
 <head>
+  <script src="scripts/couleurs.js"></script>
   <meta charset="UTF-8" /> <!-- Encodage UTF-8 pour bien gérer les caractères accentués -->
   <title>Kandaku Dojo - Karaté Shotokan</title> <!-- Titre affiché dans l’onglet du navigateur -->
 
@@ -70,17 +71,6 @@
       >
         <!-- Contenu injecté par page-tuto.js -->
       </section>
-
-      <section
-        id="section-techniques"
-        class="content-section"
-        aria-label="Diaporama Technique"
-      >
-        <div id="mon-conteneur-wrapper" class="diaporama-wrapper"> <!-- Cadre du diaporama (overlay et plein écran) -->
-          <div id="mon-conteneur" class="diaporama-container">
-          </div> <!-- Conteneur dans lequel diaporama.js monte toute l’UI du diaporama -->
-        </div>
-      </section> <!-- Section Techniques : héberge le diaporama des techniques -->
 
       <section
         id="section-videos"
@@ -166,7 +156,7 @@
       >
         <h2>Personnalisation des couleurs</h2> <!-- Titre de la section de personnalisation du thème -->
 
-        <form class="theme-form"> <!-- Formulaire simple pour ajuster les variables CSS du thème -->
+        <form class="theme-form" id="theme-form"> <!-- Formulaire simple pour ajuster les variables CSS du thème -->
           <div class="color-control">
             <label for="colorBg">Fond principal</label> <!-- Libellé de la couleur de fond principale -->
             <input
@@ -186,6 +176,7 @@
               value="#d7263d"
             /> <!-- Input color lié à la variable CSS --color-accent -->
           </div>
+          <button class="btn-link" type="reset">Réinitialiser les couleurs</button>
         </form>
       </section>
 
@@ -200,14 +191,11 @@
       </section>
     </main>
   </div>
-  
+
   <script src="scripts/debug.js"></script> <!-- Outils éventuels de debug pour le développement -->
-  <script src="scripts/diaporama.js"></script> <!-- Logique du diaporama technique (slides, vocabulaire, navigation) -->
   <script src="scripts/fonctions.js"></script> <!-- Fonctions utilitaires réutilisées dans plusieurs modules -->
   <script src="scripts/page-lexique.js"></script> <!-- Construction et rendu de la section Lexique -->
   <script src="scripts/vocabulaire.js"></script> <!-- Données de vocabulaire exploitées par le lexique et le diaporama -->
-  <script src="scripts/techniques-pilotes.js"></script>
-  <script src="scripts/page-techniques.js"></script> <!-- Construction des sections/cartes Techniques -->
   <script src="scripts/page-videos.js"></script> <!-- Construction des catégories et de la grille de vidéos -->
   <script src="scripts/page-histoires.js"></script> <!-- Construction des tuiles et contenus d’histoires -->
   <script src="scripts/page-liens.js"></script> <!-- Construction des cartes de liens utiles -->

@@ -2,23 +2,22 @@
 layout: base.njk
 section: techniques-categories
 pagination:
-  data: techniquePilots
+  data: catalogue.fiches
   size: 1
   alias: fiche
 permalink: "{{ fiche.url }}index.html"
-eleventyComputed:
-  title: "{{ fiche.title }}"
-  description: "{{ fiche.description }}"
 pageScripts:
   - /scripts/diaporama.js
   - /scripts/kplayer-page.js
 ---
-<section id="section-techniques" class="content-section section-techniques is-active" aria-label="{{ fiche.title | escape }}">
-  <div id="mon-conteneur-wrapper" class="diaporama-wrapper is-visible">
-    <div id="mon-conteneur" class="diaporama-container" data-technique-id="{{ fiche.id | escape }}" data-technique-title="{{ fiche.title | escape }}"></div>
+<section id="section-techniques" class="content-section section-techniques is-active" aria-label="{{ fiche.title }}">
+  <div id="mon-conteneur-wrapper" class="diaporama-wrapper">
+    <div id="mon-conteneur" class="diaporama-container" data-technique-id="{{ fiche.id }}" data-categories="{{ fiche.categories | join(',') }}"></div>
   </div>
   <noscript>
+    <h2>{{ fiche.title }}</h2>
+    <p>{{ fiche.description }}</p>
     <p>Activez JavaScript pour utiliser le KPlayer.</p>
-    <a href="/#section-techniques-categories">Retour au catalogue</a>
+    <a href="/techniques/{{ fiche.categories[0] }}/">Retour à la catégorie</a>
   </noscript>
 </section>

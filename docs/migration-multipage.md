@@ -143,3 +143,152 @@ Le premier Preview est prêt sur le SHA publié
 - Les 74 images pilotes ont été décodées dans le navigateur. Le statut, le MIME, la taille et l'empreinte de chaque réponse authentifiée restent à vérifier. Les vues desktop, mobile et paysage ont été sondées en émulation. Le retour du sous-diaporama Heisoku Dachi restaure la première image de Tekki Shodan.
 - Les métadescriptions des deux katas héritent d'un double échappement des apostrophes, déjà présent dans le build local. Le texte visible est intact.
 - Les références `main` et `dev`, le déploiement de production et le déploiement GitHub Pages sont préservés. Le commit de compte rendu reste local pour éviter un nouveau Preview.
+
+## Phase 5 — Catalogue complet
+
+`data/techniques.js` reprend les six catégories, les visuels, les libellés,
+les alias et l'ordre historique. `src/_data/catalogue.js` dérive les routes et
+vérifie les ressources des fiches sans exécuter leurs scripts. Le même jeu de
+données alimente les trois modèles et le contrôle de collision du build.
+Les métadonnées sont échappées une seule fois. Les fiches suivantes utilisent
+la description générique : Age_Empi_Uchi, Uchi_Uke, Hachiji_Dachi, Jiai_No_Gamae.
+
+Le menu et les anciens fragments Techniques pointent sur `/techniques/`.
+Les entrées d'une catégorie utilisent l'URL de la fiche canonique. Pour
+Haishu, Haito et Uraken, la catégorie d'origine est transmise quand elle
+diffère de la catégorie par défaut. Seules les catégories effectivement
+associées à la fiche sont acceptées. Hors contexte, la première catégorie
+dans l'ordre du catalogue est utilisée. Les sous-diaporamas restent dans
+le KPlayer. Le moteur et les scripts de données restent identiques.
+
+Le OnePage à la racine conserve les autres sections et les fragments utiles.
+L'ancien catalogue dynamique et le montage KPlayer du OnePage sont retirés,
+ainsi que la liste des trois pilotes et son adaptateur de données. Les liens
+de catégories et de fiches sont des liens HTML. La redirection 308 d'une seule
+URL dans `vercel.json` préserve le chemin historique de Tekki Shodan sans
+intercepter les fichiers JS ou GIF. Le fichier HTML historique reste intact.
+
+Le menu Couleurs ouvre le formulaire existant. Les deux variables sont
+appliquées tôt, uniquement à partir de valeurs hexadécimales validées. Le
+bouton Réinitialiser efface les préférences. Le stockage est propre à l'origine
+et les valeurs CSS par défaut restent utilisables si le stockage échoue.
+
+### Ajouter une technique
+
+1. Préparer les illustrations dans kDrive et y conserver les brouillons.
+2. Copier uniquement le script approuvé et les images publiables dans
+   `techniques/Nom_Fiche/`, avec le dossier et le script `Nom_Fiche.js`
+   de même casse.
+3. Nommer les images `Nom_Fiche_1.gif` jusqu'à `Nom_Fiche_N.gif`, ou
+   utiliser l'extension commune déclarée dans `window.EXTENSION`.
+   Déclarer `window.COUNT` avec le nombre exact, à partir de 1.
+4. Ajouter le libellé et `dataTechnique: "Nom_Fiche"` à la catégorie
+   voulue dans `data/techniques.js`. Un alias reprend le même identifiant.
+5. Exécuter `npm ci` puis `npm run build`. Le build signale les chemins
+   manquants ou les collisions et génère `_site/techniques/nom-fiche/index.html`.
+   Aucun fichier HTML n'est à saisir à la main.
+6. Exécuter `npm run dev`. Tester catégorie, accès direct, lecteur et
+   bouton maison. Publier uniquement la branche autorisée `refonte`,
+   puis confirmer le SHA et l'état Ready sur Vercel Preview.
+7. En cas de régression, retrouver l'URL du dernier Preview qualifié.
+   Corriger ou annuler le commit sur refonte sans force-push et qualifier
+   le nouveau déploiement. La production reste liée à main.
+
+### Index des routes générées
+
+Les URL relatives ci-dessous sont à ouvrir sur le déploiement exact ou
+sur le serveur local. L'ordre des catégories est celui du catalogue.
+
+- Zuki Waza — `/techniques/zuki-waza/`
+- Empi Waza — `/techniques/empi-waza/`
+- Geri Waza — `/techniques/geri-waza/`
+- Uke Waza — `/techniques/uke-waza/`
+- Kata — `/techniques/kata/`
+- Dachi — `/techniques/dachi/`
+
+| Fiche | URL | Alias du catalogue |
+|---|---|---|
+| Zuki | `/techniques/zuki/` | Age Zuki, Oi Zuki, Tate Zuki, Ura Zuki |
+| Awase Zuki | `/techniques/awase-zuki/` | — |
+| Haishu Uchi | `/techniques/haishu/` | Haishu Uke |
+| Haito Uchi | `/techniques/haito/` | Haito Uke |
+| Kagi Zuki | `/techniques/kagi-zuki/` | Sokumen Gyaku Zuki |
+| Maite Zuki | `/techniques/maite-zuki/` | — |
+| Mawashi Tetsui Uchi | `/techniques/mawashi-tetsui-uchi/` | — |
+| Shuto Uchi | `/techniques/shuto/` | — |
+| Tate Nukite | `/techniques/nukite/` | Ura Nukite |
+| Tate Uraken Uchi | `/techniques/uraken/` | Uraken Uchi, Uraken Uke |
+| Tetsui Uchi | `/techniques/tetsui/` | — |
+| Yama Zuki | `/techniques/yama-zuki/` | — |
+| Age Empi Uchi | `/techniques/age-empi-uchi/` | Tate Empi Uchi |
+| Mae Empi Uchi | `/techniques/mae-empi-uchi/` | — |
+| Ushiro Empi Uchi | `/techniques/ushiro-empi-uchi/` | — |
+| Fumikomi | `/techniques/fumikomi/` | — |
+| Mae Geri | `/techniques/mae-geri/` | Mae Tobi Geri |
+| Mae Hiza Geri | `/techniques/mae-hiza-geri/` | — |
+| Mikazuki Geri | `/techniques/mikazuki-geri/` | — |
+| Ushiro Geri | `/techniques/ushiro-geri/` | — |
+| Yoko Geri | `/techniques/yoko-geri/` | — |
+| Empi Uke | `/techniques/empi-uke/` | — |
+| Gedan Barai | `/techniques/gedan-barai/` | — |
+| Haiwan Sokumen Uke | `/techniques/haiwan-sokumen-uke/` | — |
+| Soto Uke | `/techniques/soto-uke/` | Hasami Uke, Uchi Komi |
+| Jodan Age Uke | `/techniques/jodan-age-uke/` | — |
+| Juji Uke | `/techniques/juji-uke/` | — |
+| Kake Uke | `/techniques/kake-uke/` | — |
+| Kakete Uke | `/techniques/kakete-uke/` | — |
+| Kakiwake Uke | `/techniques/kakiwake-uke/` | — |
+| Kosa Uke | `/techniques/kosa-uke/` | — |
+| Manji Uke | `/techniques/manji-uke/` | — |
+| Morote Uke | `/techniques/morote-uke/` | — |
+| Otoshi Uke | `/techniques/otoshi-uke/` | — |
+| Shuto Uke | `/techniques/shuto-uke/` | — |
+| Sokumen Awase Uke | `/techniques/sokumen-awase-uke/` | — |
+| Sukui Uke | `/techniques/sukui-uke/` | — |
+| Tate Shuto Uke | `/techniques/tate-shuto-uke/` | — |
+| Te Osae Uke | `/techniques/te-osae-uke/` | — |
+| Teisho Kosa Uke | `/techniques/teisho-kosa-uke/` | — |
+| Teisho Uke | `/techniques/teisho/` | — |
+| Uchi Uke | `/techniques/uchi-uke/` | — |
+| Bassai Dai | `/techniques/bassai-dai/` | — |
+| Heian Shodan | `/techniques/heian-shodan/` | — |
+| Heian Nidan | `/techniques/heian-nidan/` | — |
+| Heian Sandan | `/techniques/heian-sandan/` | — |
+| Heian Yondan | `/techniques/heian-yondan/` | — |
+| Heian Godan | `/techniques/heian-godan/` | — |
+| Tekki Shodan | `/techniques/tekki-shodan/` | — |
+| Fudo Dachi | `/techniques/fudo-dachi/` | Sochin Dachi |
+| Hachiji Dachi | `/techniques/hachiji-dachi/` | — |
+| Hangetsu Dachi | `/techniques/hangetsu-dachi/` | — |
+| Heisoku Dachi | `/techniques/heisoku-dachi/` | — |
+| Hiza Gamae | `/techniques/hiza-gamae/` | — |
+| Jiai No Gamae | `/techniques/jiai-no-gamae/` | — |
+| Kake Dachi | `/techniques/kake-dachi/` | Kosa Dachi |
+| Kokutsu Dachi | `/techniques/kokutsu-dachi/` | Kase Kokutsu Dachi |
+| Kata Hiza Dachi | `/techniques/kata-hiza-dachi/` | — |
+| Kiba Dachi | `/techniques/kiba-dachi/` | — |
+| Koshi Gamae | `/techniques/koshi-gamae/` | Soete Koshi Gamae |
+| Morote Koko Gamae | `/techniques/morote-koko-gamae/` | — |
+| Zenkutsu Dachi | `/techniques/zenkutsu-dachi/` | Moto Dachi |
+| Musubi Dachi | `/techniques/musubi-dachi/` | — |
+| Neko Ashi Dachi | `/techniques/neko-ashi-dachi/` | — |
+| Renoji Dachi | `/techniques/renoji-dachi/` | — |
+| Ryo Goshi Gamae | `/techniques/ryo-goshi-gamae/` | — |
+| Ryoken Koshi Gamae | `/techniques/ryoken-koshi-gamae/` | — |
+| Sanchin Dachi | `/techniques/sanchin-dachi/` | — |
+| Teiji Dachi | `/techniques/teiji-dachi/` | — |
+| Tsuru Ashi Dachi | `/techniques/tsuru-ashi-dachi/` | — |
+| Yumi Zuki | `/techniques/yumi-zuki/` | — |
+
+### Qualification locale
+
+Eleventy 3.1.8 et Node 24.21.0 : installation depuis le verrou et build
+réussis. Les 79 pages répondent en HTTP local avec un titre, une description,
+leur structure et leurs liens. L'ordre des anciennes entrées et séparateurs
+est identique. Les 71 scripts et 343 illustrations répondent en HEAD,
+avec vérification du format et du SHA-256 des fichiers produits. Le navigateur
+a monté les 71 lecteurs. Les six retours de catégories, le contexte partagé
+Haishu, l'alias Tate Empi Uchi, l'historique navigateur et le retour de Tekki
+Shodan à l'index 3 ont été testés. Les couleurs persistent à la navigation
+et au rafraîchissement. Les entrées invalides et un stockage indisponible
+ont été testés avec un stockage simulé.

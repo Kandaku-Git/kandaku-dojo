@@ -1,0 +1,26 @@
+---
+layout: base.njk
+section: techniques-categories
+pagination:
+  data: catalogue.categories
+  size: 1
+  alias: category
+permalink: "{{ category.url }}index.html"
+---
+<section class="content-section is-active" aria-labelledby="category-title">
+  <a class="btn-link" href="/techniques/">Toutes les catégories</a>
+  <div class="technique-category-heading">
+    <img src="{{ category.icon }}" alt="" width="48" height="48">
+    <h2 id="category-title">{{ category.title }}</h2>
+  </div>
+  <p class="techniques-intro">{{ category.intro }}</p>
+  <div class="line-list techniques-list-lines">
+    {% for entry in category.entries %}
+    {% if entry.separator %}
+    <div class="tech-line-break" aria-hidden="true"></div>
+    {% else %}
+    <a class="line-metal technique-line technique-link" href="{{ entry.url }}"><span class="line-metal-title">{{ entry.label }}</span></a>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>

@@ -1,14 +1,10 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const pilotRoutes = require("./scripts/techniques-pilotes.js");
+const loadCatalogue = require("./src/_data/catalogue.js");
 
 module.exports = function (config) {
   const rootDocument = fs.readFileSync("index.html", "utf8");
-  const catalogue = fs.readFileSync("scripts/page-techniques.js", "utf8");
-  const ficheIds = new Set(
-    [...catalogue.matchAll(/dataTechnique:\s*"([^"]+)"/g)].map((match) => match[1])
-  );
-  ficheIds.delete("RetourLigne");
+  const catalogue = loadCatalogue();
 
   const assets = new Set([
     "index.html",
@@ -29,30 +25,16 @@ module.exports = function (config) {
   }
 
   let imageCount = 0;
-  for (const id of ficheIds) {
-    const directory = `techniques/${id}`;
-    if (!fs.readdirSync("techniques").includes(id)) {
-      throw new Error(`Dossier de fiche absent ou mauvaise casse : ${directory}`);
-    }
-    const entries = new Set(fs.readdirSync(directory));
-    const script = `${id}.js`;
-    if (!entries.has(script)) throw new Error(`Script de fiche absent : ${directory}/${script}`);
-    const source = fs.readFileSync(`${directory}/${script}`, "utf8");
-    const count = Number(source.match(/^\s*window\.COUNT\s*=\s*[`'"]?(\d+)/m)?.[1]);
-    const extension = source.match(/^\s*window\.EXTENSION\s*=\s*[`'"](\.[a-z0-9]+)[`'"]/mi)?.[1] ?? ".gif";
-    if (!Number.isSafeInteger(count) || count < 1) throw new Error(`COUNT invalide : ${script}`);
-    assets.add(`${directory}/${script}`);
-    for (let index = 1; index <= count; index++) {
-      const image = `${id}_${index}${extension}`;
-      if (!entries.has(image)) throw new Error(`Image absente ou mauvaise casse : ${directory}/${image}`);
-      assets.add(`${directory}/${image}`);
-      imageCount++;
-    }
+  for (const fiche of catalogue.fiches) {
+    assets.add(fiche.script);
+    for (const image of fiche.images) assets.add(image);
+    imageCount += fiche.images.length;
   }
+  assets.add("scripts/diaporama.js");
 
-  const outputs = new Set(["liens/index.html"]);
-  for (const route of Object.values(pilotRoutes)) {
-    const output = `${route.slice(1)}index.html`.toLowerCase();
+  const outputs = new Set(["liens/index.html", "techniques/index.html"]);
+  for (const {url} of [...catalogue.categories, ...catalogue.fiches]) {
+    const output = `${url.slice(1)}index.html`.toLowerCase();
     if (outputs.has(output)) throw new Error(`Collision de sortie : ${output}`);
     outputs.add(output);
   }
@@ -62,6 +44,6 @@ module.exports = function (config) {
     outputs.add(output);
     config.addPassthroughCopy(file);
   }
-  console.log(`Catalogue vérifié : ${ficheIds.size} fiches, ${imageCount} images.`);
+  console.log(`Catalogue vérifié : ${catalogue.fiches.length} fiches, ${imageCount} images.`);
   return { dir: { input: "src", output: "_site" } };
 };

@@ -22,7 +22,7 @@ npm ci
 npm run dev
 ```
 
-Ouvrir l’adresse affichée par Eleventy, puis `/liens/`. `npm run build` génère
+Ouvrir l’adresse affichée par Eleventy, puis `/techniques/` ou `/liens/`. `npm run build` génère
 le site dans `_site/`. Le OnePage reste à la racine pendant le pilote.
 Voir [le dossier de migration](docs/migration-multipage.md) pour la référence,
 les contrôles et les conditions de publication.
