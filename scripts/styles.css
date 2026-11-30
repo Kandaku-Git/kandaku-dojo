@@ -2098,6 +2098,11 @@ body:has(#section-accueil.is-active)::before {
   line-height: normal;
 }
 
+/* Les boutons historiques d’Histoires utilisent la police de contrôle Firefox sous Windows. */
+@supports (-moz-appearance: none) {
+  .history-tile.technique-link { font-family: Tahoma, Arial, sans-serif; }
+}
+
 .line-metal[hidden] { display: none; }
 .theme-dialog {
   width: min(34rem, calc(100% - 2rem));

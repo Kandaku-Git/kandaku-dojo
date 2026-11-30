@@ -397,3 +397,11 @@ Le commit fonctionnel publié est 7bbab3d4920a09c90fda5afd9aad3b07e95a261d. Le d
 - Firefox en automation a journalisé des alertes génériques Image corrupt or truncated sans URL, avec 343 images de largeur intrinsèque positive et aucun écart d’empreinte sur les fichiers. Aucun lien avec un fichier précis n’a été établi.
 
 Ce compte rendu est consigné par un commit documentaire local après la qualification. Le SHA GitHub et le SHA déployé restent celui du candidat fonctionnel déjà qualifié.
+
+## Phase 6.1 — Navigation des Histoires
+
+Les trois routes Histoires partagent le fragment `src/_includes/histoires-navigation.njk` et les données de `src/_data/histoires.js`. Le titre, la consigne corrigée et les deux liens sont toujours affichés. Sur la liste, les deux tuiles restent neutres. Dans un article, sa tuile reprend le style historique `is-active` et annonce `aria-current="page"`. L’article suit les tuiles. Le bouton « Retour aux histoires » est retiré. Les contenus et illustrations ne changent pas.
+
+Le fragment réutilise la grille, les espacements, les bordures et les couleurs historiques. Les liens Histoires reprennent la police de contrôle Windows sous Firefox via Tahoma. La règle est limitée à ces tuiles. Les liens restent de véritables ancres et l’historique suit les trois URL indépendantes.
+
+Qualification locale : 87 pages générées et servies, trois grilles contrôlées et articles identiques. Firefox 161 a mesuré les mêmes dimensions que le OnePage de production à 1280, 768 et 390 px, avec un écart entre les tuiles de 16 px. Accès direct, rafraîchissement, précédent, suivant et persistance des couleurs vérifiés. Les trois parcours Histoires ont été cliqués dans Chromium avec JavaScript désactivé. L’accueil, le catalogue, les vidéos, le lexique, le tutoriel et le contact ont été sondés.

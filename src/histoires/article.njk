@@ -7,9 +7,8 @@ pagination:
   alias: article
 permalink: "{{ article.url }}index.html"
 ---
-<section id="section-histoires" class="content-section is-active" aria-labelledby="article-title">
-  <h2>Histoires</h2>
-  <a class="btn-link" href="/histoires/">Retour aux histoires</a>
+<section id="section-histoires" class="content-section is-active" aria-labelledby="histoires-title">
+  {% include "histoires-navigation.njk" %}
   <article id="historyContent" class="history-content-card" aria-labelledby="article-title">
     <h3 id="article-title">{{ article.title }}</h3>
     {{ article.html | safe }}

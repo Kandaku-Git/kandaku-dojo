@@ -1,0 +1,10 @@
+<h2 id="histoires-title">Histoires</h2>
+<p>Cliquez sur un titre pour afficher l'histoire correspondante</p>
+<div class="history-tiles">
+  {% for item in histoires %}
+  <a class="technique-card history-tile card-history technique-link{% if article and item.url == article.url %} is-active{% endif %}"
+     href="{{ item.url }}"{% if article and item.url == article.url %} aria-current="page"{% endif %}>
+    <div><h3 class="card-title">{{ item.title }}</h3></div>
+  </a>
+  {% endfor %}
+</div>
