@@ -1,0 +1,17 @@
+---
+layout: base.njk
+section: histoires
+pagination:
+  data: histoires
+  size: 1
+  alias: article
+permalink: "{{ article.url }}index.html"
+---
+<section id="section-histoires" class="content-section is-active" aria-labelledby="article-title">
+  <h2>Histoires</h2>
+  <a class="btn-link" href="/histoires/">Retour aux histoires</a>
+  <article id="historyContent" class="history-content-card" aria-labelledby="article-title">
+    <h3 id="article-title">{{ article.title }}</h3>
+    {{ article.html | safe }}
+  </article>
+</section>

@@ -3,17 +3,19 @@ const path = require("node:path");
 const loadCatalogue = require("./src/_data/catalogue.js");
 
 module.exports = function (config) {
-  const rootDocument = fs.readFileSync("index.html", "utf8");
   const catalogue = loadCatalogue();
 
   const assets = new Set([
-    "index.html",
-    "techniques/Tekki_Shodan/tekkishodan.html",
+    "scripts/styles.css",
+    "scripts/couleurs.js",
     "scripts/navigation-multipage.js",
     "scripts/kplayer-page.js",
-    ...[...rootDocument.matchAll(/(?:src|href)="(scripts\/[^"]+)"/g)]
-      .map((match) => match[1])
-      .filter((file) => file !== "scripts/vocabulaire.js")
+    "scripts/diaporama.js",
+    "scripts/lexique.js",
+    "scripts/page-lexique.js",
+    "scripts/page-videos.js",
+    "scripts/page-tuto.js",
+    "scripts/page-contact.js"
   ]);
 
   // The image tree is reserved for site artwork. Work files and legacy pages
@@ -30,10 +32,10 @@ module.exports = function (config) {
     for (const image of fiche.images) assets.add(image);
     imageCount += fiche.images.length;
   }
-  assets.add("scripts/diaporama.js");
 
-  const outputs = new Set(["liens/index.html", "techniques/index.html"]);
-  for (const {url} of [...catalogue.categories, ...catalogue.fiches]) {
+  const outputs = new Set(["index.html", "liens/index.html", "techniques/index.html",
+    "videos/index.html", "lexique/index.html", "histoires/index.html", "tutoriel/index.html", "contact/index.html"]);
+  for (const {url} of [...catalogue.categories, ...catalogue.fiches, ...require("./src/_data/histoires.js")]) {
     const output = `${url.slice(1)}index.html`.toLowerCase();
     if (outputs.has(output)) throw new Error(`Collision de sortie : ${output}`);
     outputs.add(output);

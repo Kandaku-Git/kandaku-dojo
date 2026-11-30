@@ -1,0 +1,29 @@
+---
+layout: base.njk
+section: lexique
+title: Lexique de termes japonais
+description: Le lexique de termes japonais du karaté Shotokan, partagé avec les infobulles du KPlayer.
+pageScripts:
+  - /scripts/page-lexique.js
+---
+<section id="section-lexique" class="content-section is-active" aria-labelledby="lexique-title">
+  <h2 id="lexique-title">Lexique de termes japonais</h2>
+  <div class="lexique-search" hidden>
+    <label for="lexiqueSearch">Rechercher un terme :</label>
+    <input type="text" id="lexiqueSearch" placeholder="Rechercher un terme…">
+  </div>
+  <div id="lexiqueListe" class="lexique-list">
+    <div class="line-list lexique-list-lines">
+      {% for entry in lexique %}
+      {% if entry.term == "RetourLigne" %}
+      <div class="tech-line-break" aria-hidden="true"></div>
+      {% else %}
+      <div class="line-metal lexique-line technique-link">
+        <span class="line-metal-title">{{ entry.term }}</span>
+        {% if entry.def %}<span class="line-metal-def">{{ entry.def }}</span>{% endif %}
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

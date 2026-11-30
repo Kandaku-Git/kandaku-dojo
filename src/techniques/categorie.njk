@@ -7,13 +7,8 @@ pagination:
   alias: category
 permalink: "{{ category.url }}index.html"
 ---
-<section class="content-section is-active" aria-labelledby="category-title">
-  <a class="btn-link" href="/techniques/">Toutes les catégories</a>
-  <div class="technique-category-heading">
-    <img src="{{ category.icon }}" alt="" width="48" height="48">
-    <h2 id="category-title">{{ category.title }}</h2>
-  </div>
-  <p class="techniques-intro">{{ category.intro }}</p>
+<section id="section-techniques-categories" class="content-section is-active" aria-labelledby="catalogue-title">
+  {% include "techniques-categories.njk" %}
   <div class="line-list techniques-list-lines">
     {% for entry in category.entries %}
     {% if entry.separator %}

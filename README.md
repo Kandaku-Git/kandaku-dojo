@@ -22,7 +22,8 @@ npm ci
 npm run dev
 ```
 
-Ouvrir l’adresse affichée par Eleventy, puis `/techniques/` ou `/liens/`. `npm run build` génère
-le site dans `_site/`. Le OnePage reste à la racine pendant le pilote.
-Voir [le dossier de migration](docs/migration-multipage.md) pour la référence,
-les contrôles et les conditions de publication.
+Ouvrir l’adresse affichée par Eleventy. Le site multipage génère 87 pages dans _site.
+Le catalogue commence à /techniques/. Les vidéos, le lexique, les histoires, les liens utiles, le tutoriel et le contact ont leurs propres routes.
+
+Le dépôt conserve les illustrations et les données de fiches d’origine. Pour éviter les fichiers résiduels d’une ancienne sortie, effectuer le build dans un dossier de sortie neuf.
+Voir [le dossier de migration](docs/migration-multipage.md) pour les sources éditoriales, les anciennes adresses, les tests et la publication limitée à refonte.

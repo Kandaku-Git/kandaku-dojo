@@ -22,45 +22,4 @@ const usefulLinks = [
   },
 ];
 
-
-if (typeof module === 'object') module.exports = usefulLinks;
-
-// Construit les cartes de liens dans #linksGrid
-if (typeof window !== 'undefined') window.renderLiensUtiles = function () {
-  const container = document.getElementById("linksGrid");
-  if (!container) return;
-
-  container.innerHTML = "";
-
-  usefulLinks.forEach((lien) => {
-    const card = document.createElement("article");
-    card.className = "link-card";
-
-    const h3 = document.createElement("h3");
-    h3.textContent = lien.label;
-    card.appendChild(h3);
-
-    // Commentaire sous le titre (même police que définitions du lexique via une classe CSS)
-    if (lien.comment) {
-      const p = document.createElement("p");
-      p.className = "lexique-definition"; // adapte si ta classe est différente
-      p.textContent = lien.comment;
-      card.appendChild(p);
-    }
-
-    const a = document.createElement("a");
-    a.href = lien.url;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.className = "btn-link";
-    a.textContent = "Visiter";
-
-    card.appendChild(a);
-
-    // Saut de ligne supplémentaire après le bouton
-    const br = document.createElement("br");
-    card.appendChild(br);
-
-    container.appendChild(card);
-  });
-};
+module.exports = usefulLinks;

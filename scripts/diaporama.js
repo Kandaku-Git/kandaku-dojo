@@ -207,7 +207,7 @@ class Diaporama {
    * et le parse vers this.state.vocabulary.
    */
   /**
-   * Charge le lexique global (scripts/page-lexique.js) si nécessaire
+   * Charge le lexique global (scripts/lexique.js) si nécessaire
    * et le convertit pour le diaporama.
    */
   loadVocabulary() {
@@ -221,7 +221,7 @@ class Diaporama {
 
       // 2. Sinon on charge le script
       const script = document.createElement("script");
-      script.src = "/scripts/page-lexique.js"; // <--- CHANGEMENT DE FICHIER
+      script.src = "/scripts/lexique.js";
       script.onload = () => {
         if (window.LEXIQUE && Array.isArray(window.LEXIQUE)) {
           this.buildVocabularyFromLexique(window.LEXIQUE);
@@ -229,7 +229,7 @@ class Diaporama {
         resolve();
       };
       script.onerror = () => {
-        console.warn("Impossible de charger scripts/page-lexique.js");
+        console.warn("Impossible de charger scripts/lexique.js");
         resolve();
       };
       document.body.appendChild(script);
@@ -844,7 +844,7 @@ enrichTextWithVocabulary(htmlText) {
             </svg>
           </button>
 
-          <a href="${this.config.catalogueUrl || "index.html"}" class="diaporama-btn" id="diaporama-home" title="${this.config.catalogueUrl ? "Retour au catalogue" : "Accueil"}"
+          <a href="${this.config.catalogueUrl || "/techniques/"}" class="diaporama-btn" id="diaporama-home" title="Retour au catalogue"
              style="text-decoration:none;display:flex;align-items:center;justify-content:center;">
             <svg class="diaporama-icon" viewBox="0 0 24 24">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="#ff0000ff" stroke-width="1.5" stroke-linejoin="round"></path>
@@ -913,43 +913,6 @@ enrichTextWithVocabulary(htmlText) {
     b.play.onclick = () => this.togglePlay();
     b.eye.onclick = () => this.handleEyeClick();
     b.back.onclick = () => this.restoreParentDiaporama();
-
-    // 🏠 Bouton maison : fermer le diaporama et retourner au menu
-    if (b.home && !this.config.catalogueUrl) {
-      b.home.onclick = (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-
-        this.isClosing = true;
-
-        const wrapper = document.getElementById("mon-conteneur-wrapper");
-        if (wrapper) {
-          wrapper.classList.remove("is-visible");
-        }
-
-        if (document.fullscreenElement || document.webkitFullscreenElement) {
-          (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
-        }
-
-        const container = this.container || document.getElementById("mon-conteneur");
-        if (container) {
-          container.innerHTML = "";
-        }
-
-        this.stopAutoSlide();
-
-        if (window.diaporamaInstance && typeof window.diaporamaInstance.destroy === "function") {
-          try { window.diaporamaInstance.destroy(); } catch (e) {}
-          window.diaporamaInstance = null;
-        }
-
-        if (typeof window.activerSection === "function") {
-          window.activerSection("techniques-categories");
-        }
-
-        return false;
-      };
-    }
 
     // Clics dans la zone de titre (vocabulaire & liens)
     this.dom.titleZone.addEventListener("click", (e) => {

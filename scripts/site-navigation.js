@@ -1,14 +1,11 @@
-const siteNavigation = [
-  { type: "item", label: "Accueil",       buttonClass: "menu-item", dataSection: "accueil", url: "/" },
-  { type: "item", label: "Techniques",    buttonClass: "menu-item", dataSection: "techniques-categories", url: "/techniques/" },
-  { type: "item", label: "Vidéos",        buttonClass: "menu-item", dataSection: "videos", url: "/#section-videos" },
-  { type: "item", label: "Lexique",       buttonClass: "menu-item", dataSection: "lexique", url: "/#section-lexique" },
-  { type: "item", label: "Histoires",     buttonClass: "menu-item", dataSection: "histoires", url: "/#section-histoires" },
-  { type: "item", label: "Liens",         buttonClass: "menu-item", dataSection: "liens", url: "/liens/" },
-  { type: "item", label: "Tuto du site",  buttonClass: "menu-item", dataSection: "tuto", url: "/#section-tuto" },
-  { type: "item", label: "Couleurs", buttonClass: "menu-item", dataSection: "interface-personnalisation", url: "/#section-interface-personnalisation" },
-  { type: "item", label: "Me contacter",  buttonClass: "menu-item", dataSection: "contact", url: "/#section-contact" }
+module.exports = [
+  { label: "Accueil", dataSection: "accueil", url: "/" },
+  { label: "Techniques", dataSection: "techniques-categories", url: "/techniques/", legacy: "#section-techniques-categories #section-techniques" },
+  { label: "Vidéos", dataSection: "videos", url: "/videos/", legacy: "#section-videos" },
+  { label: "Lexique", dataSection: "lexique", url: "/lexique/", legacy: "#section-lexique" },
+  { label: "Histoires", dataSection: "histoires", url: "/histoires/", legacy: "#section-histoires" },
+  { label: "Liens", dataSection: "liens", url: "/liens/" },
+  { label: "Tuto du site", dataSection: "tuto", url: "/tutoriel/", legacy: "#section-tuto" },
+  { label: "Couleurs", action: "colors" },
+  { label: "Me contacter", dataSection: "contact", url: "/contact/", legacy: "#section-contact" }
 ];
-
-if (typeof module === 'object') module.exports = siteNavigation;
-else window.MENUITEMS = siteNavigation;

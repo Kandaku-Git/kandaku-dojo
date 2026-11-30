@@ -1,0 +1,17 @@
+---
+layout: base.njk
+section: histoires
+title: Histoires
+description: Deux articles sur Gichin Funakoshi et sur les katas et techniques du Shotokan.
+---
+<section id="section-histoires" class="content-section is-active" aria-labelledby="histoires-title">
+  <h2 id="histoires-title">Histoires</h2>
+  <p>Cliquez sur un titre pour afficher l'histoire correspondante</p>
+  <div class="history-tiles">
+    {% for item in histoires %}
+    <a class="technique-card history-tile card-history technique-link" href="{{ item.url }}">
+      <div><h3 class="card-title">{{ item.title }}</h3></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>

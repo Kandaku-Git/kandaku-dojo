@@ -1,13 +1,14 @@
 # Migration multipage
 
-## Références
+## Références actuelles
 
-- GitHub : `Kandaku-Git/kandaku-dojo`.
-- Base de `refonte` et production : `116508e02f195a4ec2ef3d0ebffee7a7cdc8dfe2`.
-- `dev` : `d07e5005045a5526d4874152d15f44fc8c2ab88d`.
-- Arbre commun : `ba9cb894844ab0bb9bf2cbfab225f618d2351794`.
-- Retour arrière Vercel : `2gvsQFB4NEBVa3HdkJm3W5hBboyW`.
-- Production : https://dojo.kandaku.com/. Développement public : https://dev.dojo.kandaku.com/ via GitHub Pages sur `dev`. Le futur Preview Vercel de `refonte` nécessitera un accord de publication.
+- Dépôt GitHub : Kandaku-Git/kandaku-dojo.
+- Base historique de refonte : 116508e02f195a4ec2ef3d0ebffee7a7cdc8dfe2.
+- main en production : 904d4beb9f50457085b0a5dde0483c022e8ea5ba, Vercel Dgdpp84dyLPv5FqiMnSNatXkAP8i.
+- dev sur GitHub Pages : b753c8508c32527620991a14bdbe8aaf2c65c6f1, déploiement 8176654749.
+- Arbre commun main/dev : cbf71ce750849a46f19b0e09be5ee031ba682dd3.
+- Preview de référence de phase 5 : 6V6cocT4zrBPbrio2zpspc5mibNf sur 6f68d2812681d9db704ad731721b1e10355abfe9.
+- Les références des phases antérieures ci-dessous sont historiques.
 
 Le clone est dans `C:\workspace\kandaku-dojo`, hors kDrive. Le dossier kDrive
 reste la réserve des variantes, archives et illustrations en cours.
@@ -317,3 +318,66 @@ d'une fiche ont été contrôlés en local.
 Main, dev, les deux DNS, le déploiement de production, GitHub Pages et
 l'inventaire kDrive sont préservés. Ce compte rendu reste local pour
 éviter un nouveau déploiement purement documentaire.
+
+## Phase 6 — Site multipage complet
+
+### Référentiel et publication
+
+La migration part du compte rendu local `e325183933d4e9d556cde5bb0b55f0165bc070fa`, enfant direct du Preview de phase 5 `6f68d2812681d9db704ad731721b1e10355abfe9`. Le SHA long de refonte locale indiqué dans le prompt était une transcription erronée. Le commit vérifié contient uniquement le compte rendu attendu.
+
+La production reste liée à `main`, au SHA `904d4beb9f50457085b0a5dde0483c022e8ea5ba`, et GitHub Pages à `dev`, au SHA `b753c8508c32527620991a14bdbe8aaf2c65c6f1`. Leur arbre commun est `cbf71ce750849a46f19b0e09be5ee031ba682dd3`. Vercel Production reste sur `Dgdpp84dyLPv5FqiMnSNatXkAP8i` et GitHub Pages sur `8176654749`.
+
+Qualifier le build local avec Node 24, `npm ci`, puis `npm run build`. En présence d'une ancienne sortie, utiliser un dossier neuf, par exemple `npm run build -- --output=sortie-controle` dans un emplacement temporaire hors du dépôt. Eleventy ne retire pas les anciennes copies d'un dossier déjà peuplé. Le Preview Vercel est construit dans un espace neuf et gagne à être contrôlé sur son URL exacte. Publier exclusivement `refonte` par push normal, vérifier le SHA et l'état Ready et garder la protection du Preview. Pour revenir en arrière sur refonte, retrouver le Preview exact de phase 5 et annuler le commit de migration par revert sur refonte si un nouveau build de branche est nécessaire.
+
+### Routes, données et montée des pages
+
+Le build produit 87 pages HTML et recopie 452 fichiers. Les 79 pages déjà générées conservent leurs routes. Huit routes s'y ajoutent : `/`, `/videos/`, `/lexique/`, `/histoires/`, `/histoires/gichin-funakoshi/`, `/histoires/katas-et-techniques-du-shotokan/`, `/tutoriel/` et `/contact/`. L'index de la phase 5 ci-dessus donne les 71 URL de fiches et les six catégories.
+
+Le gabarit `src/_includes/base.njk` génère les métadonnées, l'en-tête, les liens actifs, le menu et l'action Couleurs. La navigation native, le logo et les retours utilisent l'historique normal du navigateur. Les scripts spécifiques sont déclarés dans le front matter des pages. L'accueil contient son seul contenu éditorial. Le formulaire de couleurs est une boîte de dialogue commune, avec les mêmes champs, valeurs par défaut, validation, réinitialisation et clé `kandaku-dojo:couleurs`. Elle fonctionne sur toute l'origine. Sans JavaScript, les liens du menu restent visibles et les contenus statiques restent disponibles.
+
+Les catégories et le catalogue génèrent les six tuiles depuis `data/techniques.js` et l'inclusion `src/_includes/techniques-categories.njk`. La catégorie courante est signalée par `is-active` et `aria-current="page"`. L'en-tête spécifique et le bouton Toutes les catégories sont retirés. Les lignes et séparateurs suivent immédiatement la grille, sur les mêmes routes. Les fiches multilistes utilisent toujours le paramètre de catégorie validé par le montage KPlayer.
+
+Les vidéos présentent 11 liens YouTube natifs, avec ouverture dans un autre onglet et filtres Kata, Kumite et Karaté Contact lorsque JavaScript est actif. Ajouter ou modifier une vidéo dans `src/_data/videos.js` en préservant la clé de catégorie et l'ordre, puis contrôler le filtre correspondant. Sans JavaScript, la liste complète est disponible.
+
+Pour le lexique, modifier le terme ou la définition dans `scripts/lexique.js`. Cette source de 1 271 entrées, séparateurs compris, expose le tableau à Node et à `window.LEXIQUE` pour les infobulles. Eleventy génère la liste et le navigateur filtre son HTML sans recréer les entrées. Après une modification, contrôler la recherche à partir du terme et de la définition puis l'infobulle dans une fiche qui l'utilise.
+
+Pour ajouter un article historique après validation éditoriale, ajouter à `src/_data/histoires.js` son titre, sa description, son URL unique et son contenu HTML. Les articles génèrent leur page depuis `src/histoires/article.njk`. Le modèle de liste les référence automatiquement. Les deux articles existants ont conservé leur texte et leurs illustrations. Seuls les chemins d'image sont devenus absolus.
+
+Le tutoriel conserve les sept raccourcis et les captures existantes. Les liens d'ancre natifs remplacent le défilement programmé du OnePage et rétablissent le raccourci Vocabulaire, auparavant orthographié `data-tuto-targer`. Le zoom fonctionne par clic ou clavier. `tuto-menu.png` montre le menu antérieur et `tuto-home.png` illustre une commande dont la destination a changé. Les autres captures restent utilisables. Le petit écran d'aide `section-interface-tutoriel`, absent du menu et des liens actifs, est remplacé par le tutoriel principal.
+
+Le formulaire statique de contact préserve les champs, le message facultatif, la case humaine obligatoire et le sujet dynamique. Le paramètre public Web3Forms et la destination sont identiques à la référence. Le bouton est rendu disponible après branchement de la validation, puis désactivé pendant une soumission. Le succès renvoie vers `/`. Une simulation de succès, échec et erreur réseau s'exécute dans le navigateur de test et n'est pas distribuée avec le site. La réception réelle des messages n'a pas été testée.
+
+### Anciennes adresses
+
+L'ancienne URL `/techniques/Tekki_Shodan/tekkishodan.html` reste redirigée par Vercel vers `/techniques/tekki-shodan/`. Le fichier historique reste au dépôt comme référence mais ne figure plus dans la sortie. Un serveur statique local seul ne met pas en œuvre la règle Vercel. Les fichiers de données et les GIF Tekki restent accessibles à leurs chemins exacts.
+
+Les fragments depuis la racine `#section-techniques-categories`, `#section-techniques`, `#section-videos`, `#section-lexique`, `#section-histoires`, `#section-tuto` et `#section-contact` sont repris via les liens déclarés dans le menu. `#section-interface-personnalisation` ouvre la boîte de couleurs. Un fragment inconnu ne déclenche rien. Les ancres propres au tutoriel utilisent des vrais liens. Les routes inexistantes retournent 404.
+
+### Inventaire des changements
+
+| Fichier | Avant et après | Risque contrôlé |
+|---|---|---|
+| `src/index.njk` | L'accueil injecté devient HTML généré, avec les mêmes textes et image, deux liens natifs et le filigrane existant. | Contenu accessible sans JavaScript, parcours Tuto et Contact. |
+| `src/videos/index.njk`, `src/_data/videos.js`, `scripts/page-videos.js` | Les données sortent du script DOM. Le gabarit crée les 11 liens et le script filtre les éléments existants. | Ordre et destinations préservés, trois filtres et état actif. |
+| `src/lexique/index.njk`, `src/_data/lexique.js`, `scripts/lexique.js`, `scripts/page-lexique.js` | Le tableau du script de rendu devient la source commune. La page est générée et la recherche filtre le HTML. | Égalité de toutes les entrées, recherche et infobulles. |
+| `src/histoires/index.njk`, `src/histoires/article.njk`, `src/_data/histoires.js` | Les deux articles injectés deviennent des pages directes, avec métadonnées et lien de retour. | Textes et HTML littéral contrôlés, chemins des images et titres. |
+| `src/tutoriel/index.njk`, `scripts/page-tuto.js` | Le HTML quitte le moteur de rendu OnePage. Seul le zoom reste en JS. | Ancres, zoom, clavier, retour en haut, textes de navigation actualisés. |
+| `src/contact/index.njk`, `scripts/page-contact.js` | Le formulaire construit en JS devient HTML statique. La logique d'envoi reste spécifique à la page. | Champs, erreurs, double envoi, contrat Web3Forms et redirection après succès. |
+| `src/techniques/index.njk`, `src/techniques/categorie.njk`, `src/_includes/techniques-categories.njk` | La grille est extraite et partagée avec les six catégories. La catégorie active réutilise le style historique. | Six liens et six retours Maison, contexte Haishu, séparateurs, responsive. |
+| `src/_includes/base.njk`, `src/_data/site.js`, `scripts/site-navigation.js`, `scripts/navigation-multipage.js` | Le menu provisoire par fragments laisse place aux liens, à l'action Couleurs et à la compatibilité des fragments historiques. Speed Insights reste limité à l'accueil hébergé par Vercel. | Navigation, clavier, métadonnées, préférence d'origine, défaut sans JS. |
+| `scripts/page-liens.js` | Les données Liens utiles restent utilisées à la compilation. Le rendu OnePage devenu inutilisé est supprimé. | Les trois cartes et destinations restent disponibles. |
+| `scripts/diaporama.js` | Charge la source lexique commune et conserve le retour HTML du multipage. Le gestionnaire Maison du OnePage disparaît. | 71 montages, trois pilotes, sous-diaporama et retour à l'index. |
+| `scripts/styles.css` | Retire le style de l'ancien en-tête des catégories. Ajoute les styles de masquage, de la boîte Couleurs et la règle isolée du paysage court. | Seuil à 768 px, 844 × 390, affichages portrait et ordinateur, pas de changement des tuiles historiques. |
+| `eleventy.config.js` | Remplace la copie fondée sur l'ancien index par une liste explicite de scripts et vérifie aussi les nouvelles routes. | 87 pages, 452 copies, 414 ressources de fiches, absence de sorties obsolètes. |
+| `index.html`, `scripts/menu.js`, `scripts/fonctions.js`, `scripts/debug.js`, `scripts/page-accueil.js`, `scripts/page-histoires.js` | Suppression des six fichiers OnePage après transfert du contenu et contrôle des dépendances. | Aucun script supprimé chargé, accueil Eleventy, aucun démarrage OnePage actif. |
+| `AGENTS.md`, `README.md`, `docs/migration-multipage.md` | Mise à jour des instructions et des références. | Publication limitée à refonte, sources éditoriales et procédure de retour arrière documentées. |
+
+Aucun changement de dépendance, de fichier de fiche ou d'illustration. Git peut afficher le transfert du lexique ou des articles en renommage selon le seuil de détection. Le mode hors ligne, l'optimisation du logo et des images volumineuses, et la mise en production restent hors périmètre.
+
+### Qualification locale
+
+- Node 24.21.0 et Eleventy 3.1.8. Installation reproductible et build dans une sortie neuve. 87 pages HTTP, 1 739 références internes vérifiées, 33 ressources directement référencées. Les 343 images et 71 scripts de fiches correspondent à la référence et à la sortie servie, avec type MIME, signature et SHA-256.
+- Firefox 161 a monté 71 lecteurs et relevé 343 images avec dimensions intrinsèques positives. Trois pilotes et six catégories ont été rejoués, dont le retour de Fumikomi dans Tekki Shodan et le contexte Uke Waza de Haishu. Le passage 769 → 768 → 767 px et le retour ont été vérifiés sans rechargement. Chromium a couvert les mêmes paliers, le clavier et douze routes sans JavaScript.
+- Comparaison directe des tuiles avec le OnePage de production. À 390 px, dimensions mesurées 173 × 120 px et écart de 12 px dans Firefox sur les deux versions. À 1280 px, largeur 191 px et écart 16 px. La hauteur du lien est 221 px contre 222 px pour l'ancien bouton dans ce navigateur. Les couleurs, l'ordre, les titres et les descriptions concordent. Les six tuiles passent sans débordement horizontal à 390 px dans Chromium.
+- Défaut paysage reproduit à 844 × 390 dans Firefox. Avant la règle, les commandes se terminaient à y=438. Le `min-height: 40vh` de la zone d'image empêchait le flex de réserver assez d'espace. En paysage court au-dessus de 768 px, seul le minimum du slider est ramené à zéro. Les commandes se terminent à y=361, avec image de hauteur 78 px. Chromium conserve y=390 et une zone d'image de 137 px. Portrait et ordinateur inchangés.
+- Succès, échec, réseau indisponible, champs obligatoires, adresse invalide, clavier, mobile et retour accueil simulés. Aucun appel Web3Forms n'est parti. Les polices et scripts externes sans rapport avec le parcours ont été isolés dans les profils automatisés.

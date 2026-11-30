@@ -4,15 +4,6 @@ section: techniques-categories
 title: Techniques fondamentales
 description: Le catalogue des techniques et katas de karaté Shotokan de Kandaku Dojo.
 ---
-<section class="content-section is-active" aria-labelledby="catalogue-title">
-  <h2 id="catalogue-title">Techniques fondamentales</h2>
-  <p>Cliquez sur une catégorie pour afficher les techniques correspondantes.</p>
-  <div class="techniques-categories-grid">
-    {% for category in catalogue.categories %}
-    <a class="technique-card tech-category-tile technique-link" href="{{ category.url }}">
-      <div class="card-icon"><img src="{{ category.icon }}" alt="" loading="lazy" class="card-icon-image"></div>
-      <div><h3 class="card-title">{{ category.title }}</h3><p class="card-description">{{ category.description }}</p></div>
-    </a>
-    {% endfor %}
-  </div>
+<section id="section-techniques-categories" class="content-section is-active" aria-labelledby="catalogue-title">
+  {% include "techniques-categories.njk" %}
 </section>
