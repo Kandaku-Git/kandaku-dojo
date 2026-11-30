@@ -381,3 +381,19 @@ Aucun changement de dépendance, de fichier de fiche ou d'illustration. Git peut
 - Comparaison directe des tuiles avec le OnePage de production. À 390 px, dimensions mesurées 173 × 120 px et écart de 12 px dans Firefox sur les deux versions. À 1280 px, largeur 191 px et écart 16 px. La hauteur du lien est 221 px contre 222 px pour l'ancien bouton dans ce navigateur. Les couleurs, l'ordre, les titres et les descriptions concordent. Les six tuiles passent sans débordement horizontal à 390 px dans Chromium.
 - Défaut paysage reproduit à 844 × 390 dans Firefox. Avant la règle, les commandes se terminaient à y=438. Le `min-height: 40vh` de la zone d'image empêchait le flex de réserver assez d'espace. En paysage court au-dessus de 768 px, seul le minimum du slider est ramené à zéro. Les commandes se terminent à y=361, avec image de hauteur 78 px. Chromium conserve y=390 et une zone d'image de 137 px. Portrait et ordinateur inchangés.
 - Succès, échec, réseau indisponible, champs obligatoires, adresse invalide, clavier, mobile et retour accueil simulés. Aucun appel Web3Forms n'est parti. Les polices et scripts externes sans rapport avec le parcours ont été isolés dans les profils automatisés.
+
+### Qualification du Preview de phase 6
+
+Le commit fonctionnel publié est 7bbab3d4920a09c90fda5afd9aad3b07e95a261d. Le déploiement Preview 7ZPfizYpHXQ9j27r4rtxBWiVFyfd est Ready sur refonte.
+
+- URL exacte : https://kandaku-dojo-47bjk1zgf-kandakus-projects-83e3035f.vercel.app/
+- Alias de branche : https://kandaku-dojo-git-refonte-kandakus-projects-83e3035f.vercel.app/
+- Le build Linux a généré 87 pages et recopié 452 fichiers sous Eleventy 3.1.8. Les deux avertissements npm concernent le paramètre d’environnement cache-dir.
+- L’accès anonyme reste protégé par une redirection 302 et X-Robots-Tag: noindex. L’alias authentifié rend le nouvel accueil et huit liens de menu.
+- Les 87 pages ont été ouvertes en session authentifiée. Les 71 montages et les dimensions intrinsèques des 343 illustrations ont été vérifiés. Les 71 scripts ont été observés sur leurs fiches.
+- Le navigateur a confirmé le filtre Kumite, la recherche du lexique, les articles, le zoom et les ancres du tutoriel, le retour Maison, le retour de Fumikomi à l’index parent et la persistance puis la réinitialisation des couleurs.
+- L’ancienne URL Tekki Shodan atteint la fiche canonique et une route inconnue affiche 404 NOT_FOUND. Les réponses HTTP authentifiées brutes des 414 fichiers et les en-têtes authentifiés de la redirection restent à contrôler. La vérification locale couvre les empreintes des 414 fichiers.
+- Le formulaire distant a été ouvert et ses commandes sont accessibles. Les soumissions simulées ont été qualifiées localement. Aucun envoi réel, ni essai sur appareil physique.
+- Firefox en automation a journalisé des alertes génériques Image corrupt or truncated sans URL, avec 343 images de largeur intrinsèque positive et aucun écart d’empreinte sur les fichiers. Aucun lien avec un fichier précis n’a été établi.
+
+Ce compte rendu est consigné par un commit documentaire local après la qualification. Le SHA GitHub et le SHA déployé restent celui du candidat fonctionnel déjà qualifié.
