@@ -1,0 +1,407 @@
+# Migration multipage
+
+## Références actuelles
+
+- Dépôt GitHub : Kandaku-Git/kandaku-dojo.
+- Base historique de refonte : 116508e02f195a4ec2ef3d0ebffee7a7cdc8dfe2.
+- main en production : 904d4beb9f50457085b0a5dde0483c022e8ea5ba, Vercel Dgdpp84dyLPv5FqiMnSNatXkAP8i.
+- dev sur GitHub Pages : b753c8508c32527620991a14bdbe8aaf2c65c6f1, déploiement 8176654749.
+- Arbre commun main/dev : cbf71ce750849a46f19b0e09be5ee031ba682dd3.
+- Preview de référence de phase 5 : 6V6cocT4zrBPbrio2zpspc5mibNf sur 6f68d2812681d9db704ad731721b1e10355abfe9.
+- Les références des phases antérieures ci-dessous sont historiques.
+
+Le clone est dans `C:\workspace\kandaku-dojo`, hors kDrive. Le dossier kDrive
+reste la réserve des variantes, archives et illustrations en cours.
+
+## Procédure locale
+
+Le clone a été créé avec `git clone https://github.com/Kandaku-Git/kandaku-dojo.git C:\workspace\kandaku-dojo`,
+puis `git switch -c refonte 116508e02f195a4ec2ef3d0ebffee7a7cdc8dfe2` dans le clone.
+`git status --short --branch`, `git rev-parse HEAD` et `git ls-remote` vérifient
+respectivement l'état local, la base et les têtes distantes.
+
+Avec Node.js 24 : `npm ci`, `npm run dev`, puis ouvrir `/liens/` sur le port
+indiqué. `npm run build` compile dans `_site/`. Ne versionner ni `_site` ni
+`node_modules`. Si npm ne reconnaît pas la chaîne TLS sur Windows alors que
+l'autorité est dans le magasin système, `NODE_OPTIONS=--use-system-ca` peut
+être défini pour la session en gardant la vérification TLS active.
+
+## Pilote
+
+Eleventy 3.1.8 est l'unique dépendance directe. Nunjucks génère `/liens/`.
+Le gabarit reprend l'en-tête et les classes du site, avec un vrai lien d'accueil,
+des métadonnées par page et un script limité au menu. Les liens utiles et les
+entrées du menu partagent les données existantes avec le OnePage.
+
+Le build copie l'entrée OnePage, ses scripts, les visuels web de `images/`,
+les scripts et séquences issus des identifiants du catalogue et l'ancienne
+page Tekki Shodan. Le contrôle du nombre d'images et de la casse échoue
+explicitement si une fiche est incomplète. Les fichiers de travail kDrive
+et les fichiers auxiliaires Windows restent hors de la sortie.
+
+Le menu racine ouvre `/liens/`. Les autres entrées du gabarit pointent
+temporairement sur les fragments reconnus par le menu racine. Supprimer
+cette passerelle lorsque les routes correspondantes existent. Les couleurs
+personnalisées ne persistent pas à travers un rechargement de document.
+Décider ultérieurement si deux valeurs dans localStorage doivent les conserver.
+
+## Qualification et suite
+
+- Installation reproductible avec npm ci et build local sous Node 24.21.0.
+- Le build résout 71 fiches et 343 images et conserve l'URL historique de Tekki Shodan.
+- Référence avant modification capturée dans le navigateur Codex. Pilote comparé sur ordinateur et à 390 px. Contrôles du menu, du clavier, de l'accès direct, du logo et de l'aller-retour avec le OnePage.
+- Fiche Age Empi Uchi ouverte depuis le OnePage généré. Safari iOS et Chrome Android réels restent à qualifier.
+- Les deux 404 locaux de la racine, vocabulaire historique et script Speed Insights hébergé par Vercel, sont antérieurs au pilote. La page historique Tekki Shodan conserve aussi ses anciennes références manquantes.
+- Le pilote KPlayer est détaillé ci-dessous. Les six pages de catégories restent une décision ouverte. Elles peuvent partager un modèle et le catalogue existant, avec un accès en un clic depuis les tuiles. Vérifier le retour et l'état de la catégorie avant de choisir.
+
+## Production et retour arrière
+
+Pour un futur Preview, proposer dans `refonte` une configuration Vercel
+versionnée avec `npm ci`, `npm run build`, sortie `_site` et Node 24.x via
+`engines`. Vérifier l'accès protégé sur l'URL Preview et un éventuel en-tête
+`X-Robots-Tag: noindex` avant diffusion. Les paramètres globaux et les domaines
+ne font pas partie du pilote. La production continue de pointer sur le
+déploiement de référence. Après une publication future approuvée, le retour
+consisterait à réactiver ce déploiement et à vérifier le domaine public.
+En local, consulter la référence avec un clone de lecture au SHA de base.
+
+Le mode hors ligne reste une phase ultérieure. Les identifiants, les scripts
+de fiche et les chemins d'image sont conservés.
+
+## Phase 3 — Pilotes KPlayer
+
+Trois pages sont produites par `src/techniques/fiche.njk`, avec le gabarit commun.
+`techniques-pilotes.js` contient les trois identifiants retenus et dérive leurs URL.
+`techniquePilots.js` lit les libellés existants et extrait un premier paragraphe
+des descriptions littérales simples, sans exécuter de fiche. Age Empi Uchi
+utilise une description générique à cause du HTML ancien de sa description.
+Le contenu affiché par le lecteur reste celui de la fiche d'origine.
+
+`index.html` charge la liste des routes avant le menu du OnePage. Dans
+`menu.js`, le gestionnaire réel du catalogue aiguille les trois identifiants,
+dont l'alias Tate Empi Uchi, vers leurs pages. Toutes les autres fiches
+conservent le parcours OnePage. Le bouton maison des pilotes est un lien
+vers le catalogue à la racine. Les renvois internes utilisent le mécanisme
+existant de sous-diaporama, même quand la cible n'a pas de page multipage.
+
+`kplayer-page.js` monte une instance à partir du conteneur de la fiche.
+`diaporama.js` utilise des chemins à la racine pour les données, les images,
+le lexique et l'illustration de secours. Le retour est un lien natif lorsqu'une
+destination est fournie. Le comportement du bouton maison OnePage est conservé.
+Le build vérifie les collisions des sorties et copie le script d'initialisation.
+
+Référence avant modification : trois fiches capturées à 1280 × 720 et
+390 × 844. Comparaison après build sur les mêmes formats. Age Empi Uchi
+charge 1 GIF, Tekki Shodan 39 GIF et Heian Godan 34 PNG. Contrôles navigateur :
+accès direct, rafraîchissement mobile, retour au catalogue, navigation par
+l'alias, historique arrière et avant, infobulle Coude, renvoi de Tekki Shodan
+vers Heisoku Dachi, pause et avancement clavier sur Heian Godan. Le plein
+écran est le mode visuel CSS du lecteur. Appareils physiques, gestes tactiles
+et reprise d'onglet restent à qualifier. Le navigateur a aussi affiché
+les trois cartes Liens utiles dans un iframe sandboxé sans autorisation
+d'exécuter des scripts. Le bouton MENU est masqué dans ce cas.
+
+La règle Arial et la suppression du soulignement de Liens utiles sont dans
+`src/_includes/base.njk`. Le recours au magasin Windows était limité aux
+processus npm de phase 2 et gardait la validation TLS active. Aucun réglage
+global Git ou npm n'a été changé. L'identité Codex est fournie par commande
+lorsqu'aucune identité Git locale n'est configurée.
+
+L'ancienne URL Tekki Shodan est toujours servie. Son code appelle des scripts
+et des visuels hérités absents de la référence. Une redirection vers la
+nouvelle fiche pourra être décidée après qualification et validation,
+en gardant l'URL historique jusqu'à cette décision.
+
+Les couleurs appliquées au document courant sont réinitialisées lors d'une
+navigation entre documents. Une évolution possible est de lire dans
+localStorage uniquement les deux clés prévues, d'accepter strictement les
+couleurs hexadécimales attendues et d'ignorer une valeur invalide ou une
+exception de stockage. Les identifiants de fiche et les chemins de ressources
+restent déterministes. L'horodatage des scripts de fiche est conservé.
+
+Avant la migration complète, décider des six pages de catégories, de leur
+retour depuis une fiche et des URL historiques à maintenir. Le même gabarit
+pourra ensuite recevoir les 71 identifiants du catalogue, en contrôlant les
+alias et la casse. Aucun déploiement couvert par cette phase.
+
+## Phase 4 — Preview Vercel
+
+Le fichier `vercel.json` définit l'installation reproductible (`npm ci`),
+le build (`npm run build`) et la sortie statique (`_site`). Le schéma aide
+à valider la configuration. Node 24.x est fourni par `package.json`.
+Les réglages du projet, le preset Other et les domaines restent gérés dans Vercel.
+La publication de `refonte` est limitée à Preview. La production reste liée
+à `main` et GitHub Pages à `dev`. En cas de problème, corriger sur `refonte`
+et vérifier le SHA du nouveau Preview. Ne pas promouvoir ce Preview.
+
+Le premier Preview est prêt sur le SHA publié
+`56bdadfdc39463254d66a7ac11dfd40a8addb983` (déploiement
+`DZaB6BahsRHvtC4LKV5WP88qm7Uf`).
+- Déploiement exact : https://kandaku-dojo-1kyvoyenr-kandakus-projects-83e3035f.vercel.app/
+- Alias de branche : https://kandaku-dojo-git-refonte-kandakus-projects-83e3035f.vercel.app/
+- Protection : redirection 302 anonyme avec `X-Robots-Tag: noindex` sur les deux URL.
+- Build Vercel : 461 fichiers recopiés, quatre pages générées, 71 fiches et 343 images contrôlées. Les six URL attendues sont accessibles en session authentifiée. Une URL inexistante affiche le 404 Vercel.
+- Les 74 images pilotes ont été décodées dans le navigateur. Le statut, le MIME, la taille et l'empreinte de chaque réponse authentifiée restent à vérifier. Les vues desktop, mobile et paysage ont été sondées en émulation. Le retour du sous-diaporama Heisoku Dachi restaure la première image de Tekki Shodan.
+- Les métadescriptions des deux katas héritent d'un double échappement des apostrophes, déjà présent dans le build local. Le texte visible est intact.
+- Les références `main` et `dev`, le déploiement de production et le déploiement GitHub Pages sont préservés. Le commit de compte rendu reste local pour éviter un nouveau Preview.
+
+## Phase 5 — Catalogue complet
+
+`data/techniques.js` reprend les six catégories, les visuels, les libellés,
+les alias et l'ordre historique. `src/_data/catalogue.js` dérive les routes et
+vérifie les ressources des fiches sans exécuter leurs scripts. Le même jeu de
+données alimente les trois modèles et le contrôle de collision du build.
+Les métadonnées sont échappées une seule fois. Les fiches suivantes utilisent
+la description générique : Age_Empi_Uchi, Uchi_Uke, Hachiji_Dachi, Jiai_No_Gamae.
+
+Le menu et les anciens fragments Techniques pointent sur `/techniques/`.
+Les entrées d'une catégorie utilisent l'URL de la fiche canonique. Pour
+Haishu, Haito et Uraken, la catégorie d'origine est transmise quand elle
+diffère de la catégorie par défaut. Seules les catégories effectivement
+associées à la fiche sont acceptées. Hors contexte, la première catégorie
+dans l'ordre du catalogue est utilisée. Les sous-diaporamas restent dans
+le KPlayer. Le moteur et les scripts de données restent identiques.
+
+Le OnePage à la racine conserve les autres sections et les fragments utiles.
+L'ancien catalogue dynamique et le montage KPlayer du OnePage sont retirés,
+ainsi que la liste des trois pilotes et son adaptateur de données. Les liens
+de catégories et de fiches sont des liens HTML. La redirection 308 d'une seule
+URL dans `vercel.json` préserve le chemin historique de Tekki Shodan sans
+intercepter les fichiers JS ou GIF. Le fichier HTML historique reste intact.
+
+Le menu Couleurs ouvre le formulaire existant. Les deux variables sont
+appliquées tôt, uniquement à partir de valeurs hexadécimales validées. Le
+bouton Réinitialiser efface les préférences. Le stockage est propre à l'origine
+et les valeurs CSS par défaut restent utilisables si le stockage échoue.
+
+### Ajouter une technique
+
+1. Préparer les illustrations dans kDrive et y conserver les brouillons.
+2. Copier uniquement le script approuvé et les images publiables dans
+   `techniques/Nom_Fiche/`, avec le dossier et le script `Nom_Fiche.js`
+   de même casse.
+3. Nommer les images `Nom_Fiche_1.gif` jusqu'à `Nom_Fiche_N.gif`, ou
+   utiliser l'extension commune déclarée dans `window.EXTENSION`.
+   Déclarer `window.COUNT` avec le nombre exact, à partir de 1.
+4. Ajouter le libellé et `dataTechnique: "Nom_Fiche"` à la catégorie
+   voulue dans `data/techniques.js`. Un alias reprend le même identifiant.
+5. Exécuter `npm ci` puis `npm run build`. Le build signale les chemins
+   manquants ou les collisions et génère `_site/techniques/nom-fiche/index.html`.
+   Aucun fichier HTML n'est à saisir à la main.
+6. Exécuter `npm run dev`. Tester catégorie, accès direct, lecteur et
+   bouton maison. Publier uniquement la branche autorisée `refonte`,
+   puis confirmer le SHA et l'état Ready sur Vercel Preview.
+7. En cas de régression, retrouver l'URL du dernier Preview qualifié.
+   Corriger ou annuler le commit sur refonte sans force-push et qualifier
+   le nouveau déploiement. La production reste liée à main.
+
+### Index des routes générées
+
+Les URL relatives ci-dessous sont à ouvrir sur le déploiement exact ou
+sur le serveur local. L'ordre des catégories est celui du catalogue.
+
+- Zuki Waza — `/techniques/zuki-waza/`
+- Empi Waza — `/techniques/empi-waza/`
+- Geri Waza — `/techniques/geri-waza/`
+- Uke Waza — `/techniques/uke-waza/`
+- Kata — `/techniques/kata/`
+- Dachi — `/techniques/dachi/`
+
+| Fiche | URL | Alias du catalogue |
+|---|---|---|
+| Zuki | `/techniques/zuki/` | Age Zuki, Oi Zuki, Tate Zuki, Ura Zuki |
+| Awase Zuki | `/techniques/awase-zuki/` | — |
+| Haishu Uchi | `/techniques/haishu/` | Haishu Uke |
+| Haito Uchi | `/techniques/haito/` | Haito Uke |
+| Kagi Zuki | `/techniques/kagi-zuki/` | Sokumen Gyaku Zuki |
+| Maite Zuki | `/techniques/maite-zuki/` | — |
+| Mawashi Tetsui Uchi | `/techniques/mawashi-tetsui-uchi/` | — |
+| Shuto Uchi | `/techniques/shuto/` | — |
+| Tate Nukite | `/techniques/nukite/` | Ura Nukite |
+| Tate Uraken Uchi | `/techniques/uraken/` | Uraken Uchi, Uraken Uke |
+| Tetsui Uchi | `/techniques/tetsui/` | — |
+| Yama Zuki | `/techniques/yama-zuki/` | — |
+| Age Empi Uchi | `/techniques/age-empi-uchi/` | Tate Empi Uchi |
+| Mae Empi Uchi | `/techniques/mae-empi-uchi/` | — |
+| Ushiro Empi Uchi | `/techniques/ushiro-empi-uchi/` | — |
+| Fumikomi | `/techniques/fumikomi/` | — |
+| Mae Geri | `/techniques/mae-geri/` | Mae Tobi Geri |
+| Mae Hiza Geri | `/techniques/mae-hiza-geri/` | — |
+| Mikazuki Geri | `/techniques/mikazuki-geri/` | — |
+| Ushiro Geri | `/techniques/ushiro-geri/` | — |
+| Yoko Geri | `/techniques/yoko-geri/` | — |
+| Empi Uke | `/techniques/empi-uke/` | — |
+| Gedan Barai | `/techniques/gedan-barai/` | — |
+| Haiwan Sokumen Uke | `/techniques/haiwan-sokumen-uke/` | — |
+| Soto Uke | `/techniques/soto-uke/` | Hasami Uke, Uchi Komi |
+| Jodan Age Uke | `/techniques/jodan-age-uke/` | — |
+| Juji Uke | `/techniques/juji-uke/` | — |
+| Kake Uke | `/techniques/kake-uke/` | — |
+| Kakete Uke | `/techniques/kakete-uke/` | — |
+| Kakiwake Uke | `/techniques/kakiwake-uke/` | — |
+| Kosa Uke | `/techniques/kosa-uke/` | — |
+| Manji Uke | `/techniques/manji-uke/` | — |
+| Morote Uke | `/techniques/morote-uke/` | — |
+| Otoshi Uke | `/techniques/otoshi-uke/` | — |
+| Shuto Uke | `/techniques/shuto-uke/` | — |
+| Sokumen Awase Uke | `/techniques/sokumen-awase-uke/` | — |
+| Sukui Uke | `/techniques/sukui-uke/` | — |
+| Tate Shuto Uke | `/techniques/tate-shuto-uke/` | — |
+| Te Osae Uke | `/techniques/te-osae-uke/` | — |
+| Teisho Kosa Uke | `/techniques/teisho-kosa-uke/` | — |
+| Teisho Uke | `/techniques/teisho/` | — |
+| Uchi Uke | `/techniques/uchi-uke/` | — |
+| Bassai Dai | `/techniques/bassai-dai/` | — |
+| Heian Shodan | `/techniques/heian-shodan/` | — |
+| Heian Nidan | `/techniques/heian-nidan/` | — |
+| Heian Sandan | `/techniques/heian-sandan/` | — |
+| Heian Yondan | `/techniques/heian-yondan/` | — |
+| Heian Godan | `/techniques/heian-godan/` | — |
+| Tekki Shodan | `/techniques/tekki-shodan/` | — |
+| Fudo Dachi | `/techniques/fudo-dachi/` | Sochin Dachi |
+| Hachiji Dachi | `/techniques/hachiji-dachi/` | — |
+| Hangetsu Dachi | `/techniques/hangetsu-dachi/` | — |
+| Heisoku Dachi | `/techniques/heisoku-dachi/` | — |
+| Hiza Gamae | `/techniques/hiza-gamae/` | — |
+| Jiai No Gamae | `/techniques/jiai-no-gamae/` | — |
+| Kake Dachi | `/techniques/kake-dachi/` | Kosa Dachi |
+| Kokutsu Dachi | `/techniques/kokutsu-dachi/` | Kase Kokutsu Dachi |
+| Kata Hiza Dachi | `/techniques/kata-hiza-dachi/` | — |
+| Kiba Dachi | `/techniques/kiba-dachi/` | — |
+| Koshi Gamae | `/techniques/koshi-gamae/` | Soete Koshi Gamae |
+| Morote Koko Gamae | `/techniques/morote-koko-gamae/` | — |
+| Zenkutsu Dachi | `/techniques/zenkutsu-dachi/` | Moto Dachi |
+| Musubi Dachi | `/techniques/musubi-dachi/` | — |
+| Neko Ashi Dachi | `/techniques/neko-ashi-dachi/` | — |
+| Renoji Dachi | `/techniques/renoji-dachi/` | — |
+| Ryo Goshi Gamae | `/techniques/ryo-goshi-gamae/` | — |
+| Ryoken Koshi Gamae | `/techniques/ryoken-koshi-gamae/` | — |
+| Sanchin Dachi | `/techniques/sanchin-dachi/` | — |
+| Teiji Dachi | `/techniques/teiji-dachi/` | — |
+| Tsuru Ashi Dachi | `/techniques/tsuru-ashi-dachi/` | — |
+| Yumi Zuki | `/techniques/yumi-zuki/` | — |
+
+### Qualification locale
+
+Eleventy 3.1.8 et Node 24.21.0 : installation depuis le verrou et build
+réussis. Les 79 pages répondent en HTTP local avec un titre, une description,
+leur structure et leurs liens. L'ordre des anciennes entrées et séparateurs
+est identique. Les 71 scripts et 343 illustrations répondent en HEAD,
+avec vérification du format et du SHA-256 des fichiers produits. Le navigateur
+a monté les 71 lecteurs. Les six retours de catégories, le contexte partagé
+Haishu, l'alias Tate Empi Uchi, l'historique navigateur et le retour de Tekki
+Shodan à l'index 3 ont été testés. Les couleurs persistent à la navigation
+et au rafraîchissement. Les entrées invalides et un stockage indisponible
+ont été testés avec un stockage simulé.
+
+### Qualification Vercel
+
+Le SHA `6f68d2812681d9db704ad731721b1e10355abfe9` est déployé en Preview
+(`6V6cocT4zrBPbrio2zpspc5mibNf`). Le build Linux a généré 79 pages et
+recopié 460 fichiers. L'URL exacte est
+https://kandaku-dojo-2d33bdtsk-kandakus-projects-83e3035f.vercel.app/
+et l'alias de branche est
+https://kandaku-dojo-git-refonte-kandakus-projects-83e3035f.vercel.app/.
+
+Les 79 pages ont été ouvertes en session authentifiée et les 71 lecteurs
+ont monté leurs séquences. Les 343 images ont été décodées. Les réponses
+brutes authentifiées et leurs empreintes restent à contrôler. L'accès
+anonyme est protégé (302 et noindex). Le navigateur a suivi l'ancienne
+URL Tekki Shodan vers la nouvelle fiche. Le statut brut et Location ne sont
+pas visibles derrière l'authentification. Une URL absente affiche le 404.
+Le retour depuis Fumikomi dans Tekki Shodan restaure l'index 3 sur Preview.
+Le contexte partagé, l'alias Tate Empi Uchi, Liens utiles et le changement
+puis la réinitialisation des couleurs ont été vérifiés. Sans JavaScript,
+le catalogue, les six catégories, Liens utiles et le retour statique
+d'une fiche ont été contrôlés en local.
+
+Main, dev, les deux DNS, le déploiement de production, GitHub Pages et
+l'inventaire kDrive sont préservés. Ce compte rendu reste local pour
+éviter un nouveau déploiement purement documentaire.
+
+## Phase 6 — Site multipage complet
+
+### Référentiel et publication
+
+La migration part du compte rendu local `e325183933d4e9d556cde5bb0b55f0165bc070fa`, enfant direct du Preview de phase 5 `6f68d2812681d9db704ad731721b1e10355abfe9`. Le SHA long de refonte locale indiqué dans le prompt était une transcription erronée. Le commit vérifié contient uniquement le compte rendu attendu.
+
+La production reste liée à `main`, au SHA `904d4beb9f50457085b0a5dde0483c022e8ea5ba`, et GitHub Pages à `dev`, au SHA `b753c8508c32527620991a14bdbe8aaf2c65c6f1`. Leur arbre commun est `cbf71ce750849a46f19b0e09be5ee031ba682dd3`. Vercel Production reste sur `Dgdpp84dyLPv5FqiMnSNatXkAP8i` et GitHub Pages sur `8176654749`.
+
+Qualifier le build local avec Node 24, `npm ci`, puis `npm run build`. En présence d'une ancienne sortie, utiliser un dossier neuf, par exemple `npm run build -- --output=sortie-controle` dans un emplacement temporaire hors du dépôt. Eleventy ne retire pas les anciennes copies d'un dossier déjà peuplé. Le Preview Vercel est construit dans un espace neuf et gagne à être contrôlé sur son URL exacte. Publier exclusivement `refonte` par push normal, vérifier le SHA et l'état Ready et garder la protection du Preview. Pour revenir en arrière sur refonte, retrouver le Preview exact de phase 5 et annuler le commit de migration par revert sur refonte si un nouveau build de branche est nécessaire.
+
+### Routes, données et montée des pages
+
+Le build produit 87 pages HTML et recopie 452 fichiers. Les 79 pages déjà générées conservent leurs routes. Huit routes s'y ajoutent : `/`, `/videos/`, `/lexique/`, `/histoires/`, `/histoires/gichin-funakoshi/`, `/histoires/katas-et-techniques-du-shotokan/`, `/tutoriel/` et `/contact/`. L'index de la phase 5 ci-dessus donne les 71 URL de fiches et les six catégories.
+
+Le gabarit `src/_includes/base.njk` génère les métadonnées, l'en-tête, les liens actifs, le menu et l'action Couleurs. La navigation native, le logo et les retours utilisent l'historique normal du navigateur. Les scripts spécifiques sont déclarés dans le front matter des pages. L'accueil contient son seul contenu éditorial. Le formulaire de couleurs est une boîte de dialogue commune, avec les mêmes champs, valeurs par défaut, validation, réinitialisation et clé `kandaku-dojo:couleurs`. Elle fonctionne sur toute l'origine. Sans JavaScript, les liens du menu restent visibles et les contenus statiques restent disponibles.
+
+Les catégories et le catalogue génèrent les six tuiles depuis `data/techniques.js` et l'inclusion `src/_includes/techniques-categories.njk`. La catégorie courante est signalée par `is-active` et `aria-current="page"`. L'en-tête spécifique et le bouton Toutes les catégories sont retirés. Les lignes et séparateurs suivent immédiatement la grille, sur les mêmes routes. Les fiches multilistes utilisent toujours le paramètre de catégorie validé par le montage KPlayer.
+
+Les vidéos présentent 11 liens YouTube natifs, avec ouverture dans un autre onglet et filtres Kata, Kumite et Karaté Contact lorsque JavaScript est actif. Ajouter ou modifier une vidéo dans `src/_data/videos.js` en préservant la clé de catégorie et l'ordre, puis contrôler le filtre correspondant. Sans JavaScript, la liste complète est disponible.
+
+Pour le lexique, modifier le terme ou la définition dans `scripts/lexique.js`. Cette source de 1 271 entrées, séparateurs compris, expose le tableau à Node et à `window.LEXIQUE` pour les infobulles. Eleventy génère la liste et le navigateur filtre son HTML sans recréer les entrées. Après une modification, contrôler la recherche à partir du terme et de la définition puis l'infobulle dans une fiche qui l'utilise.
+
+Pour ajouter un article historique après validation éditoriale, ajouter à `src/_data/histoires.js` son titre, sa description, son URL unique et son contenu HTML. Les articles génèrent leur page depuis `src/histoires/article.njk`. Le modèle de liste les référence automatiquement. Les deux articles existants ont conservé leur texte et leurs illustrations. Seuls les chemins d'image sont devenus absolus.
+
+Le tutoriel conserve les sept raccourcis et les captures existantes. Les liens d'ancre natifs remplacent le défilement programmé du OnePage et rétablissent le raccourci Vocabulaire, auparavant orthographié `data-tuto-targer`. Le zoom fonctionne par clic ou clavier. `tuto-menu.png` montre le menu antérieur et `tuto-home.png` illustre une commande dont la destination a changé. Les autres captures restent utilisables. Le petit écran d'aide `section-interface-tutoriel`, absent du menu et des liens actifs, est remplacé par le tutoriel principal.
+
+Le formulaire statique de contact préserve les champs, le message facultatif, la case humaine obligatoire et le sujet dynamique. Le paramètre public Web3Forms et la destination sont identiques à la référence. Le bouton est rendu disponible après branchement de la validation, puis désactivé pendant une soumission. Le succès renvoie vers `/`. Une simulation de succès, échec et erreur réseau s'exécute dans le navigateur de test et n'est pas distribuée avec le site. La réception réelle des messages n'a pas été testée.
+
+### Anciennes adresses
+
+L'ancienne URL `/techniques/Tekki_Shodan/tekkishodan.html` reste redirigée par Vercel vers `/techniques/tekki-shodan/`. Le fichier historique reste au dépôt comme référence mais ne figure plus dans la sortie. Un serveur statique local seul ne met pas en œuvre la règle Vercel. Les fichiers de données et les GIF Tekki restent accessibles à leurs chemins exacts.
+
+Les fragments depuis la racine `#section-techniques-categories`, `#section-techniques`, `#section-videos`, `#section-lexique`, `#section-histoires`, `#section-tuto` et `#section-contact` sont repris via les liens déclarés dans le menu. `#section-interface-personnalisation` ouvre la boîte de couleurs. Un fragment inconnu ne déclenche rien. Les ancres propres au tutoriel utilisent des vrais liens. Les routes inexistantes retournent 404.
+
+### Inventaire des changements
+
+| Fichier | Avant et après | Risque contrôlé |
+|---|---|---|
+| `src/index.njk` | L'accueil injecté devient HTML généré, avec les mêmes textes et image, deux liens natifs et le filigrane existant. | Contenu accessible sans JavaScript, parcours Tuto et Contact. |
+| `src/videos/index.njk`, `src/_data/videos.js`, `scripts/page-videos.js` | Les données sortent du script DOM. Le gabarit crée les 11 liens et le script filtre les éléments existants. | Ordre et destinations préservés, trois filtres et état actif. |
+| `src/lexique/index.njk`, `src/_data/lexique.js`, `scripts/lexique.js`, `scripts/page-lexique.js` | Le tableau du script de rendu devient la source commune. La page est générée et la recherche filtre le HTML. | Égalité de toutes les entrées, recherche et infobulles. |
+| `src/histoires/index.njk`, `src/histoires/article.njk`, `src/_data/histoires.js` | Les deux articles injectés deviennent des pages directes, avec métadonnées et lien de retour. | Textes et HTML littéral contrôlés, chemins des images et titres. |
+| `src/tutoriel/index.njk`, `scripts/page-tuto.js` | Le HTML quitte le moteur de rendu OnePage. Seul le zoom reste en JS. | Ancres, zoom, clavier, retour en haut, textes de navigation actualisés. |
+| `src/contact/index.njk`, `scripts/page-contact.js` | Le formulaire construit en JS devient HTML statique. La logique d'envoi reste spécifique à la page. | Champs, erreurs, double envoi, contrat Web3Forms et redirection après succès. |
+| `src/techniques/index.njk`, `src/techniques/categorie.njk`, `src/_includes/techniques-categories.njk` | La grille est extraite et partagée avec les six catégories. La catégorie active réutilise le style historique. | Six liens et six retours Maison, contexte Haishu, séparateurs, responsive. |
+| `src/_includes/base.njk`, `src/_data/site.js`, `scripts/site-navigation.js`, `scripts/navigation-multipage.js` | Le menu provisoire par fragments laisse place aux liens, à l'action Couleurs et à la compatibilité des fragments historiques. Speed Insights reste limité à l'accueil hébergé par Vercel. | Navigation, clavier, métadonnées, préférence d'origine, défaut sans JS. |
+| `scripts/page-liens.js` | Les données Liens utiles restent utilisées à la compilation. Le rendu OnePage devenu inutilisé est supprimé. | Les trois cartes et destinations restent disponibles. |
+| `scripts/diaporama.js` | Charge la source lexique commune et conserve le retour HTML du multipage. Le gestionnaire Maison du OnePage disparaît. | 71 montages, trois pilotes, sous-diaporama et retour à l'index. |
+| `scripts/styles.css` | Retire le style de l'ancien en-tête des catégories. Ajoute les styles de masquage, de la boîte Couleurs et la règle isolée du paysage court. | Seuil à 768 px, 844 × 390, affichages portrait et ordinateur, pas de changement des tuiles historiques. |
+| `eleventy.config.js` | Remplace la copie fondée sur l'ancien index par une liste explicite de scripts et vérifie aussi les nouvelles routes. | 87 pages, 452 copies, 414 ressources de fiches, absence de sorties obsolètes. |
+| `index.html`, `scripts/menu.js`, `scripts/fonctions.js`, `scripts/debug.js`, `scripts/page-accueil.js`, `scripts/page-histoires.js` | Suppression des six fichiers OnePage après transfert du contenu et contrôle des dépendances. | Aucun script supprimé chargé, accueil Eleventy, aucun démarrage OnePage actif. |
+| `AGENTS.md`, `README.md`, `docs/migration-multipage.md` | Mise à jour des instructions et des références. | Publication limitée à refonte, sources éditoriales et procédure de retour arrière documentées. |
+
+Aucun changement de dépendance, de fichier de fiche ou d'illustration. Git peut afficher le transfert du lexique ou des articles en renommage selon le seuil de détection. Le mode hors ligne, l'optimisation du logo et des images volumineuses, et la mise en production restent hors périmètre.
+
+### Qualification locale
+
+- Node 24.21.0 et Eleventy 3.1.8. Installation reproductible et build dans une sortie neuve. 87 pages HTTP, 1 739 références internes vérifiées, 33 ressources directement référencées. Les 343 images et 71 scripts de fiches correspondent à la référence et à la sortie servie, avec type MIME, signature et SHA-256.
+- Firefox 161 a monté 71 lecteurs et relevé 343 images avec dimensions intrinsèques positives. Trois pilotes et six catégories ont été rejoués, dont le retour de Fumikomi dans Tekki Shodan et le contexte Uke Waza de Haishu. Le passage 769 → 768 → 767 px et le retour ont été vérifiés sans rechargement. Chromium a couvert les mêmes paliers, le clavier et douze routes sans JavaScript.
+- Comparaison directe des tuiles avec le OnePage de production. À 390 px, dimensions mesurées 173 × 120 px et écart de 12 px dans Firefox sur les deux versions. À 1280 px, largeur 191 px et écart 16 px. La hauteur du lien est 221 px contre 222 px pour l'ancien bouton dans ce navigateur. Les couleurs, l'ordre, les titres et les descriptions concordent. Les six tuiles passent sans débordement horizontal à 390 px dans Chromium.
+- Défaut paysage reproduit à 844 × 390 dans Firefox. Avant la règle, les commandes se terminaient à y=438. Le `min-height: 40vh` de la zone d'image empêchait le flex de réserver assez d'espace. En paysage court au-dessus de 768 px, seul le minimum du slider est ramené à zéro. Les commandes se terminent à y=361, avec image de hauteur 78 px. Chromium conserve y=390 et une zone d'image de 137 px. Portrait et ordinateur inchangés.
+- Succès, échec, réseau indisponible, champs obligatoires, adresse invalide, clavier, mobile et retour accueil simulés. Aucun appel Web3Forms n'est parti. Les polices et scripts externes sans rapport avec le parcours ont été isolés dans les profils automatisés.
+
+### Qualification du Preview de phase 6
+
+Le commit fonctionnel publié est 7bbab3d4920a09c90fda5afd9aad3b07e95a261d. Le déploiement Preview 7ZPfizYpHXQ9j27r4rtxBWiVFyfd est Ready sur refonte.
+
+- URL exacte : https://kandaku-dojo-47bjk1zgf-kandakus-projects-83e3035f.vercel.app/
+- Alias de branche : https://kandaku-dojo-git-refonte-kandakus-projects-83e3035f.vercel.app/
+- Le build Linux a généré 87 pages et recopié 452 fichiers sous Eleventy 3.1.8. Les deux avertissements npm concernent le paramètre d’environnement cache-dir.
+- L’accès anonyme reste protégé par une redirection 302 et X-Robots-Tag: noindex. L’alias authentifié rend le nouvel accueil et huit liens de menu.
+- Les 87 pages ont été ouvertes en session authentifiée. Les 71 montages et les dimensions intrinsèques des 343 illustrations ont été vérifiés. Les 71 scripts ont été observés sur leurs fiches.
+- Le navigateur a confirmé le filtre Kumite, la recherche du lexique, les articles, le zoom et les ancres du tutoriel, le retour Maison, le retour de Fumikomi à l’index parent et la persistance puis la réinitialisation des couleurs.
+- L’ancienne URL Tekki Shodan atteint la fiche canonique et une route inconnue affiche 404 NOT_FOUND. Les réponses HTTP authentifiées brutes des 414 fichiers et les en-têtes authentifiés de la redirection restent à contrôler. La vérification locale couvre les empreintes des 414 fichiers.
+- Le formulaire distant a été ouvert et ses commandes sont accessibles. Les soumissions simulées ont été qualifiées localement. Aucun envoi réel, ni essai sur appareil physique.
+- Firefox en automation a journalisé des alertes génériques Image corrupt or truncated sans URL, avec 343 images de largeur intrinsèque positive et aucun écart d’empreinte sur les fichiers. Aucun lien avec un fichier précis n’a été établi.
+
+Ce compte rendu est consigné par un commit documentaire local après la qualification. Le SHA GitHub et le SHA déployé restent celui du candidat fonctionnel déjà qualifié.
+
+## Phase 6.1 — Navigation des Histoires
+
+Les trois routes Histoires partagent le fragment `src/_includes/histoires-navigation.njk` et les données de `src/_data/histoires.js`. Le titre, la consigne corrigée et les deux liens sont toujours affichés. Sur la liste, les deux tuiles restent neutres. Dans un article, sa tuile reprend le style historique `is-active` et annonce `aria-current="page"`. L’article suit les tuiles. Le bouton « Retour aux histoires » est retiré. Les contenus et illustrations ne changent pas.
+
+Le fragment réutilise la grille, les espacements, les bordures et les couleurs historiques. Les liens Histoires reprennent la police de contrôle Windows sous Firefox via Tahoma. La règle est limitée à ces tuiles. Les liens restent de véritables ancres et l’historique suit les trois URL indépendantes.
+
+Qualification locale : 87 pages générées et servies, trois grilles contrôlées et articles identiques. Firefox 161 a mesuré les mêmes dimensions que le OnePage de production à 1280, 768 et 390 px, avec un écart entre les tuiles de 16 px. Accès direct, rafraîchissement, précédent, suivant et persistance des couleurs vérifiés. Les trois parcours Histoires ont été cliqués dans Chromium avec JavaScript désactivé. L’accueil, le catalogue, les vidéos, le lexique, le tutoriel et le contact ont été sondés.

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/scripts/couleurs.js"></script>
+  {% set info = fiche or category or article %}
+  <title>{{ info.title if info else title }} — Kandaku Dojo</title>
+  <meta name="description" content="{{ info.description if info else description }}">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&amp;family=Oswald:wght@400;600&amp;family=Lobster&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/scripts/styles.css">
+  <style>
+    #sideMenu a.menu-item { font-family: Arial, sans-serif; line-height: normal; text-decoration: none; }
+  </style>
+  <noscript><style>
+    #headerMenuButton { display: none; }
+    #sideMenu { position: static; max-width: 100%; width: auto; }
+    .app-layout { display: block; }
+    #menuCouleurs { display: none; }
+  </style></noscript>
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo-title">
+      <a href="/" class="logo-shotokan" aria-label="Kandaku Dojo — Accueil">
+        <img src="/images/logo2.png" alt="" class="logo-image">
+      </a>
+      <div class="title-block">
+        <h1>Kandaku Dojo</h1>
+        <p class="subtitle">A virtual Shotokan Experience</p>
+      </div>
+    </div>
+    <button class="header-menu-button" id="headerMenuButton" type="button"
+            aria-label="Ouvrir le menu" aria-controls="sideMenu" aria-expanded="true">MENU</button>
+  </header>
+  <div class="app-layout">
+    <nav id="sideMenu" class="side-menu is-visible" aria-label="Navigation principale">
+      <ul class="menu-root" id="menuRoot">
+        {% for item in site.navigation %}
+        {% if item.action == "colors" %}
+        <li><button type="button" id="menuCouleurs" class="menu-item" aria-haspopup="dialog">{{ item.label }}</button></li>
+        {% else %}
+        <li><a href="{{ item.url | escape }}"{% if item.legacy %} data-legacy="{{ item.legacy }}"{% endif %} class="menu-item{% if item.dataSection == section %} is-active{% endif %}"{% if item.dataSection == section %} aria-current="page"{% endif %}>{{ item.label | escape }}</a></li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+    <main class="main-content">{{ content | safe }}</main>
+  </div>
+  <dialog id="section-interface-personnalisation" class="theme-dialog" aria-labelledby="theme-title">
+    <div class="content-section is-active">
+      <h2 id="theme-title">Personnalisation des couleurs</h2>
+    </div>
+    <form class="theme-form" id="theme-form">
+      <div class="color-control">
+        <label for="colorBg">Fond principal</label>
+        <input
+          type="color"
+          id="colorBg"
+          data-css-var="--color-bg"
+          value="#101014"
+        />
+      </div>
+
+      <div class="color-control">
+        <label for="colorAccent">Couleur d’accent</label>
+        <input
+          type="color"
+          id="colorAccent"
+          data-css-var="--color-accent"
+          value="#d7263d"
+        />
+      </div>
+      <button class="btn-link" type="reset">Réinitialiser les couleurs</button>
+    </form>
+    <form method="dialog"><button class="btn-link">Fermer</button></form>
+  </dialog>
+  <script src="/scripts/navigation-multipage.js"></script>
+  {% for script in pageScripts %}<script defer src="{{ script | escape }}"></script>{% endfor %}
+  {% if section == "accueil" and site.speedInsights %}
+  <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  {% endif %}
+</body>
+</html>
