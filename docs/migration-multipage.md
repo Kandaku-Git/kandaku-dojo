@@ -292,3 +292,28 @@ Haishu, l'alias Tate Empi Uchi, l'historique navigateur et le retour de Tekki
 Shodan à l'index 3 ont été testés. Les couleurs persistent à la navigation
 et au rafraîchissement. Les entrées invalides et un stockage indisponible
 ont été testés avec un stockage simulé.
+
+### Qualification Vercel
+
+Le SHA `6f68d2812681d9db704ad731721b1e10355abfe9` est déployé en Preview
+(`6V6cocT4zrBPbrio2zpspc5mibNf`). Le build Linux a généré 79 pages et
+recopié 460 fichiers. L'URL exacte est
+https://kandaku-dojo-2d33bdtsk-kandakus-projects-83e3035f.vercel.app/
+et l'alias de branche est
+https://kandaku-dojo-git-refonte-kandakus-projects-83e3035f.vercel.app/.
+
+Les 79 pages ont été ouvertes en session authentifiée et les 71 lecteurs
+ont monté leurs séquences. Les 343 images ont été décodées. Les réponses
+brutes authentifiées et leurs empreintes restent à contrôler. L'accès
+anonyme est protégé (302 et noindex). Le navigateur a suivi l'ancienne
+URL Tekki Shodan vers la nouvelle fiche. Le statut brut et Location ne sont
+pas visibles derrière l'authentification. Une URL absente affiche le 404.
+Le retour depuis Fumikomi dans Tekki Shodan restaure l'index 3 sur Preview.
+Le contexte partagé, l'alias Tate Empi Uchi, Liens utiles et le changement
+puis la réinitialisation des couleurs ont été vérifiés. Sans JavaScript,
+le catalogue, les six catégories, Liens utiles et le retour statique
+d'une fiche ont été contrôlés en local.
+
+Main, dev, les deux DNS, le déploiement de production, GitHub Pages et
+l'inventaire kDrive sont préservés. Ce compte rendu reste local pour
+éviter un nouveau déploiement purement documentaire.
