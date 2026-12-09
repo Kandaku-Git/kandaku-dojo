@@ -24,7 +24,7 @@ window.SLIDEDURATION = 800;
 
 // 6. Données Techniques : Texte et Temps
 window.DONNEES = `
-Heian_Sandan_1_L1 <Yoi>
+Heian_Sandan_1_L1 Yoi
 Heian_Sandan_1_L2 <Hachiji Dachi>
 
 Heian_Sandan_2_L1 Chudan <Uchi Uke>
@@ -99,6 +99,6 @@ Heian_Sandan_24_L2 <Kiba Dachi>
 Heian_Sandan_25_L1 Hidari Jodan Mawashi <Zuki>
 Heian_Sandan_25_L2 <Kiba Dachi>
 
-Heian_Sandan_26_L1 <Yoi>
+Heian_Sandan_26_L1 Yoi
 Heian_Sandan_26_L2 <Hachiji Dachi>
 `;
