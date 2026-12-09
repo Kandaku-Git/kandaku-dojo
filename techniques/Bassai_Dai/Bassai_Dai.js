@@ -40,7 +40,7 @@ window.SLIDEDURATION = 800;
 // ---------------------------------------------------------------
 
 window.DONNEES = `
-Bassai_Dai_1_L1 <Yoi>
+Bassai_Dai_1_L1 Yoi
 Bassai_Dai_1_L2 <Hachiji Dachi>
 
 Bassai_Dai_2_L1 .
@@ -136,7 +136,7 @@ Bassai_Dai_31_L2 Migi <Zenkutsu Dachi>
 Bassai_Dai_32_L1 Hidari <Teisho> Uke / Migi Ura <Nukite>
 Bassai_Dai_32_L2 Hidari <Zenkutsu Dachi>
 
-Bassai_Dai_33_L1 Hidari Yoko <Gedan barai> / Migi Yoko <Uchi Uke>
+Bassai_Dai_33_L1 Hidari Yoko <Gedan Barai> / Migi Yoko <Uchi Uke>
 Bassai_Dai_33_L2 <Heisoku Dachi>
 
 Bassai_Dai_34_L1 .
