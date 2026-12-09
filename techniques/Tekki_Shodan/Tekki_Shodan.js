@@ -50,7 +50,7 @@ Tekki_Shodan_12_L1 Migi <Gedan Barai> - Hidari <Uchi Uke>
 Tekki_Shodan_12_L2 <Kiba Dachi>
 Tekki_Shodan_13_L1 .
 Tekki_Shodan_13_L2 .
-Tekki_Shodan_14_L1 Hidari <Ura Zuki> "Le poing droit reste sous le coude gauche"
+Tekki_Shodan_14_L1 Hidari Ura <Zuki> "Le poing droit reste sous le coude gauche"
 Tekki_Shodan_14_L2 
 Tekki_Shodan_15_L1 .
 Tekki_Shodan_15_L2 "Ramener le pied gauche au niveau du bas ventre ..."
@@ -86,7 +86,7 @@ Tekki_Shodan_30_L1 Hidari <Gedan Barai> - Migi Chudan <Uchi Uke>
 Tekki_Shodan_30_L2 <Kiba Dachi>
 Tekki_Shodan_31_L1 .
 Tekki_Shodan_31_L2 .
-Tekki_Shodan_32_L1 Migi <Ura Zuki> "Le poing gauche reste sous le coude droit"
+Tekki_Shodan_32_L1 Migi Ura <Zuki> "Le poing gauche reste sous le coude droit"
 Tekki_Shodan_32_L2 <Kiba Dachi>
 Tekki_Shodan_33_L1 .
 Tekki_Shodan_33_L2 .
