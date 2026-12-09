@@ -1,0 +1,26 @@
+---
+layout: base.njk
+title: Mises à jour
+description: Le journal des évolutions de Kandaku Dojo.
+section: mises-a-jour
+permalink: /mises-a-jour/index.html
+---
+<section id="section-mises-a-jour" class="content-section is-active" aria-labelledby="updates-title">
+  <h2 id="updates-title">Mises à jour</h2>
+  <p>Le journal de Kandaku Dojo, de sa création aux dernières évolutions du site.</p>
+  {% if misesAJour.length %}
+  <ol aria-label="Mises à jour, les plus récentes en premier">
+    {% for entry in misesAJour | sort(true, false, "date") %}
+    <li>
+      <article>
+        <h3>{{ entry.title | escape }}</h3>
+        <p><time datetime="{{ entry.date | escape }}">{{ entry.dateLabel | default(entry.date) | escape }}</time></p>
+        <p>{{ entry.description | escape }}</p>
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p>L’historique sera complété après vérification.</p>
+  {% endif %}
+</section>

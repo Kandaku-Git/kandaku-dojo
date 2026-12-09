@@ -7,7 +7,6 @@ module.exports = function (config) {
 
   const assets = new Set([
     "scripts/styles.css",
-    "scripts/couleurs.js",
     "scripts/navigation-multipage.js",
     "scripts/kplayer-page.js",
     "scripts/diaporama.js",
@@ -34,7 +33,8 @@ module.exports = function (config) {
   }
 
   const outputs = new Set(["index.html", "liens/index.html", "techniques/index.html",
-    "videos/index.html", "lexique/index.html", "histoires/index.html", "tutoriel/index.html", "contact/index.html"]);
+    "videos/index.html", "lexique/index.html", "histoires/index.html", "tutoriel/index.html",
+    "mises-a-jour/index.html", "contact/index.html"]);
   for (const {url} of [...catalogue.categories, ...catalogue.fiches, ...require("./src/_data/histoires.js")]) {
     const output = `${url.slice(1)}index.html`.toLowerCase();
     if (outputs.has(output)) throw new Error(`Collision de sortie : ${output}`);

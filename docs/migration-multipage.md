@@ -405,3 +405,36 @@ Les trois routes Histoires partagent le fragment `src/_includes/histoires-naviga
 Le fragment réutilise la grille, les espacements, les bordures et les couleurs historiques. Les liens Histoires reprennent la police de contrôle Windows sous Firefox via Tahoma. La règle est limitée à ces tuiles. Les liens restent de véritables ancres et l’historique suit les trois URL indépendantes.
 
 Qualification locale : 87 pages générées et servies, trois grilles contrôlées et articles identiques. Firefox 161 a mesuré les mêmes dimensions que le OnePage de production à 1280, 768 et 390 px, avec un écart entre les tuiles de 16 px. Accès direct, rafraîchissement, précédent, suivant et persistance des couleurs vérifiés. Les trois parcours Histoires ont été cliqués dans Chromium avec JavaScript désactivé. L’accueil, le catalogue, les vidéos, le lexique, le tutoriel et le contact ont été sondés.
+
+## Menu commun et journal des mises à jour
+
+L’entrée « Mises à jour » remplace « Couleurs » par une ancre native vers
+/mises-a-jour/. Le gabarit commun conserve le même affichage de sélection et
+annonce la page active avec l’attribut aria-current. La bordure décorative et
+l’espacement sont portés par l’élément de liste de « Liens » : il n’y a aucun
+élément de plus dans l’ordre de tabulation.
+
+Le formulaire, son script et le fragment qui l’ouvrait sont retirés. Les
+variables et valeurs du thème par défaut restent les mêmes. Une préférence
+déjà enregistrée est ignorée sans lire, réécrire ni nettoyer le stockage.
+Le tutoriel est mis à jour sans modifier ses illustrations.
+
+Le journal attend des entrées validées dans src/_data/misesAJour.json.
+Chaque entrée contient date au format AAAA-MM-JJ, title et description.
+Le champ dateLabel est facultatif. Pour un même jour, regrouper les ajouts
+dans une entrée si leur ordre exact n’est pas établi. Le gabarit trie les
+dates ISO dans le sens décroissant. Une date de commit ne vaut pas date de
+mise en ligne. En l’absence d’entrées, le journal affiche un état vide sans
+dates ni jalons supposés.
+
+Qualification locale : 88 pages générées, dont les 87 routes existantes.
+Le tri du journal a été vérifié avec des entrées de test isolées. Les contrôles
+sur le HTML, le CSS et le DOM simulé à 390 et 1280 px couvrent l’ordre des
+liens, le séparateur, l’état actif, Échap et une préférence historique ignorée.
+Le contrôle visuel dans un navigateur local n’a pas pu être exécuté. Les
+illustrations, les données et le code du KPlayer sont identiques à main.
+Le risque principal se limite au gabarit partagé par les 88 pages et au
+chargement d’une ancienne URL ou préférence. Pour revenir en arrière,
+révoquer uniquement le commit du lot sur la branche qui le contient ou
+réutiliser les versions de main antérieures au lot. Ne pas restaurer
+l’ancien moteur OnePage dans le multipage.
