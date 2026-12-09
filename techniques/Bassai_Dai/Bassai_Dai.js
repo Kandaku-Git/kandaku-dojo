@@ -217,6 +217,6 @@ Bassai_Dai_58_L2 Hidari <Kokutsu Dachi>
 Bassai_Dai_59_L1 .
 Bassai_Dai_59_L2 <Heisoku Dachi>
 
-Bassai_Dai_60_L1 <Yoi>
+Bassai_Dai_60_L1 Yoi
 Bassai_Dai_60_L2 <Hachiji Dachi>
 `;
