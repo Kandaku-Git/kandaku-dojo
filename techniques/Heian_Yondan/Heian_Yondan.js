@@ -124,7 +124,7 @@ Heian_Yondan_33_L1 "Saisie de la tête de l'adversaire"
 Heian_Yondan_33_L2 Hidari <Zenkutsu Dachi>
                    
 Heian_Yondan_34_L1 "Ramener les deux mains vers le bas"
-Heian_Yondan_34_L2 Migi <Hiza Geri>
+Heian_Yondan_34_L2 Migi <Mae Hiza Geri>
                    
 Heian_Yondan_35_L1 Chudan <Shuto Uke>
 Heian_Yondan_35_L2 Hidari <Kokutsu Dachi>
