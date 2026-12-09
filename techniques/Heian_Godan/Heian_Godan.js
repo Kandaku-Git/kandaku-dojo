@@ -26,7 +26,7 @@ window.SLIDEDURATION = 800;
 
 // 6. Données Techniques : Texte et Temps
 window.DONNEES = `
-Heian_Godan_1_L1 <Yoi>
+Heian_Godan_1_L1 Yoi
 Heian_Godan_1_L2 <Hachiji Dachi>
 
 Heian_Godan_2_L1 Chudan <Uchi Uke>
@@ -56,7 +56,7 @@ Heian_Godan_9_L2 Hidari <Zenkutsu Dachi>
 Heian_Godan_10_L1 Jodan <Juji Uke>
 Heian_Godan_10_L2 Hidari <Zenkutsu Dachi>
 
-Heian_Godan_11_L1 Chudan <<Te Osae Uke>><Osae Uke>
+Heian_Godan_11_L1 Chudan <Te Osae Uke>
 Heian_Godan_11_L2 Hidari <Zenkutsu Dachi>
 
 Heian_Godan_12_L1 Chudan <Zuki>
@@ -107,7 +107,7 @@ Heian_Godan_26_L2.
 Heian_Godan_27_L1 Chudan <Morote Uke>
 Heian_Godan_27_L2 Migi <Zenkutsu Dachi>
 
-Heian_Godan_28_L1 Nagashi Jodan <Teisho Uke> -  Gyaku Gedan Ura <Nukite>
+Heian_Godan_28_L1 Nagashi Jodan <Teisho> Uke -  Gyaku Gedan Ura <Nukite>
 Heian_Godan_28_L2 Hidari <Zenkutsu Dachi>
 
 Heian_Godan_29_L1 <Manji Uke>
@@ -119,12 +119,12 @@ Heian_Godan_30_L2 <Heisoku Dachi>
 Heian_Godan_31_L1 Migi <<Manji Kamae>><Manji Uke>
 Heian_Godan_31_L2 <Heisoku Dachi>
 
-Heian_Godan_32_L1 Nagashi Jodan <Teisho Uke> -  Gyaku Gedan Ura <Nukite>
+Heian_Godan_32_L1 Nagashi Jodan <Teisho> Uke -  Gyaku Gedan Ura <Nukite>
 Heian_Godan_32_L2 Migi <Zenkutsu Dachi>
 
 Heian_Godan_33_L1 <Manji Uke>
 Heian_Godan_33_L2 Migi <Kokutsu Dachi>
 
-Heian_Godan_34_L1 <Yoi>
+Heian_Godan_34_L1 Yoi
 Heian_Godan_34_L2 <Hachiji Dachi>                  
 `;
