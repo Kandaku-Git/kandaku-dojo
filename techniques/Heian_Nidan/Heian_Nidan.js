@@ -24,7 +24,7 @@ window.SLIDEDURATION = 800;
 
 // 6. Données Techniques : Texte et Temps
 window.DONNEES = `
-Heian_Nidan_1_L1 <Yoi>
+Heian_Nidan_1_L1 Yoi
 Heian_Nidan_1_L2 <Hachiji Dachi>
 
 Heian_Nidan_2_L1 <Haiwan Sokumen Uke>
