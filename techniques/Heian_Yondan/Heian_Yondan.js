@@ -132,6 +132,6 @@ Heian_Yondan_35_L2 Hidari <Kokutsu Dachi>
 Heian_Yondan_36_L1 Chudan <Shuto Uke>
 Heian_Yondan_36_L2 Migi <Kokutsu Dachi>
                    
-Heian_Yondan_37_L1 <Yoi>
+Heian_Yondan_37_L1 Yoi
 Heian_Yondan_37_L2 <Hachiji Dachi>
 `;
