@@ -27,7 +27,7 @@ window.SLIDEDURATION = 800;
 
 // 6. Données Techniques : Texte et Temps
 window.DONNEES = `
-Heian_Shodan_1_L1 <Yoi>
+Heian_Shodan_1_L1 Yoi
 Heian_Shodan_1_L2 <Hachiji Dachi>
 
 Heian_Shodan_2_L1 <Gedan Barai>
@@ -93,6 +93,6 @@ Heian_Shodan_21_L2 Migi <Kokutsu Dachi>
 Heian_Shodan_22_L1 <Shuto Uke>
 Heian_Shodan_22_L2 Hidari <Kokutsu Dachi>
 
-Heian_Shodan_23_L1 <Yoi>
+Heian_Shodan_23_L1 Yoi
 Heian_Shodan_23_L2 <Hachiji Dachi>
 `;
