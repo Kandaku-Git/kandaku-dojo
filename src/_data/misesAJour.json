@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "date": "2026-01-21",
+    "dateLabel": "21 janvier 2026",
+    "title": "Ajout de Tekki Shodan"
+  },
+  {
+    "date": "2025-12-10",
+    "dateLabel": "10 décembre 2025",
+    "title": "Migration depuis l’ancien site",
+    "description": "Migration de toutes les techniques, des cinq katas Heian et de Bassai Dai depuis l’ancien site Kandaku.",
+    "link": {
+      "url": "http://kandaku.free.fr",
+      "label": "Consulter l’ancien site Kandaku"
+    }
+  },
+  {
+    "date": "2025-12-09",
+    "dateLabel": "9 décembre 2025",
+    "title": "Création de ce nouveau site"
+  }
+]

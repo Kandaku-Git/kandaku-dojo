@@ -15,7 +15,12 @@ permalink: /mises-a-jour/index.html
       <article>
         <h3>{{ entry.title | escape }}</h3>
         <p><time datetime="{{ entry.date | escape }}">{{ entry.dateLabel | default(entry.date) | escape }}</time></p>
+        {% if entry.description %}
         <p>{{ entry.description | escape }}</p>
+        {% endif %}
+        {% if entry.link %}
+        <p><a href="{{ entry.link.url | escape }}">{{ entry.link.label | escape }}</a></p>
+        {% endif %}
       </article>
     </li>
     {% endfor %}
