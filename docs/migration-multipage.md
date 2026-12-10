@@ -438,3 +438,17 @@ chargement d’une ancienne URL ou préférence. Pour revenir en arrière,
 révoquer uniquement le commit du lot sur la branche qui le contient ou
 réutiliser les versions de main antérieures au lot. Ne pas restaurer
 l’ancien moteur OnePage dans le multipage.
+
+## Date du passage en production du site multipage
+
+L’entrée « Passage au site multipage » est datée du 30 novembre 2026.
+L’historique des déploiements GitHub indique une livraison Vercel réussie en
+Production pour le commit ca2dc3c à 23 h 08 (heure de Paris), après le dernier
+déploiement OnePage. Ce n’est pas la date du commit de préparation.
+[Historique des déploiements](https://github.com/Kandaku-Git/kandaku-dojo/deployments)
+
+Chaque fiche technique ou de kata a sa propre adresse et peut être mise en
+favori dans le navigateur. La nouvelle entrée ne change ni les routes des
+fiches ni le KPlayer. Contrôler les quatre entrées ordonnées, le lien
+historique et la génération des 88 pages. Pour retirer l’entrée, supprimer
+uniquement son objet dans le fichier de données et redéployer.
