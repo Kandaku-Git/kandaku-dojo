@@ -526,13 +526,6 @@ body::before { /* Filigrane en arrière-plan (logo en watermark) */
   margin: 0.45rem 0 0;
 }
 
-@media (min-width: 769px) {
-  #section-mises-a-jour > .updates-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-
 /* Fallback plein écran diaporama */
 .force-fullscreen,
 :fullscreen,
