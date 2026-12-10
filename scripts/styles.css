@@ -502,15 +502,34 @@ body::before { /* Filigrane en arrière-plan (logo en watermark) */
 }
 
 
-/* Filet discret entre les entrées du journal, sans marqueur de liste. */
-#section-mises-a-jour > article + article {
-  border-block-start: 1px solid var(--color-header-border);
+/* Tuiles du journal, non interactives et dans l’ordre des dates. */
+#section-mises-a-jour > .updates-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
   margin-block-start: 1rem;
-  padding-block-start: 1rem;
 }
 
-#section-mises-a-jour > article + article > h3 {
-  margin-block-start: 0;
+#section-mises-a-jour .updates-card {
+  padding: 1rem 1.15rem;
+  background: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  overflow-wrap: anywhere;
+}
+
+#section-mises-a-jour .updates-card > h3 {
+  margin: 0;
+}
+
+#section-mises-a-jour .updates-card > p {
+  margin: 0.45rem 0 0;
+}
+
+@media (min-width: 769px) {
+  #section-mises-a-jour > .updates-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 

@@ -9,18 +9,20 @@ permalink: /mises-a-jour/index.html
   <h2 id="updates-title">Mises à jour</h2>
   <p>Le journal de Kandaku Dojo, de sa création aux dernières évolutions du site.</p>
   {% if misesAJour.length %}
-  {% for entry in misesAJour | sort(true, false, "date") %}
-  <article>
-    <h3>{{ entry.title | escape }}</h3>
-    <p><i><time datetime="{{ entry.date | escape }}">{{ entry.dateLabel | default(entry.date) | escape }}</time></i></p>
-    {% if entry.description %}
-    <p>{{ entry.description | escape }}</p>
-    {% endif %}
-    {% if entry.link %}
-    <p><a href="{{ entry.link.url | escape }}">{{ entry.link.label | escape }}</a></p>
-    {% endif %}
-  </article>
-  {% endfor %}
+  <div class="updates-grid">
+    {% for entry in misesAJour | sort(true, false, "date") %}
+    <article class="updates-card">
+      <h3>{{ entry.title | escape }}</h3>
+      <p><i><time datetime="{{ entry.date | escape }}">{{ entry.dateLabel | default(entry.date) | escape }}</time></i></p>
+      {% if entry.description %}
+      <p>{{ entry.description | escape }}</p>
+      {% endif %}
+      {% if entry.link %}
+      <p><a href="{{ entry.link.url | escape }}">{{ entry.link.label | escape }}</a></p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
   {% else %}
   <p>L’historique sera complété après vérification.</p>
   {% endif %}
