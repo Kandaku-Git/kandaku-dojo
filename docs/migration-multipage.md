@@ -452,3 +452,34 @@ favori dans le navigateur. La nouvelle entrée ne change ni les routes des
 fiches ni le KPlayer. Contrôler les quatre entrées ordonnées, le lien
 historique et la génération des 88 pages. Pour retirer l’entrée, supprimer
 uniquement son objet dans le fichier de données et redéployer.
+
+
+## Contrôle de publication du KPlayer
+
+`npm run build` génère d’abord le site avec Eleventy, puis appelle
+`npm run check:kplayer`. Vercel utilise la même commande de build. Pour
+contrôler à nouveau une sortie locale déjà générée, lancer seulement
+`npm run check:kplayer` depuis la racine du site.
+
+Le contrôle lit les données statiques des fiches effectivement copiées dans
+`_site` et suit les conventions de légendes du lecteur, y compris les alias
+et les textes fixes. Une ressource absente, vide ou mal nommée, ou un renvoi
+vers une fiche non publiée, fait échouer le build. Sous Windows, un dossier
+d’images peut partager son nom avec la route en minuscules. La casse du
+catalogue et celle des fichiers sont toujours contrôlées.
+
+Aucun changement du lecteur n’est requis. Un libellé sans lien ne déclare
+pas de sous-diaporama. Si une illustration de remplacement est volontaire,
+elle doit être publiée à l’emplacement attendu. L’image `travaux.png` reste
+disponible comme secours du lecteur et sa présence est elle aussi contrôlée.
+Le script ne surveille pas le site après publication et n’envoie pas de mail.
+
+Qualification en copie isolée sur 88 pages. Le contrôle valide 71 fiches,
+343 illustrations et 425 renvois vers 42 cibles. Les essais négatifs couvrent
+une cible inexistante, un alias incorrect, un texte fixe, une image manquante,
+une erreur de casse et l’absence de l’image de secours.
+En Preview uniquement, un échec volontaire permet de vérifier les
+notifications Vercel du webmaster sans changer la production.
+Pour retirer le contrôle, rétablir les scripts npm précédents et retirer
+`scripts/check-kplayer.cjs`. Aucun retour arrière du KPlayer n’est nécessaire.
+
