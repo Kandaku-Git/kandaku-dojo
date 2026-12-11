@@ -508,3 +508,21 @@ Le build a contrôlé 343 illustrations et 425 renvois vers 42 cibles.
 Pour revenir en arrière, retirer les deux nouveaux WebP et restaurer
 les références et la règle de filigrane des trois fichiers modifiés.
 Aucune dépendance ni transformation à l’exécution n’a été ajoutée.
+
+## Navigation multipage — fermeture du menu avant le changement de page
+
+Un lien HTML activé normalement dans le même onglet (menu ou tuile)
+ferme le menu superposé au clic, sans animation de fermeture et sans
+intercepter la navigation. Les clics modifiés, les nouveaux onglets et
+les ancres de la même page restent natifs. Le menu est fermé dès le HTML
+initial, reste fixe sur ordinateur, et reste utilisable sans JavaScript.
+Une page mise en cache par l’historique conserve le menu fermé à son retour.
+
+La recette compare les deux parcours à 390 et 1 280 px, avec une réponse
+de destination retardée dans le banc de test uniquement. Elle sépare le
+clic jusqu’à la fermeture du menu du clic jusqu’au contenu de destination.
+Contrôler aussi le clavier, les nouveaux onglets et le retour arrière.
+Ce changement n’accélère pas le téléchargement de la page suivante.
+
+Retour arrière : annuler le commit de navigation. Aucun changement dans
+les fichiers du KPlayer ni dans les illustrations.

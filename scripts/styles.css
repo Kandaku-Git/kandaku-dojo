@@ -351,6 +351,7 @@ body:not(.sans-filigrane)::before { /* Filigrane absent sur l’accueil */
   width: min(280px, 90vw); /* Largeur maximale avec limite sur petits écrans */
   max-height: calc(100vh - var(--header-height)); /* Hauteur disponible sous le header */
   overflow-y: auto; /* Barre de scroll interne si nécessaire */
+  visibility: hidden;
   opacity: 0; /* Caché par défaut */
   transform: translateY(-10px); /* Légère translation vers le haut pour l’animation */
   transition: all 0.25s ease-out; /* Animation d’apparition/disparition */
@@ -361,12 +362,15 @@ body:not(.sans-filigrane)::before { /* Filigrane absent sur l’accueil */
 
 
 .side-menu.is-visible {
+  visibility: visible;
   opacity: 1; /* Devient visible */
   transform: translateY(0); /* Reprend sa position normale */
   padding: 1rem 0.5rem; /* Rembourrage interne quand ouvert */
   pointer-events: auto; /* Réactive les interactions */
 }
 
+
+.side-menu.is-closing-for-navigation { transition: none; }
 
 /* Clics désactivés quand le menu est fermé */
 .side-menu:not(.is-visible) .menu-root {

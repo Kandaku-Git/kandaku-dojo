@@ -17,7 +17,9 @@
   </style>
   <noscript><style>
     #headerMenuButton { display: none; }
-    #sideMenu { position: static; max-width: 100%; width: auto; }
+    #sideMenu { position: static; max-width: 100%; width: auto; visibility: visible;
+      opacity: 1; transform: none; padding: 1rem 0.5rem; pointer-events: auto; }
+    #sideMenu .menu-root { pointer-events: auto; }
     .app-layout { display: block; }
   </style></noscript>
 </head>
@@ -33,10 +35,10 @@
       </div>
     </div>
     <button class="header-menu-button" id="headerMenuButton" type="button"
-            aria-label="Ouvrir le menu" aria-controls="sideMenu" aria-expanded="true">MENU</button>
+            aria-label="Ouvrir le menu" aria-controls="sideMenu" aria-expanded="false">MENU</button>
   </header>
   <div class="app-layout">
-    <nav id="sideMenu" class="side-menu is-visible" aria-label="Navigation principale">
+    <nav id="sideMenu" class="side-menu" aria-label="Navigation principale">
       <ul class="menu-root" id="menuRoot">
         {% for item in site.navigation %}
         <li{% if item.separatorBefore %} class="menu-separated-item"{% endif %}><a href="{{ item.url | escape }}"{% if item.legacy %} data-legacy="{{ item.legacy }}"{% endif %} class="menu-item{% if item.dataSection == section %} is-active{% endif %}"{% if item.dataSection == section %} aria-current="page"{% endif %}>{{ item.label | escape }}</a></li>
