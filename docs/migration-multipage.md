@@ -483,3 +483,28 @@ notifications Vercel du webmaster sans changer la production.
 Pour retirer le contrôle, rétablir les scripts npm précédents et retirer
 `scripts/check-kplayer.cjs`. Aucun retour arrière du KPlayer n’est nécessaire.
 
+
+
+## Allègement du filigrane et du logo d’en-tête
+
+Le logo d’en-tête est rendu à 34 px ou 48 px. Le WebP sans perte
+(183 × 192 px) préserve les pixels visibles et l’alpha de la copie
+redimensionnée. Il remplace la référence au PNG dans le gabarit commun.
+
+Le filigrane conserve sa résolution de 2016 × 2112 px et son alpha exact.
+L’encodage WebP qualité 90 modifie légèrement les couleurs. L’apparence,
+la position et l’opacité CSS de 15 % ont été comparées à 390 × 844 et
+1440 × 900. Contact réutilise le même WebP à la taille CSS d’origine.
+Le gabarit empêche la création du pseudo-élément de filigrane sur l’accueil.
+
+Poids de ces deux ressources à froid, hors favicon et autres images
+(les tailles ci-dessous sont celles des fichiers) : 6 157 515 octets avant,
+42 776 octets à l’accueil et 556 780 octets sur les autres pages après.
+Les requêtes correspondantes ont été vérifiées sur l’accueil et Contact
+dans le navigateur. Les deux originaux PNG et leurs URL sont conservés.
+Le favicon, les 88 routes et les ressources des 71 fiches restent en place.
+Le build a contrôlé 343 illustrations et 425 renvois vers 42 cibles.
+
+Pour revenir en arrière, retirer les deux nouveaux WebP et restaurer
+les références et la règle de filigrane des trois fichiers modifiés.
+Aucune dépendance ni transformation à l’exécution n’a été ajoutée.

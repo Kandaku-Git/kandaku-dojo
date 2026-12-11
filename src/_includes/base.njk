@@ -21,11 +21,11 @@
     .app-layout { display: block; }
   </style></noscript>
 </head>
-<body>
+<body{% if section == "accueil" %} class="sans-filigrane"{% endif %}>
   <header class="site-header">
     <div class="logo-title">
       <a href="/" class="logo-shotokan" aria-label="Kandaku Dojo — Accueil">
-        <img src="/images/logo2.png" alt="" class="logo-image">
+        <img src="/images/logo-entete.webp" width="183" height="192" alt="" class="logo-image">
       </a>
       <div class="title-block">
         <h1>Kandaku Dojo</h1>

@@ -95,7 +95,7 @@ body {
 }
 
 
-body::before { /* Filigrane en arrière-plan (logo en watermark) */
+body:not(.sans-filigrane)::before { /* Filigrane absent sur l’accueil */
   content: ""; /* Pseudo-élément généré */
   position: fixed; /* L'image reste au centre même si on scrolle */
   top: var(--header-height); /* Commence sous le header fixe */
@@ -106,7 +106,7 @@ body::before { /* Filigrane en arrière-plan (logo en watermark) */
   pointer-events: none; /* Permet de cliquer à travers l'image */
 
   /* Chemin vers ton image */
-  background-image: url('../images/logo.png');  /* Logo utilisé comme filigrane */
+  background-image: url('../images/logo-filigrane.webp');  /* Logo utilisé comme filigrane */
 
   /* REGLAGE 1 : MODE "LOGO ENTIER" (Recommandé pour un logo) */
   /* L'image est centrée, ne se répète pas, et s'adapte sans être coupée */
@@ -1848,21 +1848,6 @@ body::before { /* Filigrane en arrière-plan (logo en watermark) */
   .accueil-col-texte {
     font-size: 1rem; /* Réduit le texte pour mobile */
   }
-}
-
-
-/* =========================================================
-   GESTION DU FILIGRANE (Caché sur l'accueil)
-   ========================================================= */
-
-
-/* Si le body contient l'élément #section-accueil avec la classe .is-active,
-   alors on cache l'élément ::before du body (le logo)
-*/
-body:has(#section-accueil.is-active)::before {
-    opacity: 0; /* Rend le filigrane totalement transparent */
-    visibility: hidden; /* Le masque pour de bon */
-    transition: opacity 0.3s ease; /* Effet de transition doux */
 }
 
 
