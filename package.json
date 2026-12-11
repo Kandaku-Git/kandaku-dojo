@@ -2,6 +2,6 @@
   "name": "kandaku-dojo",
   "private": true,
   "engines": { "node": "24.x" },
-  "scripts": { "dev": "eleventy --serve", "build": "eleventy" },
+  "scripts": { "dev": "eleventy --serve", "build": "eleventy && npm run check:kplayer", "check:kplayer": "node scripts/check-kplayer.cjs" },
   "devDependencies": { "@11ty/eleventy": "3.1.8" }
 }
