@@ -79,15 +79,6 @@ if (!fs.existsSync(output)) {
   console.error("[KPlayer] Le dossier _site est absent. Lance d’abord npm run build.");
   process.exitCode = 1;
 } else {
-  // Essai unique d'alerte : uniquement dans la sortie du déploiement Preview.
-  if (process.env.VERCEL_ENV === "preview") {
-    const sample = path.join(output, "techniques/Bassai_Dai/Bassai_Dai.js");
-    const text = fs.readFileSync(sample, "utf8");
-    const line = "Bassai_Dai_1_L1 Yoi";
-    if (!text.includes(line)) throw new Error("Point d'injection du test introuvable");
-    fs.writeFileSync(sample, text.replace(line, "Bassai_Dai_1_L1 <Cible de test KPlayer absente>"));
-  }
-
   const fallbackProblem = checkFile("images/travaux.png");
   if (fallbackProblem) errors.push("Illustration de secours — " + fallbackProblem);
 
