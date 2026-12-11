@@ -535,6 +535,8 @@ enrichTextWithVocabulary(htmlText) {
     if (this.state.progressIntervalId) clearInterval(this.state.progressIntervalId);
 
     if (this.state.isDetailsOpen || this.state.isScrubbing) return;
+    if (this.usesProgressiveSlides() &&
+        !this.dom.slides[this.state.currentIndex]?.dataset.imageReady) return;
 
     const totalSlides = this.config.images.length || 1;
 
@@ -757,13 +759,20 @@ enrichTextWithVocabulary(htmlText) {
 
     const mainTitle = (this.config.title || this.config.technique || "").replace(/_/g, " ");
 
+    const progressive = this.usesProgressiveSlides();
     const slidesHTML = this.config.images
       .map(
         (url, index) => `
         <div class="diaporama-slide" data-index="${index}">
+          ${progressive ? `
+          <div class="diaporama-slide-bg">
+            <img alt="" hidden style="width:100%;height:100%;object-fit:contain;">
+          </div>
+          ` : `
           <div class="diaporama-slide-bg" style="background-image: url('${url}');">
             <img src="${url}" style="display:none;" onerror="this.parentElement.style.backgroundImage = 'url(/images/travaux.png)'; this.closest('.diaporama-slide').classList.add('is-error');">
           </div>
+          `}
           <div class="diaporama-details">
             <div class="diaporama-description-content">
               ${this.config.description || "Pas de description détaillée."}
@@ -1086,6 +1095,50 @@ enrichTextWithVocabulary(htmlText) {
     });
   }
 
+  usesProgressiveSlides() {
+    return !!this.config.progressiveTechnique &&
+      this.config.technique === this.config.progressiveTechnique;
+  }
+
+  loadProgressiveSlide(index, prefetch = false) {
+    const slide = this.dom.slides[index];
+    if (!slide) return;
+    const image = slide.querySelector("img");
+    if (image.hasAttribute("src")) {
+      if (!prefetch) image.fetchPriority = "high";
+      return;
+    }
+
+    const settle = (loaded) => {
+      slide.dataset.imageReady = "true";
+      if (loaded) {
+        image.hidden = false;
+      } else {
+        image.parentElement.style.backgroundImage = "url(/images/travaux.png)";
+        slide.classList.add("is-error");
+      }
+
+      // Un chargement peut se terminer après un saut ou le retour d'un renvoi.
+      if (this.dom.slides[index] !== slide || index !== this.state.currentIndex ||
+          !this.usesProgressiveSlides() || this.state.isScrubbing) return;
+      this.prefetchProgressiveNext();
+      if (this.state.isPlaying) this.startAutoSlide();
+    };
+
+    image.addEventListener("load", () => settle(true), { once: true });
+    image.addEventListener("error", () => settle(false), { once: true });
+    image.fetchPriority = prefetch ? "low" : "high";
+    image.src = this.config.images[index];
+  }
+
+  prefetchProgressiveNext() {
+    const total = this.config.images.length;
+    if (!this.state.isScrubbing && total > 1 &&
+        this.dom.slides[this.state.currentIndex]?.dataset.imageReady) {
+      this.loadProgressiveSlide((this.state.currentIndex + 1) % total, true);
+    }
+  }
+
   /**
    * Affiche une slide par index :
    * - gère la classe active
@@ -1113,7 +1166,10 @@ enrichTextWithVocabulary(htmlText) {
 
     // Patch mobile : forcer le browser à recharger le background
     const activeSlide = this.dom.slides[this.state.currentIndex];
-    if (activeSlide) {
+    if (this.usesProgressiveSlides()) {
+      this.loadProgressiveSlide(this.state.currentIndex);
+      this.prefetchProgressiveNext();
+    } else if (activeSlide) {
       const bg = activeSlide.querySelector(".diaporama-slide-bg");
       if (bg && this.config.images[this.state.currentIndex]) {
         const url = this.config.images[this.state.currentIndex];

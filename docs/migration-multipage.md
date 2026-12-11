@@ -508,3 +508,29 @@ Le build a contrôlé 343 illustrations et 425 renvois vers 42 cibles.
 Pour revenir en arrière, retirer les deux nouveaux WebP et restaurer
 les références et la règle de filigrane des trois fichiers modifiés.
 Aucune dépendance ni transformation à l’exécution n’a été ajoutée.
+
+## Pilote KPlayer — chargement progressif de Heian Godan
+
+Le lecteur crée les éléments des 34 diapositives mais ne demande d'abord
+que l'image active. Quand elle est chargée ou signalée absente, l'image
+suivante est anticipée à basse priorité. Le compte à rebours de lecture
+ne commence pas avant la fin du chargement de l'image active. Une erreur
+sur celle-ci conserve le visuel `/images/travaux.png` et permet à la
+lecture de continuer. Un saut vers une diapositive non chargée attend
+son image. Les renvois conservent le chemin de chargement historique.
+
+Mesure locale avant la première transition, avec le lecteur mis en pause
+sur la première diapositive dès l'ouverture : 34 PNG (10 621 384 octets)
+contre deux PNG (596 208 octets), soit 94,39 % de poids initial en moins
+pour les illustrations. La lecture intégrale peut toujours demander les
+34 images d'origine. Le chiffre ne représente pas un temps de chargement.
+
+Recette locale à 1 280 et 390 px : première image, progression avec deux
+images ralenties, navigation et bouclage, saut au centre de la jauge,
+renvoi vers Hachiji Dachi et restauration du kata. Une erreur HTTP 404
+simulée sur la première illustration confirme le repli `travaux.png`.
+Le build Eleventy et le contrôle KPlayer restent inchangés.
+
+Pour désactiver le pilote sans toucher aux données, supprimer l'option
+`progressiveTechnique` dans `scripts/kplayer-page.js`. Pour retirer le lot
+complet, annuler le commit correspondant.

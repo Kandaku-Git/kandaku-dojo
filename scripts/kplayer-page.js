@@ -7,5 +7,6 @@ document.getElementById("mon-conteneur-wrapper").classList.add("is-visible");
 new Diaporama(player.id, {
   technique: player.dataset.techniqueId,
   title: player.dataset.techniqueId,
+  progressiveTechnique: "Heian_Godan",
   catalogueUrl: `/techniques/${category}/`
 });
