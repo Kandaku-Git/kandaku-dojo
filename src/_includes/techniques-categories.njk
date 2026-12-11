@@ -4,7 +4,7 @@
   {% for tile in catalogue.categories %}
   <a class="technique-card tech-category-tile technique-link{% if category and tile.key == category.key %} is-active{% endif %}"
      href="{{ tile.url }}"{% if category and tile.key == category.key %} aria-current="page"{% endif %}>
-    <div class="card-icon"><img src="{{ tile.icon }}" alt="" loading="lazy" class="card-icon-image"></div>
+    <div class="card-icon"><img src="{{ assetsVersionnes[tile.icon] }}" alt="" loading="lazy" class="card-icon-image"></div>
     <div><h3 class="card-title">{{ tile.title }}</h3><p class="card-description">{{ tile.description }}</p></div>
   </a>
   {% endfor %}

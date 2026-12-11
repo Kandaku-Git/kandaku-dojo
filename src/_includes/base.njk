@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&amp;family=Oswald:wght@400;600&amp;family=Lobster&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/scripts/styles.css">
+  <link rel="stylesheet" href="{{ assetsVersionnes['/scripts/styles.css'] }}">
   <style>
     #sideMenu a.menu-item { font-family: Arial, sans-serif; line-height: normal; text-decoration: none; }
   </style>
@@ -47,7 +47,7 @@
     </nav>
     <main class="main-content">{{ content | safe }}</main>
   </div>
-  <script src="/scripts/navigation-multipage.js"></script>
+  <script src="{{ assetsVersionnes['/scripts/navigation-multipage.js'] }}"></script>
   {% for script in pageScripts %}<script defer src="{{ script | escape }}"></script>{% endfor %}
   {% if section == "accueil" and site.speedInsights %}
   <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>

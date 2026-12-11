@@ -3,6 +3,14 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "_site",
+  "headers": [
+    {
+      "source": "/assets-versionnes/:digest([0-9a-f]{24})/:filename",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/techniques/Tekki_Shodan/tekkishodan.html",
