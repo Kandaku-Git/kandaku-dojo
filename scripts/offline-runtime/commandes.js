@@ -228,15 +228,10 @@
     const reader = document.querySelector("#mon-conteneur[data-technique-id]");
     const id = reader?.dataset.techniqueId;
     if (view.searchParams.get("lecture") === "en-ligne" && pilot[id]) {
-      const ui = [...panels.values()].find((item) => item.id === id);
       if (!entryFor(id) && !inherited(id)) return;
-      // Ne retarde pas le démarrage du KPlayer et ne touche pas à son document.
-      void request("refresh", id).result.then(async (result) => {
-        if (ui) ui.text.textContent = result.files ?
-          "Copie hors ligne mise à jour · " + result.files + " fichier(s)." : "Copie hors ligne déjà à jour.";
-        await load();
-        channel?.postMessage({ changed: true });
-      }).catch(() => { if (ui) ui.text.textContent = "Lecture en ligne. La copie hors ligne précédente est conservée."; });
+      // Pendant le plein écran, la lecture continue normalement. Les commandes
+      // restent dans les listes, et une erreur conserve l'enregistrement précédent.
+      void request("refresh", id).result.then(() => channel?.postMessage({ changed: true })).catch(() => {});
     }
   }
   void start().catch((error) => { if (status) status.textContent = error.message; });

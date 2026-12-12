@@ -7,6 +7,8 @@ images ni polices externes. Le sitemap et la production excluent ces routes.
 
 Le pilote propose Heian Shodan seul ou avec ses renvois et Hachiji Dachi en
 enregistrement séparé. Le stockage est propre au navigateur et au sous-domaine.
+Les commandes sont sur les lignes des listes Techniques et Mes fiches hors ligne,
+pas dans le lecteur plein écran.
 Les fichiers sont indexés par SHA-256, partagés entre les packs et contrôlés
 avant publication du pointeur local. En lecture forcée en ligne, la fiche et
 ses ressources viennent du serveur et les octets modifiés sont téléchargés en
