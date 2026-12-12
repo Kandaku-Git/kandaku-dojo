@@ -1133,7 +1133,7 @@ body:not(.sans-filigrane)::before { /* Filigrane absent sur l’accueil */
 .diaporama-text-l1 .diaporama-quoted,
 .diaporama-text-l2 .diaporama-quoted {
   font-size: inherit;
-  font-weight: normal;
+  font-weight: inherit;
   color: #595959;
 }
 
