@@ -285,8 +285,9 @@
     if (storage.bytes === undefined) throw new Error("Mise à jour du Dojo en cours. Rechargez cette page.");
     const quota = await navigator.storage?.estimate?.().catch(() => null);
     if (current !== generation) return;
-    byId("storage-size").textContent = "Fichiers du Dojo ≈ " + size(storage.bytes) +
-      (quota?.quota ? " · Quota restant estimé pour ce site ≈ " + size(Math.max(0, quota.quota - quota.usage)) : "");
+    const amount = bytes => size(bytes).replace(" ", "\u00a0");
+    byId("storage-size").textContent = "Fichiers du Dojo ≈ " + amount(storage.bytes) +
+      (quota?.quota ? "\nEspace libre restant ≈ " + amount(Math.max(0, quota.quota - quota.usage)) : "");
     clear.disabled = !storage.bytes && !shelf.saved.length && !storage.interrupted;
     save.textContent = storage.interrupted ? "Reprendre" : "Tout enregistrer";
     const remaining = byId("remaining");

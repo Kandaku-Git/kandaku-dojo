@@ -624,3 +624,20 @@ de quota et la reprise. Retour arrière sur dev par `git revert <commit-du-lot>`
 puis push normal. Garder le cache et son schéma 3. Le pilote précédent limite
 de nouveau la gestion des nouvelles fiches. Vérifier les copies et la mise à
 jour du worker après retour arrière. Aucune intervention sur main ou le DNS.
+
+### Qualification visuelle depuis 4944b0a
+
+Seul le lien de gestion du socle passe au noir. Le bilan conserve son calcul
+et affiche « Espace libre restant » sur une ligne distincte si le navigateur
+fournit le quota. Le worker embarque les commandes CSS et JS au build. Son
+contenu change sans changement de nom du cache ni purge. Une première visite
+connectée est nécessaire pour obtenir le nouveau worker.
+
+Contrôles locaux sur profils isolés : build Preview/dev, KPlayer, 13 tests,
+transition depuis 4944b0a sur Chrome et Firefox, largeur de 320 à 1 440 px,
+absence de quota, navigation par le lien sous WebKit. Sur Chrome, après
+réouverture hors réseau, 71 lecteurs et 343 images disponibles. En production
+simulée, le hors ligne et les WebP des fiches restent exclus. Une activation
+et une qualification distinctes sont nécessaires avant livraison. Pour annuler
+ces deux retouches, révoquer leur commit par git revert sur dev et vérifier
+l’activation du worker précédent sans effacer le stockage.
