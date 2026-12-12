@@ -11,11 +11,15 @@
   let worker, busy = false, opening = false, nextMenu = 0, channel;
   let shelf = { saved: [], preferences: {}, categories: [] };
   const entryFor = (id) => shelf.saved.find(item => item.id === id);
-  const routeWith = (href, mode) => {
+  const routeWith = (href, mode, fromOfflineCategory) => {
     const url = new URL(href, location.origin);
     url.searchParams.set("lecture", mode === "local" ? "locale" : "en-ligne");
+    if (mode === "local" && fromOfflineCategory) url.searchParams.set("retour-hors-ligne", fromOfflineCategory);
     return url.pathname + url.search + url.hash;
   };
+  const offlineCategory = () => view.searchParams.get("categorie") ??
+    (/^\/techniques\/([a-z0-9-]+)\/$/.exec(view.pathname)?.[1] || null);
+  const categoryRoute = (key) => landing + "?categorie=" + encodeURIComponent(key);
 
   function node(tag, label, parent) {
     const element = document.createElement(tag);
@@ -140,7 +144,7 @@
     const selected = available && (offline || shelf.preferences[id] !== "online") ? "local" : "online";
     labelMode(ui, selected === "local" ? localMode(entry) : "online");
     toggle.hidden = offline ? !entry || entry.protected : !pilot[id] && !entry;
-    link.href = toggle.hidden && !available ? href : routeWith(href, selected);
+    link.href = toggle.hidden && !available ? href : routeWith(href, selected, offline ? offlineCategory() : null);
     if (toggle.hidden) showMenu(ui, false);
     state.hidden = offline;
     state.textContent = !entry ? "Non enregistré - Lecture en ligne" : !available ? "Enregistrement incomplet" :
@@ -221,8 +225,7 @@
   function offlineView() {
     const nav = document.querySelector("[data-offline-categories]");
     const heading = document.querySelector("[data-offline-category-view]");
-    const key = view.searchParams.get("categorie") ??
-      (/^\/techniques\/([a-z0-9-]+)\/$/.exec(view.pathname)?.[1] || null);
+    const key = offlineCategory();
     const complete = shelf.saved.filter(item => item.complete);
     const groups = shelf.categories.filter(category => complete.some(item => item.categories.includes(category.key)));
     const category = groups.find(item => item.key === key);
@@ -232,7 +235,7 @@
     if (category) heading.querySelector("h2").textContent = category.title;
     for (const item of groups) {
       const tile = node("a", item.title, nav);
-      tile.href = landing + "?categorie=" + encodeURIComponent(item.key);
+      tile.href = categoryRoute(item.key);
       if (item === category) tile.setAttribute("aria-current", "page");
     }
     status.hidden = Boolean(groups.length);
@@ -338,7 +341,30 @@
     }
   }
 
+  function keepOfflineReturn() {
+    const category = view.searchParams.get("retour-hors-ligne");
+    if (view.searchParams.get("lecture") !== "locale" || !category || !/^[a-z0-9-]+$/.test(category)) return;
+    const player = document.querySelector("#mon-conteneur[data-technique-id]");
+    if (!player) return;
+    let root;
+    const update = () => {
+      const current = player.querySelector("#diaporama-root");
+      if (current !== root) {
+        root = current;
+        observer.disconnect();
+        observer.observe(player, { childList: true });
+        if (root) observer.observe(root, { childList: true });
+      }
+      root?.querySelector("#diaporama-home")?.setAttribute("href", categoryRoute(category));
+    };
+    // Le KPlayer recrée son lien lors d'un renvoi. Observer seulement les
+    // enfants directs du lecteur et de sa racine, pas les images ou légendes.
+    const observer = new MutationObserver(update);
+    update();
+  }
+
   async function start() {
+    keepOfflineReturn();
     if (!("serviceWorker" in navigator) || !("caches" in window) || !crypto.subtle) throw new Error("Stockage hors ligne indisponible.");
     worker = navigator.serviceWorker.controller;
     if (!worker) {

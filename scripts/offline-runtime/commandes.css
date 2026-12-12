@@ -67,7 +67,14 @@
   border: 1px solid #a6a2b3; border-radius: .45rem; color: #fff;
   padding: .6rem .9rem; font: inherit; cursor: pointer;
 }
-.offline-popup button, .offline-shell-access { background: #353240; }
+.offline-popup button { background: #353240; }
+.offline-shell-access {
+  background: radial-gradient(ellipse at center, #a92f40 0%, #651b29 68%, #3c1019 100%);
+  border-color: #b8626d;
+}
+.offline-shell-access:hover {
+  background: radial-gradient(ellipse at center, #be3b4d 0%, #762032 68%, #4e1621 100%);
+}
 [data-offline-shell] { margin: 0; color: #fff; background: #14141a; font: 100%/1.5 system-ui, sans-serif; }
 [data-offline-shell] *, [data-offline-shell] *::before, [data-offline-shell] *::after { box-sizing: border-box; }
 [data-offline-shell] a { color: inherit; }

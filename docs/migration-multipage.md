@@ -553,3 +553,7 @@ et les mêmes clés de contenu ; aucun changement dans le lecteur.
 Les catégories contenant des fiches locales restent visibles pendant la
 consultation. La tuile active reprend le dégradé vert des fiches et les
 autres conservent le dégradé gris. Les liens de catégorie restent natifs.
+
+Une fiche ouverte depuis le socle conserve la catégorie hors ligne pour
+« Retour au catalogue », même après rétablissement du réseau. Les fiches
+ouvertes depuis le catalogue en ligne conservent leur destination habituelle.
