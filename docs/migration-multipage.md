@@ -536,3 +536,8 @@ Recette : enregistrer avant la mise à jour, puis contrôler les trois états de
 la barre, les renvois et le vocabulaire dans le même profil sans vider le cache.
 Retour arrière : annuler le commit sur dev. Les téléchargements existants
 restent compatibles.
+
+Les variantes bleue et verte reprennent le centre sombre et les deux bords
+éclaircis de la barre d'origine. Le téléchargement remplace ce fond par une
+jauge pleine hauteur, d'une seule couleur. Le plein reste visible une seconde
+après validation de la copie, puis rend la place au dégradé.

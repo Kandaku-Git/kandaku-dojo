@@ -106,13 +106,17 @@
   const entryFor = (id) => shelf.saved.find((item) => item.id === id);
   const inherited = (id) => shelf.inherited?.includes(id);
 
+  function paintMode(ui, mode) {
+    ui.bar.dataset.mode = mode;
+    ui.title.textContent = ui.label + (mode === "solo" ? " (diagramme local)" : mode === "links" ? " (local)" : "");
+  }
+
   function paint(ui) {
-    const { id, kind, bar, title, label, state, buttons } = ui;
+    const { id, kind, state, buttons } = ui;
     const entry = entryFor(id);
     const shared = inherited(id);
     const local = entry?.complete || shared;
-    bar.dataset.mode = local ? kind === "kata" && entry.mode === "solo" ? "solo" : "links" : "online";
-    title.textContent = label + (local ? bar.dataset.mode === "solo" ? " (diagramme local)" : " (local)" : "");
+    paintMode(ui, local ? kind === "kata" && entry?.mode === "solo" ? "solo" : "links" : "online");
     state.textContent = entry ? (!entry.complete ? "Enregistrement incomplet" : entry.mode === "links" ?
       "Kata et renvois enregistrés" : kind === "kata" ? "Kata seul enregistré" : "Technique enregistrée") :
       shared ? "Disponible avec le kata enregistré" : "Non enregistré · lecture en ligne";
@@ -194,28 +198,47 @@
     ui.text.hidden = false;
   }
 
+  function fill(ui, percent) {
+    ui.progress.value = percent;
+    ui.bar.style.setProperty("--offline-fill", percent + "%");
+  }
+
+  function endFill(ui) {
+    ui.progress.hidden = true;
+    delete ui.bar.dataset.transfer;
+    ui.bar.style.removeProperty("--offline-fill");
+  }
+
   async function run(ui, action, mode) {
     if (busy) return;
     busy = true;
     showMenu(ui, false);
     ui.toggle.focus();
-    ui.progress.dataset.mode = ui.kind === "technique" ? "links" : mode || entryFor(ui.id)?.mode || "solo";
-    if (action === "save" || action === "repair") {
+    const downloading = action === "save" || action === "repair";
+    if (downloading) {
+      ui.bar.dataset.transfer = ui.kind === "technique" ? "links" : mode || entryFor(ui.id)?.mode || "solo";
+      ui.progress.max = 100;
+      fill(ui, 0);
       ui.progress.hidden = false;
-      ui.progress.removeAttribute("value");
     }
     report(ui, ["verify", "remove", "downgrade"].includes(action) ? "Contrôle du stockage…" : "Préparation du téléchargement…");
     const job = request(action, ui.id, mode, ({ done, total }) => {
-      ui.progress.max = total || 1;
-      ui.progress.value = total ? done : 1;
-      report(ui, "Enregistrement — " + (total ? Math.floor(done / total * 100) : 100) + "% · " + amount(done) + " / " + amount(total));
+      // Le worker peut encore rejeter la copie après avoir reçu le dernier octet.
+      const percent = total ? Math.min(99, Math.floor(done / total * 100)) : 0;
+      fill(ui, percent);
+      report(ui, "Enregistrement — " + percent + "% · " + amount(done) + " / " + amount(total));
     });
-    if (action === "save" || action === "repair") {
+    if (downloading) {
       ui.cancel.hidden = false;
       ui.cancel.onclick = () => { job.cancel(); ui.cancel.hidden = true; };
     }
     try {
       const result = await job.result;
+      if (downloading) {
+        paintMode(ui, ui.bar.dataset.transfer);
+        fill(ui, 100);
+        ui.cancel.hidden = true;
+      }
       let output;
       if (action === "verify") output = result.valid ? "Fiche et socle vérifiés." :
         "Enregistrement incomplet (" + result.missing + " fichier(s)). Lance Réparer.";
@@ -224,7 +247,12 @@
       else if (action === "repair") output = result.files ?
         "Fiche réparée · " + result.files + " fichier(s) récupéré(s)." : "Aucune réparation nécessaire.";
       else output = "Enregistrement vérifié · " + amount(result.bytes) + " téléchargés.";
-      await load();
+      const hold = downloading ? new Promise(resolve => setTimeout(() => {
+        endFill(ui);
+        resolve();
+      }, 1000)) : Promise.resolve();
+      try { await load(); }
+      finally { await hold; }
       report(ui, output);
       if (action === "verify" && !result.valid) showMenu(ui, true);
       channel?.postMessage({ changed: true });
@@ -232,7 +260,7 @@
       report(ui, error.message || "L'action a échoué. La copie précédente est conservée.");
       showMenu(ui, true);
     } finally {
-      ui.progress.hidden = true;
+      endFill(ui);
       ui.cancel.hidden = true;
       ui.cancel.onclick = null;
       busy = false;
