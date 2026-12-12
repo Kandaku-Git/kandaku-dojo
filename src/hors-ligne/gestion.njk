@@ -1,0 +1,14 @@
+---
+layout: base.njk
+noindex: true
+section: gestion
+title: Gestion des enregistrements
+description: Gérer les fiches du Dojo enregistrées sur cet appareil.
+pagination:
+  data: offlineShell.management
+  size: 1
+  alias: route
+permalink: "{{ route }}index.html"
+eleventyExcludeFromCollections: true
+---
+{% include "gestion.njk" %}

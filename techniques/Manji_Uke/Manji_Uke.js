@@ -19,9 +19,9 @@ window.DESCRIPTION = `
 
 C'est un double blocage :
 <br>
-. Jodan <b><a class=kata_technique href="d_uchiuke.html" onClick="newWindow(410,770)" target="coverwindow"> Uchi Uke </a></b> sur l'arrière
+. Jodan <b><a class=kata_technique href="/techniques/uchi-uke/"> Uchi Uke </a></b> sur l'arrière
 <br>
-. <b><a class=kata_technique href="d_gedanbarai.html" onClick="newWindow(310,740)" target="coverwindow"> Gedan Barai </a></b> sur l'avant
+. <b><a class=kata_technique href="/techniques/gedan-barai/"> Gedan Barai </a></b> sur l'avant
 		<span class="technique_corps">
 <br>
 <br>

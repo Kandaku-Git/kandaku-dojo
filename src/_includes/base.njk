@@ -7,13 +7,14 @@
   <title>{{ info.title if info else title }} — Kandaku Dojo</title>
   <meta name="description" content="{{ info.description if info else description }}">
   <link rel="canonical" href="{{ seo.origin }}{{ page.url | escape }}">
-  {% if seo.preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  {% if seo.noindex or noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <link rel="apple-touch-icon" href="/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&amp;family=Oswald:wght@400;600&amp;family=Lobster&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ assetsVersionnes['/scripts/styles.css'] }}">
+  {% if offlineShell.enabled %}<link rel="stylesheet" href="/_hors-ligne/commandes.css">{% endif %}
   <style>
     #sideMenu a.menu-item { font-family: Arial, sans-serif; line-height: normal; text-decoration: none; }
   </style>
@@ -43,14 +44,19 @@
     <nav id="sideMenu" class="side-menu" aria-label="Navigation principale">
       <ul class="menu-root" id="menuRoot">
         {% for item in site.navigation %}
-        <li{% if item.separatorBefore %} class="menu-separated-item"{% endif %}><a href="{{ item.url | escape }}"{% if item.legacy %} data-legacy="{{ item.legacy }}"{% endif %} class="menu-item{% if item.dataSection == section %} is-active{% endif %}"{% if item.dataSection == section %} aria-current="page"{% endif %}>{{ item.label | escape }}</a></li>
+        <li{% if item.separatorBefore or (offlineShell.enabled and item.dataSection == "tuto") %} class="menu-separated-item"{% endif %}><a href="{{ item.url | escape }}"{% if item.legacy %} data-legacy="{{ item.legacy }}"{% endif %} class="menu-item{% if item.dataSection == section %} is-active{% endif %}"{% if item.dataSection == section %} aria-current="page"{% endif %}>{{ item.label | escape }}</a></li>
+        {% if offlineShell.enabled and item.dataSection == "liens" %}
+        <li class="menu-separated-item"><a href="/gestion-des-enregistrements/" class="menu-item{% if section == 'gestion' %} is-active{% endif %}"{% if section == 'gestion' %} aria-current="page"{% endif %}>Gestion des enregistrements</a></li>
+        {% endif %}
         {% endfor %}
+        {% if offlineShell.enabled %}<li><a href="/mes-fiches-hors-ligne/" class="menu-item">Mes fiches hors ligne</a></li>{% endif %}
       </ul>
     </nav>
     <main class="main-content">{{ content | safe }}</main>
   </div>
   <script src="{{ assetsVersionnes['/scripts/navigation-multipage.js'] }}"></script>
   {% for script in pageScripts %}<script defer src="{{ script | escape }}"></script>{% endfor %}
+  {% if offlineShell.enabled %}<script defer src="/_hors-ligne/commandes.js"></script>{% endif %}
   {% if section == "accueil" and site.speedInsights %}
   <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
   <script defer src="/_vercel/speed-insights/script.js"></script>

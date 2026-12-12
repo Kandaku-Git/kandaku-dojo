@@ -1,0 +1,18 @@
+<section class="content-section is-active" data-storage aria-labelledby="gestion-title">
+  <h2 id="gestion-title">Gestion des enregistrements</h2>
+  <div class="storage-summary">
+    <div class="line-metal"><strong id="tech-count">–</strong> Techniques</div>
+    <div class="line-metal"><strong id="solo-count">–</strong> Diagrammes seuls</div>
+    <div class="line-metal"><strong id="kata-count">–</strong> Katas complets</div>
+  </div>
+  <p id="storage-size"></p>
+  <p id="remaining"></p>
+  <div class="storage-actions">
+    <button class="line-metal" id="save-all" disabled>Tout enregistrer</button>
+    <button class="line-metal" id="stop-all" hidden>Interrompre</button>
+    <button class="line-metal" id="clear-all" disabled>Tout supprimer</button>
+  </div>
+  <progress hidden aria-label="Fiches vérifiées"></progress>
+  <p role="status" data-offline-status>Vérification du stockage local…</p>
+  <a class="line-metal" href="/mes-fiches-hors-ligne/">Mes fiches hors ligne</a>
+</section>

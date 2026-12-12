@@ -3,6 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const loadCatalogue = require("../src/_data/catalogue.js");
+const { referencesForFiche } = require("./kplayer-references.cjs");
 
 const output = path.resolve("_site");
 const catalogue = loadCatalogue();
@@ -13,6 +14,7 @@ const directoryEntries = new Map();
 const checkedImages = new Set();
 const targets = new Set();
 let references = 0;
+const webpExpected = require("./build-target.cjs").current.visitors;
 
 function entries(directory) {
   if (!directoryEntries.has(directory)) {
@@ -49,32 +51,6 @@ function checkFile(relative, fiche = null) {
   return null;
 }
 
-function readLabels(script, id) {
-  const definitions = [...script.matchAll(/^[ \t]*window\.(DONNEES(?:_[A-Za-z0-9_]+)?)[ \t]*=/gm)];
-  const definition = definitions.findLast((match) => match[1] === "DONNEES") ??
-    definitions.findLast((match) => match[1] === "DONNEES_" + id.toUpperCase());
-  if (!definition) throw new Error("déclaration DONNEES introuvable");
-  // Les fiches stockent leurs légendes sous forme de littéral statique.
-  // Une déclaration calculée doit être signalée, jamais exécutée ou ignorée.
-  const quoted = /^\s*`([^`\\]*)`\s*;/.exec(script.slice(definition.index + definition[0].length));
-  if (!quoted || quoted[1].includes("${")) throw new Error("DONNEES doit être un littéral statique sans échappement");
-  const labels = new Map();
-  for (const line of quoted[1].split("\n")) {
-    const row = /^([a-zA-Z0-9_-]+)(.*)$/.exec(line.trim());
-    if (row && /_L[12]$/.test(row[1])) labels.set(row[1], row[2].trim());
-  }
-  return labels;
-}
-
-function* links(text) {
-  for (const match of text.matchAll(/<<([^>]+)>><([^>]+)>|<([^>]+)>/g)) {
-    const label = (match[1] ?? match[3]).trim();
-    const raw = (match[2] ?? match[3]).trim();
-    if (match[3] && (raw.startsWith("span") || raw.startsWith("/span"))) continue;
-    if (raw) yield { label, target: raw.replace(/\s+/g, "_") };
-  }
-}
-
 if (!fs.existsSync(output)) {
   console.error("[KPlayer] Le dossier _site est absent. Lance d’abord npm run build.");
   process.exitCode = 1;
@@ -89,6 +65,13 @@ if (!fs.existsSync(output)) {
       resources.push(fiche.script);
       errors.push(fiche.title + " — données du KPlayer : " + scriptProblem);
     }
+    const isGodan = fiche.id === "Heian_Godan";
+    if ((isGodan || webpExpected) && !scriptProblem) {
+      const data = fs.readFileSync(path.join(output, fiche.script), "utf8");
+      const extension = data.match(/^\s*window\.EXTENSION\s*=\s*[`'"](\.[a-z0-9]+)(?:\?v=[a-f0-9]{24})?[`'"]/m)?.[1];
+      const expected = webpExpected ? ".webp" : ".png";
+      if (extension !== expected) errors.push(`${fiche.title} - extension attendue : ${expected}`);
+    }
     for (const [index, image] of fiche.images.entries()) {
       checkedImages.add(image);
       const problem = checkFile(image, fiche);
@@ -97,33 +80,38 @@ if (!fs.existsSync(output)) {
         errors.push(fiche.title + " — diapo " + (index + 1) + " — " + problem);
       }
     }
+    if (webpExpected) {
+      for (const [index, image] of fiche.images.entries()) {
+        const webp = image.replace(/\.(png|gif)$/, ".webp");
+        const problem = checkFile(webp, fiche);
+        if (problem) {
+          resources.push(webp);
+          errors.push(`${fiche.title} - WebP ${index + 1} - ${problem}`);
+        }
+      }
+    }
     if (resources.length) missingByFiche.set(fiche.id, resources);
   }
 
   for (const fiche of fiches.values()) {
     if (missingByFiche.get(fiche.id)?.includes(fiche.script)) continue;
     const script = fs.readFileSync(path.join(output, fiche.script), "utf8");
-    let labels;
+    let outgoing;
     try {
-      labels = readLabels(script, fiche.id);
+      outgoing = [...referencesForFiche(script, fiche)];
     } catch (error) {
       errors.push(fiche.title + " — " + fiche.script + " — " + error.message);
       continue;
     }
-    for (const [index, image] of fiche.images.entries()) {
-      const base = path.posix.basename(image).split(".")[0];
-      for (const line of ["L1", "L2"]) {
-        for (const { label, target } of links(labels.get(base + "_" + line) || labels.get("FIXE_" + line) || "")) {
-          references++;
-          targets.add(target);
-          const origin = fiche.title + " — diapo " + (index + 1) + " (" + line + ") — « " + label + " »";
-          if (!fiches.has(target)) {
-            errors.push(origin + " — cible non publiée ou casse incorrecte (techniques/" + target + "/" + target + ".js)");
-          } else if (missingByFiche.has(target)) {
-            errors.push(origin + " — cible incomplète : " + missingByFiche.get(target).join(", "));
-          }
-        }
-      }
+    for (const { label, target, index, line } of outgoing) {
+    references++;
+    targets.add(target);
+    const origin = fiche.title + " — diapo " + (index + 1) + " (" + line + ") — « " + label + " »";
+    if (!fiches.has(target)) {
+      errors.push(origin + " — cible non publiée ou casse incorrecte (techniques/" + target + "/" + target + ".js)");
+    } else if (missingByFiche.has(target)) {
+      errors.push(origin + " — cible incomplète : " + missingByFiche.get(target).join(", "));
+    }
     }
   }
 

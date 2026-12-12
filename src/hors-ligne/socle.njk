@@ -1,0 +1,19 @@
+---
+layout: offline-shell.njk
+pagination:
+  data: offlineShell.pages
+  size: 1
+  alias: offlinePage
+permalink: "{{ offlinePage.output }}index.html"
+eleventyExcludeFromCollections: true
+---
+{% if offlinePage.mode == "manage" %}
+{% include "gestion.njk" %}
+{% else %}
+<nav aria-label="Catégories enregistrées" class="offline-categories" data-offline-categories></nav>
+<section data-offline-category-view hidden aria-labelledby="offline-category-title">
+  <h2 id="offline-category-title"></h2>
+</section>
+<p data-offline-status>Vérification du stockage local…</p>
+<ul class="offline-saved" data-offline-saved></ul>
+{% endif %}

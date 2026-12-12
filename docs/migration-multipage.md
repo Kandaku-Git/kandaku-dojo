@@ -526,3 +526,136 @@ Ce changement n’accélère pas le téléchargement de la page suivante.
 
 Retour arrière : annuler le commit de navigation. Aucun changement dans
 les fichiers du KPlayer ni dans les illustrations.
+
+## Présentation et renvois du pilote hors ligne sur dev
+
+Le service worker livre la présentation des barres aux pages déjà mises en
+cache. Il neutralise les seuls liens techniques dans le script servi au kata
+local sans renvois. Il ne réécrit ni le script d'origine ni les packs conservés.
+Recette : enregistrer avant la mise à jour, puis contrôler les trois états de
+la barre, les renvois et le vocabulaire dans le même profil sans vider le cache.
+Retour arrière : annuler le commit sur dev. Les téléchargements existants
+restent compatibles.
+
+Les variantes bleue et verte reprennent le centre sombre et les deux bords
+éclaircis de la barre d'origine. Le téléchargement remplace ce fond par une
+jauge pleine hauteur, d'une seule couleur. Le plein reste visible une seconde
+après validation de la copie, puis rend la place au dégradé.
+
+Le menu distingue la copie enregistrée de la préférence de lecture,
+mémorisée par fiche. Recharger garde le mode de la copie et valide les
+nouveaux fichiers avant de remplacer la version précédente. Une technique
+partagée est conservée après retrait de ses katas. La navigation allégée
+affiche uniquement les catégories et fiches locales vérifiées.
+Retour arrière sur dev : annuler ce lot. Le stockage garde le même format
+et les mêmes clés de contenu ; aucun changement dans le lecteur.
+
+Les catégories contenant des fiches locales restent visibles pendant la
+consultation. La tuile active reprend le dégradé vert des fiches et les
+autres conservent le dégradé gris. Les liens de catégorie restent natifs.
+
+Une fiche ouverte depuis le socle conserve la catégorie hors ligne pour
+« Retour au catalogue », même après rétablissement du réseau. Les fiches
+ouvertes depuis le catalogue en ligne conservent leur destination habituelle.
+
+Heian Godan dispose de copies PNG en 350 × 350 px dans
+`techniques/Heian_Godan/dev-350`. Seul le build Preview de la branche dev
+les publie, aux adresses habituelles du lecteur. Les originaux 1 024 ×
+1 024 px restent intacts et sont utilisés dans les autres builds. Ce changement
+n'ajoute pas Heian Godan au pilote hors ligne et ne touche pas à la cadence.
+Pour l'annuler, retirer la substitution dans `eleventy.config.js`.
+
+Le même filtre de build publie les copies de `assets-dev/travaux.png`
+(350 × 350 px) et `assets-dev/favicon.png` (175 × 175 px) sous leurs
+adresses habituelles. Aucun original n'est remplacé dans les sources.
+
+Le bouton « Tester l’image de secours », réservé à la catégorie Kata de
+dev, déclenche une erreur de décodage dans un KPlayer de recette. Il
+permet de contrôler `travaux.png` sans rendre une vraie illustration
+indisponible ni changer le lecteur utilisé par les fiches.
+
+### WebP sans perte de Heian Godan sur dev
+
+Les 34 PNG dev de 350 x 350 px ont une variante WebP sans perte dans
+`techniques/Heian_Godan/dev-350-webp`. Les pixels RGBA et les dimensions
+ont ete verifies sur les 34 images. Total : 847 032 octets contre 1 166 693
+octets en PNG, soit 319 661 octets de moins (-27,4 %).
+
+Seul le build Preview de la branche dev publie ces WebP et change
+l'extension dans les donnees generees de Heian Godan. Les adresses PNG
+restent valides et les autres builds servent les PNG habituels. Le check
+KPlayer controle l'extension attendue et la presence des 34 WebP sur dev.
+Pour revenir a la recette PNG, annuler ce lot. Les PNG et les scripts
+sources du lecteur ne sont pas modifies.
+
+### Catalogue hors ligne et illustrations du 12 décembre 2026
+
+Périmètre réservé à Preview/dev, référence c0d7067. La production garde les
+GIF et PNG. Les 71 fiches uniques du catalogue fournissent 64 techniques et
+7 katas. Le contrôle KPlayer suit 425 renvois vers 42 cibles. Le manifeste
+refuse les cycles et les ressources manquantes. Les anciens chemins restent
+publiés. Les scripts de données générés versionnent les URL WebP par empreinte
+de la série. Le lecteur et son rythme restent inchangés.
+
+Reproduction depuis la racine avec Node 24, Python et Pillow 13.0.0, hors build
+automatique, via `python scripts/illustrations.py`. Le script reconstruit les
+309 variantes GIF dans assets-dev/techniques et [l’inventaire](illustrations-dev.csv).
+Il vérifie les 34 WebP de Godan contre les PNG dev sans les réencoder. Les
+44 réductions utilisent BOX en RGBA, côté maximal 350, arrondi proportionnel.
+Les 343 décodages ont les mêmes pixels RGBA que leur référence. Juji Uke 1
+utilise deux trames complètes de 500 et 700 ms en boucle infinie. Une divergence
+arrête la conversion. Relancer le script après modification d’un dessin.
+Le build dev vérifie les empreintes des originaux et des variantes.
+
+| Fichiers en octets | Originaux | dev avant | WebP à taille dev initiale | dev après |
+| --- | ---: | ---: | ---: | ---: |
+| 309 GIF | 2 503 679 | 2 503 679 | 1 896 068 | 1 808 364 |
+| 34 Godan | 10 621 384 | 847 032 | 847 032 | 847 032 |
+| Total | 13 125 063 | 3 350 711 | 2 743 100 | 2 655 396 |
+
+Les URL et dimensions initiales ont été relevées en lecture forcée sur dev.
+Les octets sont ceux des fichiers correspondants du build, hors transport HTTP.
+Le WebP seul économise 607 611 octets, puis la réduction 87 704 octets
+supplémentaires à encodage identique. Certaines illustrations peuvent grossir.
+Ces chiffres ne mesurent ni le quota ni l’espace physique du navigateur.
+
+Voir [la recette hors ligne](hors-ligne-pilote.md) pour les tests, les risques
+de quota et la reprise. Retour arrière sur dev par `git revert <commit-du-lot>`
+puis push normal. Garder le cache et son schéma 3. Le pilote précédent limite
+de nouveau la gestion des nouvelles fiches. Vérifier les copies et la mise à
+jour du worker après retour arrière. Aucune intervention sur main ou le DNS.
+
+### Qualification visuelle depuis 4944b0a
+
+Seul le lien de gestion du socle passe au noir. Le bilan conserve son calcul
+et affiche « Espace libre restant » sur une ligne distincte si le navigateur
+fournit le quota. Le worker embarque les commandes CSS et JS au build. Son
+contenu change sans changement de nom du cache ni purge. Une première visite
+connectée est nécessaire pour obtenir le nouveau worker.
+
+Contrôles locaux sur profils isolés : build Preview/dev, KPlayer, 13 tests,
+transition depuis 4944b0a sur Chrome et Firefox, largeur de 320 à 1 440 px,
+absence de quota, navigation par le lien sous WebKit. Sur Chrome, après
+réouverture hors réseau, 71 lecteurs et 343 images disponibles. En production
+simulée, le hors ligne et les WebP des fiches restent exclus. Une activation
+et une qualification distinctes sont nécessaires avant livraison. Pour annuler
+ces deux retouches, révoquer leur commit par git revert sur dev et vérifier
+l’activation du worker précédent sans effacer le stockage.
+
+## 13 décembre 2026 — Préparation de la première livraison hors ligne
+
+Cette section remplace les anciennes restrictions au pilote Dev. Base Git de la préparation sur refonte issue de dev fdb301e, main 026661c. Publication de recette uniquement. Aucun changement de production, de DNS ou des originaux kDrive.
+
+La fonction target de scripts/build-target.cjs décide du rendu Eleventy, des contrôles KPlayer et de la politique robots. Le manifeste suit le même socle via offlineShell. Production avec branche main active les lecteurs WebP et le hors ligne. Toute Preview les active avec noindex et robots Disallow. Seule la Preview dev ajoute la page de secours et son entrée de catégorie. Sans cible reconnue, rendu historique et non indexable. Les 88 canoniques restent sur dojo.kandaku.com. Gestion et navigation sont non indexables et absentes du sitemap.
+
+Le favicon 175 px et le secours travaux 350 px conservent leurs URL et réduisent les transferts. Les 34 PNG réduits de Godan restent propres à dev. Les autres sorties conservent les PNG historiques et les GIF aux anciennes adresses. Les 343 WebP contrôlés par empreinte servent au lecteur, y compris Godan 34. Les deux ancres de Manji Uke rejoignent directement /techniques/uchi-uke/ et /techniques/gedan-barai/ sans dépendre de l’ancien ouvreur de fenêtre.
+
+Contrôles en copies propres avec Node 24, npm ci, npm run build puis node --test scripts/*.test.cjs. 17 tests réussis par cible sur preview/dev, preview/qualification et production/main. Sur la sortie production, 102 documents HTML dont la vérification Google, 71 lecteurs, 425 renvois vers 42 fiches et 343 images décodées. Relecture hors connexion des 71 fiches sous Chromium après fermeture. Les 71 copies et le mode de lecture ont survécu au changement de worker sur profils persistants Chromium, Firefox et WebKit Windows. Les données privées ou évincées restent fragiles. La recette iOS physique reste distincte.
+
+Avant publication, répéter le repli avec un worker à la même adresse. Un retour Git seul peut laisser le worker installé. Les deux nouvelles règles de cache imposent la revalidation du worker et du manifeste. Les seules URL déclarées immuables par vercel.json portent une empreinte de 24 caractères. Les enregistrements Dev ne suivent pas le visiteur en production.
+
+La [procédure de livraison et de repli](livraison-hors-ligne.md) décrit le secours testé hors production et les vérifications après reconnexion.
+
+## 13 décembre 2026 — Livraison autorisée
+
+Suppression de la ligne « Tester l’image de secours » dans Kata et de sa page sur toutes les cibles. Le secours réel du lecteur et les variantes PNG Dev restent disponibles. Les tests interdisent désormais la page et son lien en Preview aussi. Vérifier les sept katas, le build des deux cibles, les empreintes de production face à bcce07a et les contrôles du guide de livraison. Une ancienne page en cache peut nécessiter un rechargement. Pour restaurer le seul test en recette, inverser ce changement sur dev. Pour retirer le hors ligne, suivre le repli spécifique du guide, en conservant le script à la racine.

@@ -3,7 +3,7 @@ permalink: /robots.txt
 eleventyExcludeFromCollections: true
 ---
 User-agent: *
-{% if seo.preview -%}
+{% if seo.noindex -%}
 Disallow: /
 {% else -%}
 Allow: /

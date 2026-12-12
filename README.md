@@ -10,7 +10,7 @@ Liens externes :
 ## A faire
 - [ ] Ajouter les déplacements
 - [ ] Ajouter et vérifier les katas manquants
-- [ ] Techniques hors ligne
+- [x] Techniques hors ligne sur dev, katas et [gestion des enregistrements](docs/hors-ligne-pilote.md)
 - [ ] Humaniser les schemas
 
 ## Développement local
