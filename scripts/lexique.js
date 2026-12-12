@@ -1175,7 +1175,6 @@ const entries = [
   {"term": "Uki", "def": "Projection flottante, faire flotter",},
   {"term": "Uki Goshi", "def": "Hanche flottée. Projection flottante de la hanche",},
   {"term": "Uki Otoshi", "def": "Renversement flottant",},
-  {"term": "Uki Waza", "def": "Technique flottante",},
   {"term": "Ura", "def": "En revers, retourné, dos, dessus",},
   {"term": "Ura Chidori Ashi", "def": "Pas croisé vers l'arrière",},
   {"term": "Ura Kasumi Geri", "def": "Coup de pied en crochet donné en pivotant",},
