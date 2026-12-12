@@ -667,3 +667,5 @@ Dans la gestion, le titre « Mes fiches hors ligne » précède trois liens filt
 ### 13 décembre 2026 — Liste intégrée à la gestion
 
 Les trois boutons déplient une liste unique sous les compteurs. Un deuxième clic la replie. Les anciennes URL filtrées restent disponibles. Chrome en profil isolé a validé le changement de catégorie sans navigation, le cas vide, le repli et les options de fiche, avec contrôle hors réseau des trois catégories. Les 17 tests passent sur le build production. Un rechargement en ligne peut être nécessaire pour actualiser les commandes. Inverser ce commit pour rétablir les liens sans toucher au stockage.
+
+Le bouton déplié utilise un dégradé radial noir et vert ou noir et bleu pour les diagrammes seuls. Vérifier les couleurs calculées avec et sans réseau et le retour au gris des boutons inactifs. Inverser le commit de style pour restaurer le contour.
