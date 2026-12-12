@@ -6,50 +6,15 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="/_hors-ligne/commandes.css">
   <script defer src="/_hors-ligne/commandes.js"></script>
-  <title>{{ offlinePage.title | escape }} — Kandaku Dojo hors ligne</title>
-  <style>
-    :root{color-scheme:dark;font:100%/1.5 system-ui,sans-serif;background:#14141a;color:#fff}
-    *{box-sizing:border-box}
-    body{margin:0}
-    header,main{max-width:62rem;margin:auto;padding:1rem}
-    header{border-bottom:1px solid #44445a}
-    .brand{font-weight:750;font-size:1.35rem}
-    a{color:inherit}
-    a:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
-    .navigation{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0}
-    .navigation a,.navigation span{display:inline-block;padding:.65rem .8rem;border:1px solid #44445a;border-radius:.5rem}
-    .navigation span{color:#d0ccdb}
-    .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.65rem;list-style:none;padding:0}
-    .tiles a,.fiches a{display:block;padding:.8rem;border-radius:.5rem;background:linear-gradient(145deg,#373646,#242430);text-decoration:none}
-    .tiles a[aria-current="page"]{outline:2px solid #e95d72}
-    .fiches{padding:0;list-style:none}
-    .fiches li{margin:.5rem 0}
-    .notice{color:#d0ccdb}
-    .shortcuts a{display:inline-block;padding:.55rem .65rem}
-    h1{line-height:1.15}
-  </style>
+  <title>Kandaku Dojo hors ligne</title>
 </head>
-<body>
-  <header>
-    <a class="brand" href="/">Kandaku Dojo</a>
+<body data-offline-shell>
+  <header class="offline-shell-header">
+    <h1>Kandaku Dojo</h1>
     <p>Navigation hors ligne</p>
-    <details>
-      <summary>Menu du site</summary>
-      <nav aria-label="Menu du site">
-        <ul class="navigation">
-        {% for item in offlineShell.navigation %}
-          <li>{% if item.available %}<a href="{{ item.url | escape }}">{{ item.label | escape }}</a>{% else %}<span>{{ item.label | escape }} · connexion nécessaire</span>{% endif %}</li>
-        {% endfor %}
-        </ul>
-      </nav>
-    </details>
-    <nav class="shortcuts" aria-label="Raccourcis hors ligne">
-      <a href="/techniques/">Techniques</a>
-      <a href="/mes-fiches-hors-ligne/">Mes fiches hors ligne</a>
-    </nav>
+    <a class="offline-shell-access" href="/?lecture=en-ligne" data-offline-go-online>Accéder au site en ligne</a>
   </header>
-  <main>
-    <h1>{{ offlinePage.title | escape }}</h1>
+  <main class="offline-shell-main">
     {{ content | safe }}
   </main>
 </body>

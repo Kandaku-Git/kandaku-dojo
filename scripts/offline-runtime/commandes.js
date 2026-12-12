@@ -1,19 +1,21 @@
 (() => {
   "use strict";
   const protocol = "kandaku-offline-1";
-  const path = location.pathname;
   const view = new URL(location.href);
-  const format = (bytes) => new Intl.NumberFormat("fr-FR", {
-    maximumFractionDigits: 1,
-    style: "unit", unit: bytes >= 1048576 ? "megabyte" : "kilobyte"
-  }).format(bytes / (bytes >= 1048576 ? 1048576 : 1024));
-  const amount = (bytes) => bytes ? format(bytes) : "0 octet";
+  const offline = document.body.hasAttribute("data-offline-shell");
+  const landing = "/navigation-hors-ligne/";
   const pilot = { Heian_Shodan: "kata", Hachiji_Dachi: "technique" };
   const list = document.querySelector("[data-offline-saved]");
   const status = document.querySelector("[data-offline-status]");
   const panels = new Map();
-  let worker, busy = false, channel, nextMenu = 0;
-  let shelf = { saved: [], inherited: [], bytes: 0 };
+  let worker, busy = false, opening = false, nextMenu = 0, channel;
+  let shelf = { saved: [], preferences: {}, categories: [] };
+  const entryFor = (id) => shelf.saved.find(item => item.id === id);
+  const routeWith = (href, mode) => {
+    const url = new URL(href, location.origin);
+    url.searchParams.set("lecture", mode === "local" ? "locale" : "en-ligne");
+    return url.pathname + url.search + url.hash;
+  };
 
   function node(tag, label, parent) {
     const element = document.createElement(tag);
@@ -22,21 +24,34 @@
     return element;
   }
 
-  function request(action, id, mode, onProgress) {
+  function request(action, id, mode, onProgress, temporary) {
     const job = crypto.randomUUID();
     const port = new MessageChannel();
-    let task;
+    const task = navigator.serviceWorker.controller || worker;
     const result = new Promise((resolve, reject) => {
       port.port1.onmessage = ({ data }) => {
         if (data.progress) { onProgress?.(data.progress); return; }
         port.port1.close();
-        if (data.error) reject(new Error(data.error));
+        if (data.error) reject(Object.assign(new Error(data.error), { temporary: data.temporary }));
         else resolve(data.result);
       };
-      task = navigator.serviceWorker.controller || worker;
-      task.postMessage({ protocol, action, id, mode, job }, [port.port2]);
+      task.postMessage({ protocol, action, id, mode, job, temporary }, [port.port2]);
     });
     return { result, cancel: () => task.postMessage({ protocol, action: "cancel", job }) };
+  }
+
+  function popup(message) {
+    return new Promise(resolve => {
+      const dialog = node("dialog", "", document.body);
+      dialog.className = "offline-popup";
+      dialog.setAttribute("aria-label", message);
+      node("p", message, dialog);
+      const button = node("button", "Fermer", dialog);
+      button.type = "button";
+      dialog.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("close", () => { dialog.remove(); resolve(); }, { once: true });
+      dialog.showModal();
+    });
   }
 
   function showMenu(ui, open) {
@@ -45,23 +60,36 @@
     }
     ui.menu.hidden = !open;
     ui.toggle.setAttribute("aria-expanded", String(open));
-    if (open) void estimate(ui);
   }
 
-  document.addEventListener("click", (event) => {
+  document.addEventListener("click", event => {
     for (const ui of panels.values()) {
-      if (!ui.menu.hidden && !ui.row.contains(event.target)) showMenu(ui, false);
+      if (!ui.menu.hidden && !ui.row.contains(event.target) && !event.target.closest(".offline-popup")) showMenu(ui, false);
     }
   });
+
+  function plainClick(event) {
+    return !event.defaultPrevented && !event.button && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+  }
+
+  function localMode(entry) {
+    return entry.kind === "kata" && entry.mode === "solo" ? "solo" : "links";
+  }
+
+  function labelMode(ui, mode) {
+    ui.bar.dataset.mode = mode;
+    ui.title.textContent = ui.label + (mode === "solo" ? " (diagramme local)" : mode === "links" ? " (local)" : "");
+  }
 
   function attach(row) {
     if (panels.has(row)) return;
     const id = row.dataset.offlineFiche;
-    const kind = pilot[id];
+    const kind = pilot[id] ?? entryFor(id)?.kind;
     const link = row.querySelector("a");
     if (!kind || !link) return;
     const title = link.querySelector(".line-metal-title") || link;
     const label = title.textContent.trim();
+    const href = link.getAttribute("href");
     const bar = node("div", "", row);
     bar.className = "offline-bar line-metal";
     link.classList.remove("line-metal");
@@ -75,6 +103,7 @@
     const progress = node("progress", "", bar);
     progress.className = "offline-progress";
     progress.setAttribute("aria-label", "Progression de l'enregistrement de " + label);
+    progress.max = 100;
     progress.hidden = true;
     const menu = node("div", "", row);
     menu.className = "offline-actions";
@@ -84,112 +113,161 @@
     const state = node("small", "", menu);
     const buttons = node("div", "", menu);
     buttons.className = "offline-action-list";
-    const space = node("small", "", menu);
     const text = node("p", "", menu);
     text.setAttribute("role", "status");
     text.hidden = true;
     const cancel = node("button", "Annuler le téléchargement", menu);
     cancel.type = "button";
     cancel.hidden = true;
-    const ui = { id, kind, row, bar, link, title, label, toggle, menu, state, buttons, space, text, progress, cancel };
+    const ui = { id, kind, row, bar, link, href, title, label, toggle, menu, state, buttons, text, progress, cancel };
     panels.set(row, ui);
-    toggle.addEventListener("click", () => showMenu(ui, ui.menu.hidden));
-    row.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !menu.hidden) {
-        showMenu(ui, false);
-        toggle.focus();
-      }
+    toggle.addEventListener("click", () => showMenu(ui, menu.hidden));
+    row.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !menu.hidden) { showMenu(ui, false); toggle.focus(); }
+    });
+    link.addEventListener("click", event => {
+      if (!plainClick(event) || ui.bar.dataset.mode !== "online" || toggle.hidden) return;
+      event.preventDefault();
+      void openReader(ui, "online", false);
     });
     paint(ui);
   }
 
-  const entryFor = (id) => shelf.saved.find((item) => item.id === id);
-  const inherited = (id) => shelf.inherited?.includes(id);
-
-  function paintMode(ui, mode) {
-    ui.bar.dataset.mode = mode;
-    ui.title.textContent = ui.label + (mode === "solo" ? " (diagramme local)" : mode === "links" ? " (local)" : "");
-  }
-
   function paint(ui) {
-    const { id, kind, state, buttons } = ui;
+    const { id, kind, state, buttons, link, toggle, href } = ui;
     const entry = entryFor(id);
-    const shared = inherited(id);
-    const local = entry?.complete || shared;
-    paintMode(ui, local ? kind === "kata" && entry?.mode === "solo" ? "solo" : "links" : "online");
-    state.textContent = entry ? (!entry.complete ? "Enregistrement incomplet" : entry.mode === "links" ?
-      "Kata et renvois enregistrés" : kind === "kata" ? "Kata seul enregistré" : "Technique enregistrée") :
-      shared ? "Disponible avec le kata enregistré" : "Non enregistré · lecture en ligne";
+    const available = Boolean(entry?.complete);
+    const selected = available && (offline || shelf.preferences[id] !== "online") ? "local" : "online";
+    labelMode(ui, selected === "local" ? localMode(entry) : "online");
+    toggle.hidden = offline ? !entry || entry.protected : !pilot[id] && !entry;
+    link.href = toggle.hidden && !available ? href : routeWith(href, selected);
+    if (toggle.hidden) showMenu(ui, false);
+    state.hidden = offline;
+    state.textContent = !entry ? "Non enregistré - Lecture en ligne" : !available ? "Enregistrement incomplet" :
+      kind === "kata" ? entry.mode === "links" ? "Kata complet enregistré" : "Diagramme enregistré" : "Technique enregistrée";
     buttons.replaceChildren();
-    function button(label, action, mode, estimating = false) {
-      const el = node("button", label, buttons);
+    function group() {
+      const el = node("div", "", buttons);
+      el.className = "offline-action-group";
+      return el;
+    }
+    function command(parent, label, action, mode) {
+      const el = node("button", label, parent);
       el.type = "button";
-      if (estimating) { el.dataset.mode = mode; el.dataset.label = label; }
       el.addEventListener("click", () => { void run(ui, action, mode); });
     }
-    if (!entry || !entry.complete) {
-      if (!entry) {
-        button(kind === "kata" ? "Enregistrer le kata seul" : shared ? "Enregistrer la technique séparément" : "Enregistrer la technique", "save", "solo", true);
-        if (kind === "kata") button("Enregistrer avec les renvois", "save", "links", true);
+    function reading(parent, label, choice, tint) {
+      const el = node("a", label, parent);
+      el.href = routeWith(href, choice);
+      el.className = "offline-reading";
+      el.dataset.mode = tint;
+      el.addEventListener("click", event => {
+        if (!plainClick(event)) return;
+        event.preventDefault();
+        void openReader(ui, choice, true);
+      });
+    }
+    if (!offline) {
+      if (navigator.onLine || available) {
+        const read = group();
+        if (navigator.onLine) reading(read, "Lecture en ligne", "online", "online");
+        if (available) reading(read, "Lecture locale", "local", localMode(entry));
       }
-    } else if (kind === "kata") {
-      if (entry.mode === "solo") button("Ajouter les renvois", "save", "links", true);
-      else button("Garder le kata seul", "downgrade");
+      const saves = group();
+      if (kind === "kata") {
+        if (!entry?.diagramReady) command(saves, "Enregistrer le diagramme", "save", "solo");
+        if (!available || entry.mode !== "links") command(saves, "Enregistrer le kata", "save", "links");
+      } else if (!available && pilot[id]) command(saves, "Enregistrer la technique", "save", "solo");
+      if (entry) command(saves, "Recharger", "reload");
+      if (!saves.childElementCount) saves.remove();
     }
-    if (entry) {
-      button("Vérifier", "verify");
-      button("Réparer", "repair");
-      button("Supprimer l'enregistrement", "remove");
-    }
-    const url = new URL(ui.link.href, location.origin);
-    url.searchParams.set("lecture", "en-ligne");
-    const online = node("a", "Lire en ligne", buttons);
-    online.className = "offline-online";
-    online.href = url.pathname + url.search;
+    if (entry && !entry.protected) command(group(), offline ? "Supprimer" : "Supprimer l'enregistrement", "remove");
   }
 
-  async function estimate(ui) {
-    if (busy) return;
+  async function checkServer(href) {
+    if (!navigator.onLine) return null;
     try {
-      const quota = await navigator.storage?.estimate?.();
-      ui.space.textContent = "Lot enregistré : " + amount(shelf.bytes) +
-        (quota?.quota && Number.isFinite(quota.usage) ? " · espace estimé libre : " + amount(Math.max(0, quota.quota - quota.usage)) : "");
-    } catch { ui.space.textContent = "Espace du lot : " + amount(shelf.bytes); }
-    for (const button of ui.buttons.querySelectorAll("button[data-mode]")) {
-      if (ui.menu.hidden || busy) break;
-      const label = button.dataset.label;
-      button.textContent = label + " · estimation…";
-      try {
-        const result = await request("estimate", ui.id, button.dataset.mode).result;
-        button.textContent = label + " · +" + amount(result.bytes);
-      } catch { button.textContent = label + " · poids indisponible"; }
+      const result = await fetch(href, { method: "HEAD", cache: "no-store", signal: AbortSignal.timeout(6000) });
+      return [502, 503, 504].includes(result.status) || (result.redirected && new URL(result.url).origin !== location.origin) ? null : result;
+    } catch { return null; }
+  }
+
+  async function openReader(ui, mode, remember) {
+    if (opening) return;
+    opening = true;
+    showMenu(ui, false);
+    const href = routeWith(ui.href, mode);
+    try {
+      if (mode === "online") {
+        const response = await checkServer(href);
+        if (!response) {
+          ui.bar.dataset.error = "network";
+          await popup("Connexion réseau impossible");
+          delete ui.bar.dataset.error;
+          labelMode(ui, "online");
+          location.assign(landing);
+          return;
+        }
+        // Un 404 est une réponse serveur et doit rester une vraie page introuvable.
+        if (!response.ok) { location.assign(href); return; }
+      }
+      if (remember) await request("preference", ui.id, mode).result;
+      location.assign(href);
+    } catch (error) {
+      await popup(error.message);
+    } finally { opening = false; }
+  }
+
+  function offlineView() {
+    const nav = document.querySelector("[data-offline-categories]");
+    const heading = document.querySelector("[data-offline-category-view]");
+    const key = view.searchParams.get("categorie") ??
+      (/^\/techniques\/([a-z0-9-]+)\/$/.exec(view.pathname)?.[1] || null);
+    const complete = shelf.saved.filter(item => item.complete);
+    const groups = shelf.categories.filter(category => complete.some(item => item.categories.includes(category.key)));
+    const category = groups.find(item => item.key === key);
+    nav.hidden = Boolean(category);
+    nav.replaceChildren();
+    heading.hidden = !category;
+    if (category) heading.querySelector("h2").textContent = category.title;
+    else for (const item of groups) {
+      node("a", item.title, nav).href = landing + "?categorie=" + encodeURIComponent(item.key);
     }
+    status.hidden = Boolean(groups.length);
+    status.textContent = groups.length ? "" : "Aucune fiche enregistrée sur cet appareil.";
+    return category ? complete.filter(item => item.categories.includes(category.key)) : [];
   }
 
   function reconcile() {
     if (list) {
+      const items = offline ? offlineView() : shelf.saved;
       for (const row of list.querySelectorAll("[data-offline-fiche]")) {
-        if (!entryFor(row.dataset.offlineFiche)) { panels.delete(row); row.remove(); }
+        if (!items.some(item => item.id === row.dataset.offlineFiche)) { panels.delete(row); row.remove(); }
       }
-      for (const item of shelf.saved) {
+      for (const item of items) {
         if (Array.from(list.children).some(row => row.dataset.offlineFiche === item.id)) continue;
         const row = node("li", "", list);
         row.className = "offline-row";
         row.dataset.offlineFiche = item.id;
-        row.dataset.offlineKind = item.kind;
         node("a", item.label, row).href = item.url;
         attach(row);
       }
-    }
-    if (status) {
-      status.hidden = Boolean(shelf.saved.length);
-      status.textContent = shelf.saved.length ? "" : "Aucune fiche enregistrée sur cet appareil.";
+      if (!offline) {
+        status.hidden = Boolean(items.length);
+        status.textContent = items.length ? "" : "Aucune fiche enregistrée sur cet appareil.";
+      }
+    } else {
+      for (const row of document.querySelectorAll("[data-offline-fiche]")) attach(row);
     }
     for (const ui of panels.values()) paint(ui);
   }
 
   async function load() {
-    shelf = await request("status").result;
+    const result = await request("status").result;
+    shelf = { preferences: {}, categories: [], ...result };
+    if (!result.preferences && !offline && navigator.onLine) {
+      void navigator.serviceWorker.getRegistration().then(registration => registration?.update()).catch(() => {});
+    }
     reconcile();
   }
 
@@ -214,19 +292,17 @@
     busy = true;
     showMenu(ui, false);
     ui.toggle.focus();
-    const downloading = action === "save" || action === "repair";
+    const downloading = action === "save" || action === "reload";
     if (downloading) {
       ui.bar.dataset.transfer = ui.kind === "technique" ? "links" : mode || entryFor(ui.id)?.mode || "solo";
-      ui.progress.max = 100;
       fill(ui, 0);
       ui.progress.hidden = false;
+      report(ui, "Préparation du téléchargement…");
     }
-    report(ui, ["verify", "remove", "downgrade"].includes(action) ? "Contrôle du stockage…" : "Préparation du téléchargement…");
     const job = request(action, ui.id, mode, ({ done, total }) => {
-      // Le worker peut encore rejeter la copie après avoir reçu le dernier octet.
       const percent = total ? Math.min(99, Math.floor(done / total * 100)) : 0;
       fill(ui, percent);
-      report(ui, "Enregistrement — " + percent + "% · " + amount(done) + " / " + amount(total));
+      report(ui, "Enregistrement — " + percent + "%");
     });
     if (downloading) {
       ui.cancel.hidden = false;
@@ -235,30 +311,23 @@
     try {
       const result = await job.result;
       if (downloading) {
-        paintMode(ui, ui.bar.dataset.transfer);
         fill(ui, 100);
         ui.cancel.hidden = true;
       }
-      let output;
-      if (action === "verify") output = result.valid ? "Fiche et socle vérifiés." :
-        "Enregistrement incomplet (" + result.missing + " fichier(s)). Lance Réparer.";
-      else if (action === "remove") output = "Enregistrement supprimé.";
-      else if (action === "downgrade") output = "Kata seul conservé. Les techniques enregistrées séparément ne sont pas supprimées.";
-      else if (action === "repair") output = result.files ?
-        "Fiche réparée · " + result.files + " fichier(s) récupéré(s)." : "Aucune réparation nécessaire.";
-      else output = "Enregistrement vérifié · " + amount(result.bytes) + " téléchargés.";
-      const hold = downloading ? new Promise(resolve => setTimeout(() => {
-        endFill(ui);
-        resolve();
-      }, 1000)) : Promise.resolve();
+      const hold = downloading ? new Promise(resolve => setTimeout(() => { endFill(ui); resolve(); }, 1000)) : Promise.resolve();
       try { await load(); }
       finally { await hold; }
-      report(ui, output);
-      if (action === "verify" && !result.valid) showMenu(ui, true);
+      report(ui, action === "remove" ? "Enregistrement supprimé." : action === "reload" && !result.files ?
+        "La copie est déjà à jour." : "Enregistrement vérifié.");
       channel?.postMessage({ changed: true });
     } catch (error) {
-      report(ui, error.message || "L'action a échoué. La copie précédente est conservée.");
-      showMenu(ui, true);
+      endFill(ui);
+      ui.cancel.hidden = true;
+      if (downloading) ui.bar.dataset.error = "download";
+      await popup(error.message || "Le téléchargement a échoué.");
+      if (error.temporary?.length) await request("discard", ui.id, null, null, error.temporary).result.catch(() => {});
+      delete ui.bar.dataset.error;
+      await load().catch(() => {});
     } finally {
       endFill(ui);
       ui.cancel.hidden = true;
@@ -268,9 +337,7 @@
   }
 
   async function start() {
-    if (!("serviceWorker" in navigator) || !("caches" in window) || !crypto.subtle) {
-      throw new Error("Le stockage hors ligne n'est pas disponible dans ce navigateur.");
-    }
+    if (!("serviceWorker" in navigator) || !("caches" in window) || !crypto.subtle) throw new Error("Stockage hors ligne indisponible.");
     worker = navigator.serviceWorker.controller;
     if (!worker) {
       const registration = await navigator.serviceWorker.register("/kandaku-hors-ligne-sw.js", { updateViaCache: "none" });
@@ -280,16 +347,27 @@
       channel = new BroadcastChannel("kandaku-offline-1");
       channel.onmessage = () => { if (!busy) void load().catch(() => {}); };
     }
-    for (const row of document.querySelectorAll("[data-offline-fiche]")) attach(row);
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (!busy) void load().catch(() => {}); });
+    const access = document.querySelector("[data-offline-go-online]");
+    access?.addEventListener("click", async event => {
+      if (!plainClick(event)) return;
+      event.preventDefault();
+      if (opening) return;
+      opening = true;
+      try {
+        if ((await checkServer(access.href))?.ok) location.assign(access.href);
+        else await popup("Connexion réseau impossible");
+      } finally { opening = false; }
+    });
     await load();
-    // Un retour par l'historique peut restaurer une liste sans recharger la page.
     window.addEventListener("pageshow", ({ persisted }) => { if (persisted && !busy) void load().catch(() => {}); });
-    const reader = document.querySelector("#mon-conteneur[data-technique-id]");
-    const id = reader?.dataset.techniqueId;
-    if (view.searchParams.get("lecture") === "en-ligne" && pilot[id]) {
-      if (!entryFor(id) && !inherited(id)) return;
+    for (const type of ["online", "offline"]) window.addEventListener(type, () => {
+      for (const ui of panels.values()) paint(ui);
+    });
+    const id = document.querySelector("#mon-conteneur[data-technique-id]")?.dataset.techniqueId;
+    if (view.searchParams.get("lecture") === "en-ligne" && entryFor(id)) {
       void request("refresh", id).result.then(() => channel?.postMessage({ changed: true })).catch(() => {});
     }
   }
-  void start().catch((error) => { if (status) { status.hidden = false; status.textContent = error.message; } });
+  void start().catch(error => { if (status) { status.hidden = false; status.textContent = error.message; } });
 })();

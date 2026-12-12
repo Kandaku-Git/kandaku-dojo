@@ -67,7 +67,8 @@ function makeManifest(output = path.resolve("_site")) {
       ...pageAssets(fiche.url)];
     const script = fs.readFileSync(path.join(output, fiche.script), "utf8");
     const direct = sort([...referencesForFiche(script, fiche)].map(ref => ref.target));
-    return [fiche.id, {id: fiche.id, url: fiche.url, label: fiche.title, direct, alone: bundle(ownUrls)}];
+    return [fiche.id, {id: fiche.id, url: fiche.url, label: fiche.title, folder: "/" + path.posix.dirname(fiche.script) + "/",
+      kind: fiche.categories.includes("kata") ? "kata" : "technique", categories: fiche.categories, direct, alone: bundle(ownUrls)}];
   });
   const fiches = Object.fromEntries(definitions);
   for (const fiche of Object.values(fiches)) {

@@ -15,9 +15,9 @@ permalink: "{{ category.url }}index.html"
     {% if entry.separator %}
     <div class="tech-line-break" aria-hidden="true"></div>
     {% else %}
-    {% if offlineShell.enabled and offlineShell.pilot[entry.fiche.id] %}<div class="offline-row" data-offline-fiche="{{ entry.fiche.id }}" data-offline-kind="{{ offlineShell.pilot[entry.fiche.id] }}">{% endif %}
+    {% if offlineShell.enabled %}<div class="offline-row" data-offline-fiche="{{ entry.fiche.id }}">{% endif %}
     <a class="line-metal technique-line technique-link" href="{{ entry.url }}"><span class="line-metal-title">{{ entry.label }}</span></a>
-    {% if offlineShell.enabled and offlineShell.pilot[entry.fiche.id] %}</div>{% endif %}
+    {% if offlineShell.enabled %}</div>{% endif %}
     {% endif %}
     {% endfor %}
   </div>

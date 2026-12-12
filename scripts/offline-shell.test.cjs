@@ -24,19 +24,23 @@ test("socle de neuf routes, autonome et absent du sitemap", () => {
     const limited = body.replace('<script defer src="/_hors-ligne/commandes.js"></script>', "")
       .replace('<link rel="stylesheet" href="/_hors-ligne/commandes.css">', "");
     assert(!/<script\b|(?:src|poster)="[^"]+"|<link\b|https?:\/\//i.test(limited), url);
-    assert.match(body, /href="\/mes-fiches-hors-ligne\/"/);
-    assert.match(body, /Me contacter · connexion nécessaire/);
+    assert.match(body, /data-offline-go-online>Accéder au site en ligne/);
+    assert.match(body, /data-offline-categories/);
+    assert.doesNotMatch(body, /Menu du site|<img\b/);
     assert(files[url].bytes > 0);
   }
 });
 
-test("parcours du socle vers Heian Shodan par les URLs ordinaires", () => {
+test("navigation par catégories locales et maintien des liens canoniques", () => {
   const routes = makeManifest().offlineShell.routes;
-  assert.match(read(routes["/"]), /href="\/techniques\/"/);
-  assert.match(read(routes["/techniques/"]), /href="\/techniques\/kata\/"/);
-  assert.match(read(routes["/techniques/kata/"]), /data-offline-fiche="Heian_Shodan"[^>]+><a href="\/techniques\/heian-shodan\/"/);
+  assert.match(read(routes["/"]), /data-offline-category-view hidden/);
+  assert.match(read(routes["/"]), /href="\/navigation-hors-ligne\/"/);
+  assert.doesNotMatch(read(routes["/techniques/kata/"]), /Heian Shodan/);
   assert.match(read(routes["/mes-fiches-hors-ligne/"]), /data-offline-saved/);
   assert(!read("/techniques/kata/").includes("Navigation hors ligne"));
+  assert.match(read("/techniques/kata/"), /data-offline-fiche="Heian_Shodan"[^>]*>\s*<a[^>]+href="\/techniques\/heian-shodan\/"/);
+  assert.match(read("/navigation-hors-ligne/"), /data-offline-shell/);
+  assert.doesNotMatch(fs.readFileSync("_site/sitemap.xml", "utf8"), /navigation-hors-ligne/);
 });
 
 test("les artefacts du pilote sont inclus et les documents sont vérifiables octet pour octet", () => {

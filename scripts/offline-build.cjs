@@ -19,16 +19,19 @@ function publish(output) {
     write(path.join(output, url.slice(1)), content);
     return [url, content];
   }));
-  // Installer l'interface en même temps que le worker, sans migrer les packs déjà téléchargés.
-  write(path.join(output, "kandaku-hors-ligne-sw.js"),
-    runtime("worker.js") + "\nconst KANDAKU_PANEL = " + JSON.stringify(panel) + ";\n");
-
   const { schema, reader, offlineShell, fiches, files } = makeManifest(path.resolve(output));
   const catalogIds = new Set(Object.keys(shell.pilot));
   for (const id of Object.keys(shell.pilot)) {
     for (const linked of fiches[id].withLinks.included) catalogIds.add(linked);
   }
   const pilotFiches = Object.fromEntries([...catalogIds].sort().map(id => [id, fiches[id]]));
+  const categories = shell.categories.map(({ key, title }) => ({ key, title }));
+  const landing = fs.readFileSync(path.join(output, "_hors-ligne/accueil/index.html"), "utf8");
+  write(path.join(output, "navigation-hors-ligne/index.html"), landing);
+  // Livrer la navigation et la métadonnée avec le worker, y compris pour un cache de l'ancien pilote.
+  write(path.join(output, "kandaku-hors-ligne-sw.js"), runtime("worker.js") +
+    "\nconst KANDAKU_PANEL = " + JSON.stringify(panel) +
+    ";\nconst KANDAKU_LIBRARY = " + JSON.stringify({ fiches: pilotFiches, categories, landing }) + ";\n");
   const urls = new Set([...reader.urls, ...offlineShell.urls,
     ...Object.values(pilotFiches).flatMap(fiche => fiche.alone.urls)]);
   const entries = Object.fromEntries([...urls].sort().map(url => [url, files[url]]));
@@ -41,7 +44,7 @@ function publish(output) {
       fs.readFileSync(path.join(output, entry.url.slice(1), "index.html")));
   }
   write(path.join(output, "_hors-ligne", "manifeste.json"),
-    JSON.stringify({ schema, pilot: shell.pilot, reader, shell: offlineShell, fiches: pilotFiches, files: entries }));
+    JSON.stringify({ schema, pilot: shell.pilot, reader, shell: offlineShell, fiches: pilotFiches, categories, files: entries }));
 }
 
 module.exports = { publish };

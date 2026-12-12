@@ -541,3 +541,11 @@ Les variantes bleue et verte reprennent le centre sombre et les deux bords
 éclaircis de la barre d'origine. Le téléchargement remplace ce fond par une
 jauge pleine hauteur, d'une seule couleur. Le plein reste visible une seconde
 après validation de la copie, puis rend la place au dégradé.
+
+Le menu distingue la copie enregistrée de la préférence de lecture,
+mémorisée par fiche. Recharger garde le mode de la copie et valide les
+nouveaux fichiers avant de remplacer la version précédente. Une technique
+partagée est conservée après retrait de ses katas. La navigation allégée
+affiche uniquement les catégories et fiches locales vérifiées.
+Retour arrière sur dev : annuler ce lot. Le stockage garde le même format
+et les mêmes clés de contenu ; aucun changement dans le lecteur.

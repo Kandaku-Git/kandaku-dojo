@@ -1,7 +1,6 @@
 "use strict";
 
 const loadCatalogue = require("./catalogue.js");
-const navigation = require("../../scripts/site-navigation.js");
 
 const enabled = process.env.VERCEL_ENV === "preview" &&
   process.env.VERCEL_GIT_COMMIT_REF === "dev";
@@ -19,7 +18,6 @@ module.exports = function () {
   return {
     enabled,
     pilot,
-    navigation: navigation.map(({ url, label }) => ({ url, label, available: url === "/" || url === "/techniques/" })),
     categories,
     savedPages,
     pages: [

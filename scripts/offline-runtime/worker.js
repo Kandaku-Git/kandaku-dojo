@@ -5,6 +5,7 @@ const CACHE = "kandaku-dojo-bibliotheque-1";
 const STATE = ROOT + "etat";
 const BLOB = ROOT + "contenu/";
 const PIN = ROOT + "session/";
+const LANDING = "/navigation-hors-ligne/";
 const PILOT = { Heian_Shodan: "kata", Hachiji_Dachi: "technique" };
 const jobs = new Map();
 const seen = new Map();
@@ -17,7 +18,13 @@ const digest = async (data) => Array.from(new Uint8Array(await crypto.subtle.dig
   (byte) => byte.toString(16).padStart(2, "0")).join("");
 const json = (value) => new Response(JSON.stringify(value), { headers: { "Content-Type": "application/json" } });
 const getJson = async (cache, name, fallback) => (await cache.match(key(name)))?.json() ?? fallback;
-const load = (cache) => getJson(cache, STATE, { shelf: {}, shell: null });
+const catalog = () => typeof KANDAKU_LIBRARY === "undefined" ? { fiches: {}, categories: [] } : KANDAKU_LIBRARY;
+async function load(cache) {
+  const state = await getJson(cache, STATE, { shelf: {}, shell: null });
+  state.preferences ??= {};
+  retainTechniques(state, catalog().fiches);
+  return state;
+}
 const commit = (cache, state) => cache.put(key(STATE), json(state)); // Un seul pointeur après validation de tous les octets.
 
 self.addEventListener("install", (event) => event.waitUntil(self.skipWaiting()));
@@ -74,7 +81,7 @@ async function freshManifest(signal) {
 
 function makePlan(manifest, id, mode) {
   const fiche = manifest.fiches[id];
-  const kind = PILOT[id];
+  const kind = fiche?.kind ?? PILOT[id];
   if (!kind || !fiche || !["solo", "links"].includes(mode) || (kind !== "kata" && mode === "links")) {
     throw new Error("Cette fiche ou ce mode ne fait pas partie du pilote.");
   }
@@ -85,7 +92,7 @@ function makePlan(manifest, id, mode) {
   const shell = { version: manifest.shell.version, index: assets(manifest.shell.urls), routes: manifest.shell.routes };
   const record = {
     id, mode, kind, label: fiche.label, url: fiche.url, version: (mode === "links" ? fiche.withLinks : fiche.alone).version,
-    soloVersion: fiche.alone.version, alone, index: bundle,
+    soloVersion: fiche.alone.version, alone, index: bundle, categories: fiche.categories,
     routes: [fiche.url, ...included.map((link) => manifest.fiches[link].url)]
   };
   if (!record.index[record.url] || record.routes.some(route => !record.index[route]) ||
@@ -93,7 +100,7 @@ function makePlan(manifest, id, mode) {
   return { shell, record, index: { ...shell.index, ...record.index } };
 }
 
-async function download(cache, entry, signal) {
+async function download(cache, entry, signal, added) {
   const response = await fetch(entry.download || entry.url, { cache: "no-store", redirect: "error", signal });
   if (!response.ok) throw new Error("Téléchargement impossible (" + response.status + ") pour " + entry.url);
   const bytes = await response.arrayBuffer();
@@ -101,19 +108,38 @@ async function download(cache, entry, signal) {
     throw new Error("Le fichier reçu n'est pas celui du manifeste : " + entry.url);
   }
   signal.throwIfAborted();
+  const alreadyStored = await cache.match(address(entry));
   await cache.put(address(entry), new Response(bytes, { headers: { "X-Kandaku-Bytes": String(entry.bytes) } }));
+  if (!alreadyStored) added.add(entry.sha256);
 }
 
-function publicRecord(record, complete) {
-  return { id: record.id, kind: record.kind, mode: record.mode, label: record.label, url: record.url, complete };
+const usersOf = (state, route) => Object.values(state.shelf)
+  .filter(item => item.kind === "kata" && item.mode === "links" && item.url !== route && item.routes.includes(route));
+
+// Anciennes bibliothèques : les fichiers étaient déjà présents, mais seule la
+// fiche du kata était indexée. Retenir la technique sans faire de requête.
+function retainTechniques(state, fiches, refreshed) {
+  for (const kata of (refreshed ? [refreshed] : Object.values(state.shelf))) {
+    if (kata.kind !== "kata" || kata.mode !== "links") continue;
+    for (const fiche of Object.values(fiches)) {
+      if (fiche.kind !== "technique" || !kata.routes.includes(fiche.url) ||
+          !kata.index[fiche.url] || (state.shelf[fiche.id] && (!refreshed || !state.shelf[fiche.id].retained))) continue;
+      const entries = Object.values(kata.index).filter(entry => entry.url === fiche.url ||
+        entry.url.startsWith(fiche.folder) || (!entry.url.endsWith("/") && !entry.url.startsWith("/techniques/")));
+      if (!entries.some(entry => entry.url.startsWith(fiche.folder) && entry.url.endsWith(".js"))) continue;
+      const alone = Object.fromEntries(entries.map(entry => [entry.url, entry]));
+      state.shelf[fiche.id] = { id: fiche.id, label: fiche.label, url: fiche.url, kind: "technique",
+        mode: "solo", index: alone, alone, routes: [fiche.url], categories: fiche.categories, retained: true };
+    }
+  }
 }
 
-function owner(state, id) {
-  return state.shelf[id] || Object.values(state.shelf)
-    .find((record) => record.routes.includes("/techniques/" + id.toLowerCase().replaceAll("_", "-") + "/"));
+function publicRecord(state, record, complete) {
+  return { id: record.id, kind: record.kind, mode: record.mode, label: record.label, url: record.url, complete,
+    protected: usersOf(state, record.url).length > 0, categories: record.categories ?? catalog().fiches[record.id]?.categories ?? [] };
 }
 
-async function collect(cache, state) {
+async function collect(cache, state, only) {
   const keep = new Set([key(STATE)]);
   const include = (index = {}) => unique(index).forEach(entry => keep.add(address(entry)));
   include(state.shell?.index);
@@ -124,9 +150,10 @@ async function collect(cache, state) {
     const id = request.url.slice(key(PIN).length);
     const pin = await getJson(cache, PIN + id, null);
     if (pin && (active.has(id) || Date.now() - pin.created < 60000)) include(pin.index);
-    else { seen.delete(id); await cache.delete(request); }
+    else if (!only) { seen.delete(id); await cache.delete(request); }
   }
-  await Promise.all(keys.filter(request => request.url.startsWith(key(BLOB)) && !keep.has(request.url))
+  await Promise.all(keys.filter(request => request.url.startsWith(key(BLOB)) && !keep.has(request.url) &&
+      (!only || only.has(request.url.slice(key(BLOB).length))))
     .map(request => cache.delete(request)));
 }
 
@@ -138,18 +165,30 @@ async function execute(message, progress, signal, abortJob) {
   const { action, id, mode } = message;
   const cache = await open();
   const state = await load(cache);
-  const record = state.shelf[id];
-  if (action === "status") {
-    const saved = await Promise.all(Object.values(state.shelf).map(async (item) =>
-      publicRecord(item, (await missing(cache, item.index)).length === 0)));
-    const stored = new Map([state.shell, ...Object.values(state.shelf)].filter(Boolean)
-      .flatMap(item => Object.values(item.index).map(entry => [entry.sha256, entry])));
-    const inherited = Object.keys(PILOT).filter(candidate => !state.shelf[candidate] &&
-      saved.some(item => item.complete && state.shelf[item.id].routes.includes(
-        "/techniques/" + candidate.toLowerCase().replaceAll("_", "-") + "/")));
-    return { saved, inherited, bytes: [...stored.values()].reduce((sum, item) => sum + item.bytes, 0) };
+  const record = Object.hasOwn(state.shelf, id) ? state.shelf[id] : undefined;
+  if (action === "discard") {
+    const hashes = Array.isArray(message.temporary) ? message.temporary.filter(hash => typeof hash === "string" && /^[0-9a-f]{64}$/.test(hash)) : [];
+    await collect(cache, state, new Set(hashes));
+    return {};
   }
-  if (!Object.hasOwn(PILOT, id)) throw new Error("Fiche hors pilote.");
+  if (action === "status") {
+    const saved = await Promise.all(Object.values(state.shelf).map(async (item) => {
+      const complete = (await missing(cache, item.index)).length === 0;
+      return { ...publicRecord(state, item, complete),
+        diagramReady: item.kind === "kata" && (complete || !(await missing(cache, item.alone)).length) };
+    }));
+    return { saved, preferences: state.preferences, categories: catalog().categories };
+  }
+  if (!Object.hasOwn(PILOT, id) && !record) throw new Error("Fiche hors pilote.");
+  if (action === "preference") {
+    if (!["online", "local"].includes(mode) || (mode === "local" && (!record || (await missing(cache, record.index)).length))) {
+      throw new Error("Cette copie locale n'est pas disponible.");
+    }
+    state.preferences[id] = mode;
+    if (record && state.preferences[id] === "local" && !record.index[record.url]) throw new Error("Fiche locale incomplète.");
+    await commit(cache, state);
+    return {};
+  }
   if (action === "verify") {
     if (!record) throw new Error("Aucun enregistrement indépendant.");
     const [pack, shell] = await Promise.all([
@@ -162,6 +201,7 @@ async function execute(message, progress, signal, abortJob) {
   if (action === "remove" || action === "downgrade") {
     if (!record) throw new Error("La fiche n'a pas d'enregistrement indépendant.");
     if (action === "remove") {
+      if (usersOf(state, record.url).length) throw new Error("Cette technique est utilisée par un kata enregistré.");
       delete state.shelf[id];
       if (!Object.keys(state.shelf).length) state.shell = null;
     } else {
@@ -174,23 +214,24 @@ async function execute(message, progress, signal, abortJob) {
     await tidy(cache, state);
     return {};
   }
-  if (!["estimate", "save", "repair", "refresh"].includes(action)) throw new Error("Commande inconnue.");
-  const current = action === "refresh" ? owner(state, id) : record;
-  if (["refresh", "repair"].includes(action) && !current) return { files: 0, bytes: 0 };
+  if (!["estimate", "save", "repair", "refresh", "reload"].includes(action)) throw new Error("Commande inconnue.");
+  const reloading = ["repair", "refresh", "reload"].includes(action);
+  if (reloading && !record) return { files: 0, bytes: 0 };
   const manifest = await freshManifest(signal);
-  const plan = makePlan(manifest, current?.id ?? id, ["repair", "refresh"].includes(action) ? current.mode : mode);
-  const todo = await missing(cache, plan.index, action === "repair");
+  const plan = makePlan(manifest, id, reloading ? record.mode : mode);
+  const todo = await missing(cache, plan.index, action === "repair" || action === "reload");
   const bytes = todo.reduce((sum, entry) => sum + entry.bytes, 0);
   if (action === "estimate") return { files: todo.length, bytes };
   progress(0, bytes);
   let downloaded = 0;
   let cursor = 0;
   let failure;
+  const added = new Set();
   async function lane() {
     while (!failure && cursor < todo.length) {
       const entry = todo[cursor++];
       try {
-        await download(cache, entry, signal);
+        await download(cache, entry, signal, added);
         downloaded += entry.bytes;
         progress(downloaded, bytes);
       } catch (error) {
@@ -205,10 +246,18 @@ async function execute(message, progress, signal, abortJob) {
     signal.throwIfAborted();
     if ((await missing(cache, plan.index)).length) throw new Error("L'enregistrement est incomplet.");
     signal.throwIfAborted();
-    await commit(cache, { shell: plan.shell, shelf: { ...state.shelf, [plan.record.id]: plan.record } });
-  } finally {
-    await tidy(cache, await load(cache));
+    state.shell = plan.shell;
+    if (record?.retained && reloading) plan.record.retained = true;
+    state.shelf[id] = plan.record;
+    if (!reloading && !Object.hasOwn(state.preferences, id)) state.preferences[id] = "local";
+    retainTechniques(state, manifest.fiches, plan.record);
+    await commit(cache, state);
+  } catch (error) {
+    if (action === "refresh") await collect(cache, await load(cache), added).catch(() => {});
+    else error.temporary = [...added];
+    throw error;
   }
+  await tidy(cache, state);
   return { files: todo.length, bytes };
 }
 
@@ -232,7 +281,9 @@ self.addEventListener("message", (event) => {
         controller.signal, () => controller.abort());
       port.postMessage({ result });
     } catch (error) {
-      port.postMessage({ error: error?.name === "QuotaExceededError" ? "Espace de stockage insuffisant." : error.message });
+      port.postMessage({ error: error?.name === "QuotaExceededError" ? "Espace de stockage insuffisant" :
+        error?.name === "TypeError" ? "Téléchargement interrompu : connexion au serveur indisponible." : error.message,
+        temporary: error.temporary });
     } finally { jobs.delete(jobKey); port.close(); }
   };
   const work = sequence.then(run, run);
@@ -279,24 +330,34 @@ async function local(cache, entry, kataSolo = false) {
 }
 
 function unavailable(path, forced = false) {
-  const message = forced ? "Le serveur ne répond pas. Tu peux reprendre la lecture locale." : "Cette page n'est pas enregistrée.";
-  const link = forced ? '<a href="' + path + '">Ouvrir la fiche locale</a> · ' : "";
+  const message = forced ? "Connexion réseau impossible" : "Cette page n'est pas enregistrée.";
   return new Response('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width">' +
-    "<title>Kandaku Dojo hors ligne</title><p>" + message + "</p>" + link +
-    '<a href="/mes-fiches-hors-ligne/">Mes fiches hors ligne</a>', {
+    "<title>Kandaku Dojo hors ligne</title><p>" + message + "</p>" +
+    '<a href="' + LANDING + '">Navigation hors ligne</a>', {
     status: 503, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
   });
 }
 
 const forced = (url) => url.searchParams.get("lecture") === "en-ligne";
 
+async function landing(cache, event, state) {
+  const html = catalog().landing;
+  if (!html) return unavailable(LANDING);
+  try { if (cache) await pin(cache, event, state?.shell?.index || {}); } catch { /* La vue est déjà épinglée. */ }
+  return localResponse(LANDING, html);
+}
+
 async function navigate(event, url) {
   if (forced(url)) {
-    try { return await fetch(event.request, { cache: "no-store" }); }
+    try {
+      const response = await fetch(event.request, { cache: "no-store" });
+      return [502, 503, 504].includes(response.status) ? unavailable(url.pathname, true) : response;
+    }
     catch { return unavailable(url.pathname, true); }
   }
   let cache, state;
   try { cache = await open(); state = await load(cache); } catch { /* Stockage inaccessible : liens natifs. */ }
+  if (url.pathname === LANDING) return landing(cache, event, state);
   if (state) {
     const packs = Object.values(state.shelf);
     packs.sort((a, b) => Number(b.url === url.pathname) - Number(a.url === url.pathname));
@@ -310,12 +371,14 @@ async function navigate(event, url) {
       }
     }
   }
+  if (url.searchParams.get("lecture") === "locale") return landing(cache, event, state);
   let network;
   try {
     network = await fetch(event.request);
     if (network.ok || ![401, 403, 502, 503, 504].includes(network.status)) return network;
   } catch { /* Le socle prend le relais quand la navigation normale ne répond pas. */ }
   const shellRoute = state?.shell?.routes[url.pathname];
+  if (shellRoute && catalog().landing) return landing(cache, event, state);
   if (shellRoute && !(await missing(cache, state.shell.index)).length) {
     const result = await local(cache, state.shell.index[shellRoute]);
     if (result) {
@@ -354,7 +417,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin || url.pathname === ROOT + "manifeste.json" ||
       url.pathname.startsWith(ROOT + "documents/") || url.pathname === "/kandaku-hors-ligne-sw.js") return;
   if (event.request.mode === "navigate") {
-    if (url.pathname === "/" || url.pathname === "/mes-fiches-hors-ligne/" ||
+    if (url.pathname === "/" || url.pathname === "/mes-fiches-hors-ligne/" || url.pathname === LANDING ||
         /^\/techniques\/(?:[a-z0-9-]+\/)?$/.test(url.pathname)) {
       event.respondWith(navigate(event, url).catch(() => fetch(event.request).catch(() => unavailable(url.pathname))));
     }
