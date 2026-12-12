@@ -48,5 +48,5 @@ window.DESCRIPTION = `
 // --- 4. Données Techniques ---
 window.DONNEES = `
 FIXE_L1 Empi Waza
-FIXE_L2 Technique de coude
+FIXE_L2 "Technique de coude"
 `;

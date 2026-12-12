@@ -55,5 +55,5 @@ Si on met une goutte d'eau sur l'épaule, elle doit glisser lentement jusqu'au b
 // --- 4. Données Techniques ---
 window.DONNEES = `
 FIXE_L1 Zuki Waza
-FIXE_L2 Technique de poing
+FIXE_L2 "Technique de poing"
 `;

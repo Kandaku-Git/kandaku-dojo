@@ -41,5 +41,5 @@ C'est la même technique, effectuée durant un saut
 // --- 4. Données Techniques ---
 window.DONNEES = `
 FIXE_L1 Geri Waza
-FIXE_L2 Technique de jambe
+FIXE_L2 "Technique de jambe"
 `;

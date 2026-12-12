@@ -34,5 +34,5 @@ L'autre poing peut revenir en hikite ou rester en protection (niveau plexus)
 // --- 4. Données Techniques ---
 window.DONNEES = `
 FIXE_L1 Zuki Waza
-FIXE_L2 Technique de poing
+FIXE_L2 "Technique de poing"
 `;

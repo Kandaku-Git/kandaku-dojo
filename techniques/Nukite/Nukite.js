@@ -41,5 +41,5 @@ L'attaque a été faite avec la pointe des doigts
 // --- 4. Données Techniques ---
 window.DONNEES = `
 FIXE_L1 Zuki Waza
-FIXE_L2 Technique de poing
+FIXE_L2 "Technique de poing"
 `;

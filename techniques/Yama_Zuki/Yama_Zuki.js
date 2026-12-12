@@ -36,5 +36,5 @@ Un Morote Zuki a donc été porté (coups de poing doubles simultanés)
 // --- 4. Données Techniques ---
 window.DONNEES = `
 FIXE_L1 Zuki Waza
-FIXE_L2 Technique de poing
+FIXE_L2 "Technique de poing"
 `;

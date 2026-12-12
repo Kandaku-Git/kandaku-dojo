@@ -24,5 +24,5 @@ C'est un double blocage qui s'effectue de face, et sur deux niveaux :
 // --- 4. Données Techniques ---
 window.DONNEES = `
 FIXE_L1 Uke Waza
-FIXE_L2 Technique de défense
+FIXE_L2 "Technique de défense"
 `;

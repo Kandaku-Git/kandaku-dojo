@@ -46,5 +46,5 @@ En fin de course, l'avant-bras doit être au dessus du champ visuel
 // --- 4. Données Techniques ---
 window.DONNEES = `
 FIXE_L1 Uke Waza
-FIXE_L2 Technique de défense
+FIXE_L2 "Technique de défense"
 `;

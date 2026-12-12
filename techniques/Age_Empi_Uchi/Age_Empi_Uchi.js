@@ -33,5 +33,5 @@ window.DESCRIPTION = `
 // --- 4. Données Techniques ---
 window.DONNEES = `
 Age_Empi_Uchi_1_L1 Empi Waza
-Age_Empi_Uchi_1_L2 Technique de coude
+Age_Empi_Uchi_1_L2 "Technique de coude"
 `;

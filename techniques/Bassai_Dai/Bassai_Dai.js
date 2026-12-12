@@ -86,13 +86,13 @@ Bassai_Dai_15_L1 <<Oi Zuki>><Zuki>
 Bassai_Dai_15_L2 <Hachiji Dachi>
 
 Bassai_Dai_16_L1 <Uchi Uke>
-Bassai_Dai_16_L2 <Hachiji Dachi> 'plus large'
+Bassai_Dai_16_L2 <Hachiji Dachi> "plus large"
 
 Bassai_Dai_17_L1 <<Oi Zuki>><Zuki>
 Bassai_Dai_17_L2 <Hachiji Dachi>
 
 Bassai_Dai_18_L1 <Uchi Uke>
-Bassai_Dai_18_L2 <Hachiji Dachi> 'plus large'
+Bassai_Dai_18_L2 <Hachiji Dachi> "plus large"
 
 Bassai_Dai_19_L1 .
 Bassai_Dai_19_L2 .

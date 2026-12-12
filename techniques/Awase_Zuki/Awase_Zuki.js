@@ -33,5 +33,5 @@ Une double frappe a été effectuée :
 // --- 4. Données Techniques ---
 window.DONNEES = `
 Awase_Zuki_1_L1 Zuki Waza
-Awase_Zuki_1_L2 Technique de poing
+Awase_Zuki_1_L2 "Technique de poing"
 `;

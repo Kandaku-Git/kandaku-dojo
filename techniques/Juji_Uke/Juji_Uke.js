@@ -41,5 +41,5 @@ Lors d'un blocage bas (gedan), exécuter la technique avant que le coup de pied 
 // --- 4. Données Techniques ---
 window.DONNEES = `
 FIXE_L1 Uke Waza
-FIXE_L2 Technique de défense
+FIXE_L2 "Technique de défense"
 `;

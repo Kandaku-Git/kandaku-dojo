@@ -33,5 +33,5 @@ Les deux poings sont en hikite
 // --- 4. Données Techniques ---
 window.DONNEES = `
 FIXE_L1 Uke Waza
-FIXE_L2 Technique de défense
+FIXE_L2 "Technique de défense"
 `;
