@@ -34,7 +34,8 @@ test("socle de neuf routes, autonome et absent du sitemap", () => {
 test("navigation par catégories locales et maintien des liens canoniques", () => {
   const routes = makeManifest().offlineShell.routes;
   assert.match(read(routes["/"]), /data-offline-category-view hidden/);
-  assert.match(read(routes["/"]), /href="\/navigation-hors-ligne\/"/);
+  assert.match(read(routes["/"]), /class="offline-categories" data-offline-categories/);
+  assert.doesNotMatch(read(routes["/"]), /Toutes les catégories/);
   assert.doesNotMatch(read(routes["/techniques/kata/"]), /Heian Shodan/);
   assert.match(read(routes["/mes-fiches-hors-ligne/"]), /data-offline-saved/);
   assert(!read("/techniques/kata/").includes("Navigation hors ligne"));

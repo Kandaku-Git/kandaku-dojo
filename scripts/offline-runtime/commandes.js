@@ -226,12 +226,14 @@
     const complete = shelf.saved.filter(item => item.complete);
     const groups = shelf.categories.filter(category => complete.some(item => item.categories.includes(category.key)));
     const category = groups.find(item => item.key === key);
-    nav.hidden = Boolean(category);
+    nav.hidden = !groups.length;
     nav.replaceChildren();
     heading.hidden = !category;
     if (category) heading.querySelector("h2").textContent = category.title;
-    else for (const item of groups) {
-      node("a", item.title, nav).href = landing + "?categorie=" + encodeURIComponent(item.key);
+    for (const item of groups) {
+      const tile = node("a", item.title, nav);
+      tile.href = landing + "?categorie=" + encodeURIComponent(item.key);
+      if (item === category) tile.setAttribute("aria-current", "page");
     }
     status.hidden = Boolean(groups.length);
     status.textContent = groups.length ? "" : "Aucune fiche enregistrée sur cet appareil.";
