@@ -663,3 +663,7 @@ Suppression de la ligne « Tester l’image de secours » dans Kata et de sa pag
 ### 13 décembre 2026 — Accès aux fiches par type
 
 Dans la gestion, le titre « Mes fiches hors ligne » précède trois liens filtrés par type. Le menu conserve la liste générale. Les compteurs et les listes utilisent les mêmes critères. Validation locale sur build production avec les 17 tests et Chrome en profil isolé, catégorie vide et trois listes en ligne puis hors connexion. Un ancien worker peut nécessiter un rechargement en ligne. Pour revenir au rendu précédent, inverser ce commit et republier sans purger les fiches.
+
+### 13 décembre 2026 — Liste intégrée à la gestion
+
+Les trois boutons déplient une liste unique sous les compteurs. Un deuxième clic la replie. Les anciennes URL filtrées restent disponibles. Chrome en profil isolé a validé le changement de catégorie sans navigation, le cas vide, le repli et les options de fiche, avec contrôle hors réseau des trois catégories. Les 17 tests passent sur le build production. Un rechargement en ligne peut être nécessaire pour actualiser les commandes. Inverser ce commit pour rétablir les liens sans toucher au stockage.

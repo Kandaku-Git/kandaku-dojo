@@ -94,15 +94,19 @@
 }
 [data-storage] > h2 + .storage-summary { margin-top: 1rem; }
 .storage-summary .line-metal:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.storage-summary button.line-metal {
+  width: 100%; font-size: 1rem; text-align: left; justify-content: flex-start; cursor: pointer;
+}
+.storage-summary button[aria-expanded="true"] { box-shadow: inset 0 0 0 2px #a5d9c6; }
 .storage-summary strong { font-size: 1.5rem; }
 [data-storage] .line-metal { font-family: inherit; text-decoration: none; }
-[data-storage] button { justify-content: center; font-size: 1rem; min-height: 3rem; }
+[data-storage] .storage-actions button { justify-content: center; font-size: 1rem; min-height: 3rem; }
 [data-storage] [hidden] { display: none; }
 [data-storage] button:disabled { opacity: .6; cursor: default; }
-[data-storage] progress { width: 100%; margin-top: 1rem; }
+[data-storage] > progress { width: 100%; margin-top: 1rem; }
 #save-all { background: linear-gradient(135deg,#254d3f,#15151a 45%,#234438); }
 #clear-all { background: linear-gradient(135deg,#76313d,#23181d 45%,#652434); }
-[data-offline-shell] [data-storage] .line-metal {
+[data-offline-shell] [data-storage] button.line-metal {
   display: flex; align-items: center; gap: .75rem; border: 1px solid #44445a;
   border-radius: .5rem; padding: .65rem; color: white; background-color: #292932;
 }

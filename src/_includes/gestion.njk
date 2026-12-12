@@ -11,8 +11,12 @@
   <p role="status" data-offline-status>Vérification du stockage local…</p>
   <h2>Mes fiches hors ligne</h2>
   <div class="storage-summary">
-    <a class="line-metal" href="/mes-fiches-hors-ligne/?type=techniques"><strong id="tech-count">–</strong> Techniques</a>
-    <a class="line-metal" href="/mes-fiches-hors-ligne/?type=diagrammes"><strong id="solo-count">–</strong> Diagrammes seuls</a>
-    <a class="line-metal" href="/mes-fiches-hors-ligne/?type=katas"><strong id="kata-count">–</strong> Katas complets</a>
+    <button type="button" class="line-metal" data-saved-type="techniques" aria-expanded="false" aria-controls="saved-results" disabled><strong id="tech-count">–</strong> Techniques</button>
+    <button type="button" class="line-metal" data-saved-type="diagrammes" aria-expanded="false" aria-controls="saved-results" disabled><strong id="solo-count">–</strong> Diagrammes seuls</button>
+    <button type="button" class="line-metal" data-saved-type="katas" aria-expanded="false" aria-controls="saved-results" disabled><strong id="kata-count">–</strong> Katas complets</button>
+  </div>
+  <div id="saved-results" hidden>
+    <p role="status" id="saved-empty" hidden>Aucune fiche enregistrée dans cette catégorie.</p>
+    <ul class="offline-saved" data-offline-saved></ul>
   </div>
 </section>

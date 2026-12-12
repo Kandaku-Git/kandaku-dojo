@@ -261,9 +261,17 @@
     return items;
   }
 
+  let expandedType;
+  function storageView() {
+    const items = expandedType ? savedOfType(expandedType) : [];
+    byId("saved-results").hidden = !expandedType;
+    byId("saved-empty").hidden = Boolean(items.length);
+    return items;
+  }
+
   function reconcile() {
     if (list) {
-      const items = selectedType ? filteredView() : offline ? offlineView() : shelf.saved;
+      const items = management ? storageView() : selectedType ? filteredView() : offline ? offlineView() : shelf.saved;
       for (const row of list.querySelectorAll("[data-offline-fiche]")) {
         if (!items.some(item => item.id === row.dataset.offlineFiche)) { panels.delete(row); row.remove(); }
       }
@@ -275,7 +283,7 @@
         node("a", item.label, row).href = item.url;
         attach(row);
       }
-      if (!offline && !selectedType) {
+      if (!management && !offline && !selectedType) {
         status.hidden = Boolean(items.length);
         status.textContent = items.length ? "" : "Aucune fiche enregistrée sur cet appareil.";
       }
@@ -484,6 +492,20 @@
       status.textContent = "";
     }
     await load();
+    if (management) {
+      const tiles = management.querySelectorAll("[data-saved-type]");
+      for (const tile of tiles) {
+        const type = savedTypes.find(entry => entry.key === tile.dataset.savedType);
+        tile.disabled = false;
+        tile.onclick = () => {
+          expandedType = expandedType === type ? null : type;
+          for (const button of tiles) {
+            button.setAttribute("aria-expanded", String(button.dataset.savedType === expandedType?.key));
+          }
+          reconcile();
+        };
+      }
+    }
     window.addEventListener("pageshow", ({ persisted }) => { if (persisted && !busy) void load().catch(() => {}); });
     for (const type of ["online", "offline"]) window.addEventListener(type, () => {
       if (management && !busy) void load();
