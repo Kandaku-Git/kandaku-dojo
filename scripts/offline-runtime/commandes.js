@@ -243,9 +243,27 @@
     return category ? complete.filter(item => item.categories.includes(category.key)) : [];
   }
 
+  const savedTypes = [
+    { key: "techniques", label: "Techniques", count: "tech-count", matches: item => item.kind === "technique" },
+    { key: "diagrammes", label: "Diagrammes seuls", count: "solo-count", matches: item => item.kind === "kata" && item.mode === "solo" },
+    { key: "katas", label: "Katas complets", count: "kata-count", matches: item => item.mode === "links" }
+  ];
+  const selectedType = savedTypes.find(type => type.key === view.searchParams.get("type"));
+  const savedOfType = type => shelf.saved.filter(item => item.complete && type.matches(item));
+
+  function filteredView() {
+    const title = document.querySelector("#fiches-title, [data-offline-category-view] h2");
+    title.parentElement.hidden = false;
+    title.textContent = "Mes fiches hors ligne — " + selectedType.label;
+    const items = savedOfType(selectedType);
+    status.hidden = Boolean(items.length);
+    status.textContent = items.length ? "" : "Aucune fiche enregistrée dans cette catégorie.";
+    return items;
+  }
+
   function reconcile() {
     if (list) {
-      const items = offline ? offlineView() : shelf.saved;
+      const items = selectedType ? filteredView() : offline ? offlineView() : shelf.saved;
       for (const row of list.querySelectorAll("[data-offline-fiche]")) {
         if (!items.some(item => item.id === row.dataset.offlineFiche)) { panels.delete(row); row.remove(); }
       }
@@ -257,7 +275,7 @@
         node("a", item.label, row).href = item.url;
         attach(row);
       }
-      if (!offline) {
+      if (!offline && !selectedType) {
         status.hidden = Boolean(items.length);
         status.textContent = items.length ? "" : "Aucune fiche enregistrée sur cet appareil.";
       }
@@ -277,10 +295,7 @@
     const current = ++generation;
     const save = byId("save-all"), clear = byId("clear-all");
     save.disabled = true;
-    const ready = shelf.saved.filter(item => item.complete);
-    byId("tech-count").textContent = ready.filter(item => item.kind === "technique").length;
-    byId("solo-count").textContent = ready.filter(item => item.kind === "kata" && item.mode === "solo").length;
-    byId("kata-count").textContent = ready.filter(item => item.mode === "links").length;
+    for (const type of savedTypes) byId(type.count).textContent = savedOfType(type).length;
     const storage = await request("storage").result;
     if (storage.bytes === undefined) throw new Error("Mise à jour du Dojo en cours. Rechargez cette page.");
     const quota = await navigator.storage?.estimate?.().catch(() => null);

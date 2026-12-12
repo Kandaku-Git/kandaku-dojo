@@ -659,3 +659,7 @@ La [procédure de livraison et de repli](livraison-hors-ligne.md) décrit le sec
 ## 13 décembre 2026 — Livraison autorisée
 
 Suppression de la ligne « Tester l’image de secours » dans Kata et de sa page sur toutes les cibles. Le secours réel du lecteur et les variantes PNG Dev restent disponibles. Les tests interdisent désormais la page et son lien en Preview aussi. Vérifier les sept katas, le build des deux cibles, les empreintes de production face à bcce07a et les contrôles du guide de livraison. Une ancienne page en cache peut nécessiter un rechargement. Pour restaurer le seul test en recette, inverser ce changement sur dev. Pour retirer le hors ligne, suivre le repli spécifique du guide, en conservant le script à la racine.
+
+### 13 décembre 2026 — Accès aux fiches par type
+
+Dans la gestion, le titre « Mes fiches hors ligne » précède trois liens filtrés par type. Le menu conserve la liste générale. Les compteurs et les listes utilisent les mêmes critères. Validation locale sur build production avec les 17 tests et Chrome en profil isolé, catégorie vide et trois listes en ligne puis hors connexion. Un ancien worker peut nécessiter un rechargement en ligne. Pour revenir au rendu précédent, inverser ce commit et republier sans purger les fiches.
