@@ -117,3 +117,4 @@
   border-radius: .5rem; padding: .65rem; color: white; background-color: #292932;
 }
 [data-offline-shell] [data-storage] [hidden] { display: none; }
+#saved-title { scroll-margin-top: calc(var(--header-height, 0px) + 1rem); }

@@ -671,3 +671,7 @@ Les trois boutons déplient une liste unique sous les compteurs. Un deuxième cl
 Le bouton déplié utilise un dégradé radial noir et vert ou noir et bleu pour les diagrammes seuls. Vérifier les couleurs calculées avec et sans réseau et le retour au gris des boutons inactifs. Inverser le commit de style pour restaurer le contour.
 
 Les compteurs de gestion emploient le singulier à 0 et 1, le pluriel dès 2. Contrôle Chrome en profil isolé avec ajout progressif de fiches et réouverture hors réseau. Une ancienne version peut rester visible avant actualisation du worker. Inverser le commit pour restaurer les libellés fixes.
+
+### 13 décembre 2026 — Retour du lecteur vers la gestion
+
+Les fiches ouvertes depuis la gestion transmettent une clé de catégorie reconnue. Le bouton maison restitue la liste ouverte sous le titre. Les accès directs gardent leur catalogue. Contrôle Chrome avec et sans réseau pour les trois catégories. Les anciennes commandes en cache peuvent nécessiter une actualisation en ligne. Inverser le commit pour restaurer les retours antérieurs.

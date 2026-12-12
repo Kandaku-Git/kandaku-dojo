@@ -15,6 +15,7 @@
     const url = new URL(href, location.origin);
     url.searchParams.set("lecture", mode === "local" ? "locale" : "en-ligne");
     if (mode === "local" && fromOfflineCategory) url.searchParams.set("retour-hors-ligne", fromOfflineCategory);
+    if (management && expandedType) url.searchParams.set("retour-gestion", expandedType.key);
     return url.pathname + url.search + url.hash;
   };
   const offlineCategory = () => view.searchParams.get("categorie") ??
@@ -261,7 +262,7 @@
     return items;
   }
 
-  let expandedType;
+  let expandedType = selectedType;
   function storageView() {
     const items = expandedType ? savedOfType(expandedType) : [];
     byId("saved-results").hidden = !expandedType;
@@ -444,7 +445,9 @@
 
   function keepOfflineReturn() {
     const category = view.searchParams.get("retour-hors-ligne");
-    if (view.searchParams.get("lecture") !== "locale" || !category || !/^[a-z0-9-]+$/.test(category)) return;
+    const source = savedTypes.find(type => type.key === view.searchParams.get("retour-gestion"));
+    if (!source && (view.searchParams.get("lecture") !== "locale" || !category || !/^[a-z0-9-]+$/.test(category))) return;
+    const destination = source ? "/gestion-des-enregistrements/?type=" + source.key + "#saved-title" : categoryRoute(category);
     const player = document.querySelector("#mon-conteneur[data-technique-id]");
     if (!player) return;
     let root;
@@ -456,7 +459,13 @@
         observer.observe(player, { childList: true });
         if (root) observer.observe(root, { childList: true });
       }
-      root?.querySelector("#diaporama-home")?.setAttribute("href", categoryRoute(category));
+      const home = root?.querySelector("#diaporama-home");
+      if (!home) return;
+      home.setAttribute("href", destination);
+      if (source) {
+        home.title = "Retour à la gestion des enregistrements";
+        home.setAttribute("aria-label", home.title);
+      }
     };
     // Le KPlayer recrée son lien lors d'un renvoi. Observer seulement les
     // enfants directs du lecteur et de sa racine, pas les images ou légendes.
@@ -501,6 +510,7 @@
       const tiles = management.querySelectorAll("[data-saved-type]");
       for (const tile of tiles) {
         const type = savedTypes.find(entry => entry.key === tile.dataset.savedType);
+        tile.setAttribute("aria-expanded", String(type === expandedType));
         tile.disabled = false;
         tile.onclick = () => {
           expandedType = expandedType === type ? null : type;
