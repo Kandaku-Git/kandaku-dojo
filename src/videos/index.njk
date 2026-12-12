@@ -1,0 +1,32 @@
+---
+layout: base.njk
+section: videos
+title: Vidéos
+description: Les vidéos de karaté Kandaku Dojo, classées en Kata, Kumite et Karaté Contact.
+pageScripts:
+  - /scripts/page-videos.js
+---
+<section id="section-videos" class="content-section is-active" aria-labelledby="videos-title">
+  <h2 id="videos-title">Vidéos</h2>
+  <div class="videos-controls" hidden><p>Cliquez sur une catégorie pour afficher les vidéos correspondantes</p></div>
+  <div class="video-filters" hidden>
+    <div class="video-tiles">
+      {% for category in videos.categories %}
+      <button type="button" class="technique-card video-card-tile" data-video-filter="{{ category.key }}" aria-pressed="false" aria-controls="videosGrid">
+        <div class="card-icon"><img src="{{ category.icon }}" alt="" class="card-icon-image"></div>
+        <div><h3 class="card-title">{{ category.label | upper }}</h3></div>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+  <div id="videosGrid" aria-live="polite">
+    <div class="line-list techniques-list-lines">
+      {% for video in videos.items %}
+      <a class="line-metal technique-line video-line technique-link" data-category="{{ video.categorie }}" href="{{ video.url }}" target="_blank" rel="noopener noreferrer">
+        <span class="line-metal-title">{{ video.titre }}</span>
+        <span class="line-metal-def">{{ video.sousTitre }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

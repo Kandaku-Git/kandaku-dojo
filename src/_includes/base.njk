@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% set info = fiche or category or article %}
+  <title>{{ info.title if info else title }} — Kandaku Dojo</title>
+  <meta name="description" content="{{ info.description if info else description }}">
+  <link rel="canonical" href="{{ seo.origin }}{{ page.url | escape }}">
+  {% if seo.preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&amp;family=Oswald:wght@400;600&amp;family=Lobster&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ assetsVersionnes['/scripts/styles.css'] }}">
+  <style>
+    #sideMenu a.menu-item { font-family: Arial, sans-serif; line-height: normal; text-decoration: none; }
+  </style>
+  <noscript><style>
+    #headerMenuButton { display: none; }
+    #sideMenu { position: static; max-width: 100%; width: auto; visibility: visible;
+      opacity: 1; transform: none; padding: 1rem 0.5rem; pointer-events: auto; }
+    #sideMenu .menu-root { pointer-events: auto; }
+    .app-layout { display: block; }
+  </style></noscript>
+</head>
+<body{% if section == "accueil" %} class="sans-filigrane"{% endif %}>
+  <header class="site-header">
+    <div class="logo-title">
+      <a href="/" class="logo-shotokan" aria-label="Kandaku Dojo — Accueil">
+        <img src="/images/logo-entete.webp" width="183" height="192" alt="" class="logo-image">
+      </a>
+      <div class="title-block">
+        <h1>Kandaku Dojo</h1>
+        <p class="subtitle">A virtual Shotokan Experience</p>
+      </div>
+    </div>
+    <button class="header-menu-button" id="headerMenuButton" type="button"
+            aria-label="Ouvrir le menu" aria-controls="sideMenu" aria-expanded="false">MENU</button>
+  </header>
+  <div class="app-layout">
+    <nav id="sideMenu" class="side-menu" aria-label="Navigation principale">
+      <ul class="menu-root" id="menuRoot">
+        {% for item in site.navigation %}
+        <li{% if item.separatorBefore %} class="menu-separated-item"{% endif %}><a href="{{ item.url | escape }}"{% if item.legacy %} data-legacy="{{ item.legacy }}"{% endif %} class="menu-item{% if item.dataSection == section %} is-active{% endif %}"{% if item.dataSection == section %} aria-current="page"{% endif %}>{{ item.label | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <main class="main-content">{{ content | safe }}</main>
+  </div>
+  <script src="{{ assetsVersionnes['/scripts/navigation-multipage.js'] }}"></script>
+  {% for script in pageScripts %}<script defer src="{{ script | escape }}"></script>{% endfor %}
+  {% if section == "accueil" and site.speedInsights %}
+  <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  {% endif %}
+</body>
+</html>

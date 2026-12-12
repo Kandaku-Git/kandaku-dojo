@@ -1,0 +1,63 @@
+---
+layout: base.njk
+section: contact
+title: Me contacter
+description: Contactez Kandaku Dojo ou inscrivez-vous aux actualités du KDojo.
+pageScripts:
+  - /scripts/page-contact.js
+---
+<section id="section-contact" class="content-section is-active" aria-labelledby="contact-title">
+  <h2 id="contact-title">Me contacter</h2>
+  <div id="contactRoot">
+    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="30a86ac0-b1f9-49eb-8f7c-93392300afa9">
+      <div class="form-group">
+        <label for="contactName">Prénom / Pseudo *</label>
+        <input type="text" id="contactName" name="name" required>
+        <span class="form-error" data-for="contactName"></span>
+      </div>
+      <div class="form-group">
+        <label for="contactEmail">E-mail *</label>
+        <input type="email" id="contactEmail" name="email" required>
+        <span class="form-error" data-for="contactEmail"></span>
+      </div>
+      <div class="form-group">
+        <label for="contactMessage">Message</label>
+        <textarea id="contactMessage" name="message" rows="4">
+        </textarea>
+        <span class="form-error" data-for="contactMessage"></span>
+      </div>
+      <div class="contact-bottom">
+        <div class="contact-bottom-left">
+          <div class="form-group human-check-group">
+            <div class="human-check">
+              <input type="checkbox" id="newsletterOptIn" name="newsletter_optin">
+              <label for="newsletterOptIn">
+                <span class="human-check-box">
+                </span>
+                <span class="human-check-label">Recevoir les actualités du KDojo</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-group human-check-group">
+            <div class="human-check">
+              <input type="checkbox" id="humanCheck" name="humanCheck">
+              <label for="humanCheck">
+                <span class="human-check-box">
+                </span>
+                <span class="human-check-label">Je suis un humain *</span>
+              </label>
+            </div>
+            <span class="form-error" data-for="humanCheck"></span>
+          </div>
+          <button type="submit" disabled class="btn-accent">Envoyer</button>
+        </div>
+        <div class="contact-bottom-right">
+          <img src="{{ assetsVersionnes['/images/logo-filigrane.webp'] }}" alt="Logo Kandaku Dojo" class="contact-logo">
+        </div>
+      </div>
+      <p role="status" id="contactFeedback" class="form-feedback"></p>
+    </form>
+    <noscript><p>Activez JavaScript pour envoyer le formulaire.</p></noscript>
+  </div>
+</section>

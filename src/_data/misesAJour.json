@@ -1,0 +1,28 @@
+[
+  {
+    "date": "2026-11-30",
+    "dateLabel": "30 novembre 2026",
+    "title": "Passage au site multipage",
+    "description": "Le site passe d’une page unique à des pages indépendantes. Chaque technique et chaque kata ont désormais leur propre adresse. Tu peux ajouter aux favoris de ton navigateur les fiches importantes ou celles que tu étudies en ce moment, puis y revenir directement sans repasser par le menu."
+  },
+  {
+    "date": "2026-01-21",
+    "dateLabel": "21 janvier 2026",
+    "title": "Ajout de Tekki Shodan"
+  },
+  {
+    "date": "2025-12-10",
+    "dateLabel": "10 décembre 2025",
+    "title": "Migration depuis l’ancien site",
+    "description": "Migration de toutes les techniques, des cinq katas Heian et de Bassai Dai depuis l’ancien site Kandaku.",
+    "link": {
+      "url": "http://kandaku.free.fr",
+      "label": "Consulter l’ancien site Kandaku"
+    }
+  },
+  {
+    "date": "2025-12-09",
+    "dateLabel": "9 décembre 2025",
+    "title": "Création de ce nouveau site"
+  }
+]
