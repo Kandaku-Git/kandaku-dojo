@@ -11,7 +11,7 @@ function page(route, output, title, mode, category = null) {
 }
 
 module.exports = function () {
-  if (!enabled) return { pages: [], savedPages: [] };
+  if (!enabled) return { pages: [], savedPages: [], testPages: [] };
   const catalogue = loadCatalogue();
   const categories = catalogue.categories;
   const savedPages = [page("/mes-fiches-hors-ligne/", "mes-fiches", "Mes fiches hors ligne", "saved")];
@@ -20,6 +20,7 @@ module.exports = function () {
     pilot,
     categories,
     savedPages,
+    testPages: ["/techniques/test-image-secours/"],
     pages: [
       page("/", "accueil", "Accueil", "home"),
       page("/techniques/", "techniques", "Techniques fondamentales", "categories"),

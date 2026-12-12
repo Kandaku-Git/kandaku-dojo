@@ -4,6 +4,11 @@ const loadCatalogue = require("./src/_data/catalogue.js");
 
 module.exports = function (config) {
   const catalogue = loadCatalogue();
+  const devPreview = process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "dev";
+  const devArtwork = new Map([
+    ["images/travaux.png", "assets-dev/travaux.png"],
+    ["images/favicon.png", "assets-dev/favicon.png"]
+  ]);
 
   const assets = new Set([
     "scripts/styles.css",
@@ -44,7 +49,13 @@ module.exports = function (config) {
     const output = file.toLowerCase();
     if (outputs.has(output)) throw new Error(`Collision de sortie : ${file}`);
     outputs.add(output);
-    config.addPassthroughCopy(file);
+    const variant = devPreview && (/^techniques\/Heian_Godan\/Heian_Godan_\d+\.png$/.test(file)
+      ? path.posix.join(path.posix.dirname(file), "dev-350", path.posix.basename(file))
+      : devArtwork.get(file));
+    if (variant) {
+      if (!fs.existsSync(variant)) throw new Error(`Copie dev manquante : ${variant}`);
+      config.addPassthroughCopy({ [variant]: file });
+    } else config.addPassthroughCopy(file);
   }
   if (require("./src/_data/offlineShell.js").enabled) {
     config.on("eleventy.after", ({ dir }) => require("./scripts/offline-build.cjs").publish(dir.output));

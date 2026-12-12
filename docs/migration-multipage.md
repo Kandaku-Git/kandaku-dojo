@@ -557,3 +557,19 @@ autres conservent le dégradé gris. Les liens de catégorie restent natifs.
 Une fiche ouverte depuis le socle conserve la catégorie hors ligne pour
 « Retour au catalogue », même après rétablissement du réseau. Les fiches
 ouvertes depuis le catalogue en ligne conservent leur destination habituelle.
+
+Heian Godan dispose de copies PNG en 350 × 350 px dans
+`techniques/Heian_Godan/dev-350`. Seul le build Preview de la branche dev
+les publie, aux adresses habituelles du lecteur. Les originaux 1 024 ×
+1 024 px restent intacts et sont utilisés dans les autres builds. Ce changement
+n'ajoute pas Heian Godan au pilote hors ligne et ne touche pas à la cadence.
+Pour l'annuler, retirer la substitution dans `eleventy.config.js`.
+
+Le même filtre de build publie les copies de `assets-dev/travaux.png`
+(350 × 350 px) et `assets-dev/favicon.png` (175 × 175 px) sous leurs
+adresses habituelles. Aucun original n'est remplacé dans les sources.
+
+Le bouton « Tester l’image de secours », réservé à la catégorie Kata de
+dev, déclenche une erreur de décodage dans un KPlayer de recette. Il
+permet de contrôler `travaux.png` sans rendre une vraie illustration
+indisponible ni changer le lecteur utilisé par les fiches.
