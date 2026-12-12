@@ -1,0 +1,30 @@
+---
+layout: offline-shell.njk
+pagination:
+  data: offlineShell.pages
+  size: 1
+  alias: offlinePage
+permalink: "{{ offlinePage.output }}index.html"
+eleventyExcludeFromCollections: true
+---
+{% if offlinePage.mode == "home" %}
+  <p>Retrouve une fiche dans Techniques ou consulte tes fiches enregistrées.</p>
+{% elif offlinePage.mode == "saved" %}
+  <p class="notice" data-offline-status>Vérification du stockage local…</p>
+  <ul class="fiches" data-offline-saved></ul>
+{% else %}
+  <nav aria-label="Catégories de techniques">
+    <ul class="tiles">
+    {% for category in offlineShell.categories %}
+      <li><a href="{{ category.url | escape }}"{% if offlinePage.route == category.url %} aria-current="page"{% endif %}>{{ category.title | escape }}</a></li>
+    {% endfor %}
+    </ul>
+  </nav>
+  {% if offlinePage.mode == "category" %}
+    <ul class="fiches">
+    {% for entry in offlinePage.category.entries %}
+      {% if not entry.separator %}<li{% if offlineShell.pilot[entry.fiche.id] %} class="offline-row" data-offline-fiche="{{ entry.fiche.id }}" data-offline-kind="{{ offlineShell.pilot[entry.fiche.id] }}"{% endif %}><a href="{{ entry.url | escape }}">{{ entry.label | escape }}</a></li>{% endif %}
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endif %}

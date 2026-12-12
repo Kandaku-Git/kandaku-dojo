@@ -1,0 +1,16 @@
+---
+layout: base.njk
+title: Mes fiches hors ligne
+description: Fiches enregistrées sur cet appareil.
+pagination:
+  data: offlineShell.savedPages
+  size: 1
+  alias: savedPage
+permalink: "{{ savedPage.route }}index.html"
+eleventyExcludeFromCollections: true
+---
+<section class="content-section is-active" aria-labelledby="fiches-title">
+  <h2 id="fiches-title">Mes fiches hors ligne</h2>
+  <p data-offline-status>Vérification du stockage local…</p>
+  <ul class="offline-saved" data-offline-saved></ul>
+</section>

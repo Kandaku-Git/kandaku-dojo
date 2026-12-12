@@ -1,0 +1,29 @@
+.offline-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .45rem; }
+.offline-row > a { min-width: 0; }
+.offline-row > .offline-badge, .offline-row > .offline-feedback { grid-column: 1 / -1; }
+.offline-row + .offline-row { margin-top: .25rem; }
+.offline-options { position: relative; }
+.offline-options summary { cursor: pointer; list-style: none; font-size: 1.4rem; line-height: 1; }
+.offline-options summary::-webkit-details-marker { display: none; }
+.offline-options summary, .offline-actions button, .offline-actions a, .offline-feedback button {
+  font-family: system-ui, sans-serif; color: #fff; background: #282636; border: 1px solid #827d91;
+  border-radius: .4rem; min-height: 2.4rem; padding: .5rem .65rem;
+}
+.offline-actions {
+  position: absolute; z-index: 20; right: 0; width: min(17rem, 80vw); top: 100%; margin-top: .2rem;
+  padding: .55rem; background: #181721; border: 1px solid #827d91; border-radius: .5rem;
+  display: grid; gap: .35rem; color: #fff; box-shadow: 0 .4rem 1rem #0008;
+}
+.offline-actions button, .offline-actions a { display: block; text-align: left; text-decoration: none; cursor: pointer; }
+.offline-row :focus-visible { outline: 2px solid #ecb3ff; outline-offset: 2px; }
+.offline-badge { width: fit-content; padding: .25rem .55rem; border-radius: .3rem; color: #fff; font: 600 .85rem system-ui; }
+.offline-badge[data-mode="solo"] { background: #173c70; }
+.offline-badge[data-mode="links"], .offline-badge[data-mode="technique"] { background: #175441; }
+.offline-badge[data-mode="incomplete"] { background: #673c28; }
+.offline-feedback { font: .9rem/1.35 system-ui; display: grid; gap: .35rem; }
+.offline-feedback [hidden], .offline-badge[hidden] { display: none; }
+.offline-feedback progress { width: 100%; accent-color: #173c70; }
+.offline-feedback progress[data-mode="links"], .offline-feedback progress[data-mode="technique"] { accent-color: #175441; }
+.offline-feedback button { width: fit-content; }
+.offline-saved { list-style: none; padding: 0; }
+.offline-saved li { padding: .75rem 0; border-top: 1px solid #827d91; }

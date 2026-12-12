@@ -46,6 +46,9 @@ module.exports = function (config) {
     outputs.add(output);
     config.addPassthroughCopy(file);
   }
+  if (require("./src/_data/offlineShell.js").enabled) {
+    config.on("eleventy.after", ({ dir }) => require("./scripts/offline-build.cjs").publish(dir.output));
+  }
   console.log(`Catalogue vérifié : ${catalogue.fiches.length} fiches, ${imageCount} images.`);
   return { dir: { input: "src", output: "_site" } };
 };

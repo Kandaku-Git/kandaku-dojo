@@ -12,6 +12,7 @@ pageScripts:
   - /scripts/kplayer-page.js
 ---
 <section id="section-techniques" class="content-section section-techniques is-active" aria-label="{{ fiche.title }}">
+  {% if offlineShell.enabled and offlineShell.pilot[fiche.id] %}<div class="offline-row" data-offline-fiche="{{ fiche.id }}" data-offline-kind="{{ offlineShell.pilot[fiche.id] }}"><span>{{ fiche.title | escape }}</span></div>{% endif %}
   <div id="mon-conteneur-wrapper" class="diaporama-wrapper">
     <div id="mon-conteneur" class="diaporama-container" data-technique-id="{{ fiche.id }}" data-categories="{{ fiche.categories | join(',') }}"></div>
   </div>
