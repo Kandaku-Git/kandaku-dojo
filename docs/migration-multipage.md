@@ -526,3 +526,13 @@ Ce changement n’accélère pas le téléchargement de la page suivante.
 
 Retour arrière : annuler le commit de navigation. Aucun changement dans
 les fichiers du KPlayer ni dans les illustrations.
+
+## Présentation et renvois du pilote hors ligne sur dev
+
+Le service worker livre la présentation des barres aux pages déjà mises en
+cache. Il neutralise les seuls liens techniques dans le script servi au kata
+local sans renvois. Il ne réécrit ni le script d'origine ni les packs conservés.
+Recette : enregistrer avant la mise à jour, puis contrôler les trois états de
+la barre, les renvois et le vocabulaire dans le même profil sans vider le cache.
+Retour arrière : annuler le commit sur dev. Les téléchargements existants
+restent compatibles.

@@ -12,7 +12,7 @@
   const list = document.querySelector("[data-offline-saved]");
   const status = document.querySelector("[data-offline-status]");
   const panels = new Map();
-  let worker, busy = false, channel;
+  let worker, busy = false, channel, nextMenu = 0;
   let shelf = { saved: [], inherited: [], bytes: 0 };
 
   function node(tag, label, parent) {
@@ -39,40 +39,66 @@
     return { result, cancel: () => task.postMessage({ protocol, action: "cancel", job }) };
   }
 
+  function showMenu(ui, open) {
+    if (open) for (const other of panels.values()) {
+      if (other !== ui && !other.menu.hidden) showMenu(other, false);
+    }
+    ui.menu.hidden = !open;
+    ui.toggle.setAttribute("aria-expanded", String(open));
+    if (open) void estimate(ui);
+  }
+
+  document.addEventListener("click", (event) => {
+    for (const ui of panels.values()) {
+      if (!ui.menu.hidden && !ui.row.contains(event.target)) showMenu(ui, false);
+    }
+  });
+
   function attach(row) {
     if (panels.has(row)) return;
     const id = row.dataset.offlineFiche;
     const kind = pilot[id];
-    if (!kind) return;
-    const title = row.querySelector("a, span")?.textContent.trim() || id;
-    const details = node("details", "", row);
-    details.className = "offline-options";
-    const toggle = node("summary", "⋯", details);
-    toggle.setAttribute("aria-label", "Options hors ligne — " + title);
-    const menu = node("div", "", details);
-    menu.className = "offline-actions";
-    const badge = node("span", "", row);
-    badge.className = "offline-badge";
-    badge.hidden = true;
-    const feedback = node("div", "", row);
-    feedback.className = "offline-feedback";
-    const text = node("span", "", feedback);
-    text.setAttribute("role", "status");
-    const progress = node("progress", "", feedback);
-    progress.setAttribute("aria-label", "Progression de l'enregistrement de " + title);
+    const link = row.querySelector("a");
+    if (!kind || !link) return;
+    const title = link.querySelector(".line-metal-title") || link;
+    const label = title.textContent.trim();
+    const bar = node("div", "", row);
+    bar.className = "offline-bar line-metal";
+    link.classList.remove("line-metal");
+    link.classList.add("offline-title", "technique-link");
+    bar.append(link);
+    const toggle = node("button", "⋯", bar);
+    toggle.type = "button";
+    toggle.className = "offline-toggle";
+    toggle.setAttribute("aria-label", "Options hors ligne — " + label);
+    toggle.setAttribute("aria-expanded", "false");
+    const progress = node("progress", "", bar);
+    progress.className = "offline-progress";
+    progress.setAttribute("aria-label", "Progression de l'enregistrement de " + label);
     progress.hidden = true;
-    const cancel = node("button", "Annuler le téléchargement", feedback);
+    const menu = node("div", "", row);
+    menu.className = "offline-actions";
+    menu.id = "offline-menu-" + (++nextMenu);
+    menu.hidden = true;
+    toggle.setAttribute("aria-controls", menu.id);
+    const state = node("small", "", menu);
+    const buttons = node("div", "", menu);
+    buttons.className = "offline-action-list";
+    const space = node("small", "", menu);
+    const text = node("p", "", menu);
+    text.setAttribute("role", "status");
+    text.hidden = true;
+    const cancel = node("button", "Annuler le téléchargement", menu);
     cancel.type = "button";
     cancel.hidden = true;
-    const ui = { id, kind, row, details, toggle, menu, badge, text, progress, cancel };
+    const ui = { id, kind, row, bar, link, title, label, toggle, menu, state, buttons, space, text, progress, cancel };
     panels.set(row, ui);
-    details.addEventListener("toggle", () => {
-      if (!details.open) return;
-      for (const other of panels.values()) if (other !== ui) other.details.open = false;
-      void estimate(ui);
-    });
-    details.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && details.open) { details.open = false; toggle.focus(); }
+    toggle.addEventListener("click", () => showMenu(ui, ui.menu.hidden));
+    row.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) {
+        showMenu(ui, false);
+        toggle.focus();
+      }
     });
     paint(ui);
   }
@@ -81,18 +107,18 @@
   const inherited = (id) => shelf.inherited?.includes(id);
 
   function paint(ui) {
-    const { id, kind, badge, menu } = ui;
+    const { id, kind, bar, title, label, state, buttons } = ui;
     const entry = entryFor(id);
     const shared = inherited(id);
-    const state = entry ? (!entry.complete ? "Enregistrement incomplet" : entry.mode === "links" ?
+    const local = entry?.complete || shared;
+    bar.dataset.mode = local ? kind === "kata" && entry.mode === "solo" ? "solo" : "links" : "online";
+    title.textContent = label + (local ? bar.dataset.mode === "solo" ? " (diagramme local)" : " (local)" : "");
+    state.textContent = entry ? (!entry.complete ? "Enregistrement incomplet" : entry.mode === "links" ?
       "Kata et renvois enregistrés" : kind === "kata" ? "Kata seul enregistré" : "Technique enregistrée") :
-      shared ? "Disponible avec le kata enregistré" : "";
-    badge.textContent = state;
-    badge.hidden = !state;
-    badge.dataset.mode = entry && !entry.complete ? "incomplete" : kind === "technique" ? "technique" : entry?.mode || "solo";
-    menu.replaceChildren();
+      shared ? "Disponible avec le kata enregistré" : "Non enregistré · lecture en ligne";
+    buttons.replaceChildren();
     function button(label, action, mode, estimating = false) {
-      const el = node("button", label, menu);
+      const el = node("button", label, buttons);
       el.type = "button";
       if (estimating) { el.dataset.mode = mode; el.dataset.label = label; }
       el.addEventListener("click", () => { void run(ui, action, mode); });
@@ -111,28 +137,22 @@
       button("Réparer", "repair");
       button("Supprimer l'enregistrement", "remove");
     }
-    const originLink = ui.row.querySelector("a:not(.offline-online)");
-    const url = new URL(originLink?.href || entry?.url || path, location.origin);
+    const url = new URL(ui.link.href, location.origin);
     url.searchParams.set("lecture", "en-ligne");
-    const online = node("a", "Lire en ligne", menu);
+    const online = node("a", "Lire en ligne", buttons);
     online.className = "offline-online";
     online.href = url.pathname + url.search;
-    const space = node("small", "", menu);
-    space.dataset.space = "";
   }
 
   async function estimate(ui) {
     if (busy) return;
-    const space = ui.menu.querySelector("[data-space]");
-    if (space) {
-      try {
-        const quota = await navigator.storage?.estimate?.();
-        space.textContent = "Lot enregistré : " + amount(shelf.bytes) +
-          (quota?.quota && Number.isFinite(quota.usage) ? " · espace estimé libre : " + amount(Math.max(0, quota.quota - quota.usage)) : "");
-      } catch { space.textContent = "Espace du lot : " + amount(shelf.bytes); }
-    }
-    for (const button of ui.menu.querySelectorAll("button[data-mode]")) {
-      if (!ui.details.open || busy) break;
+    try {
+      const quota = await navigator.storage?.estimate?.();
+      ui.space.textContent = "Lot enregistré : " + amount(shelf.bytes) +
+        (quota?.quota && Number.isFinite(quota.usage) ? " · espace estimé libre : " + amount(Math.max(0, quota.quota - quota.usage)) : "");
+    } catch { ui.space.textContent = "Espace du lot : " + amount(shelf.bytes); }
+    for (const button of ui.buttons.querySelectorAll("button[data-mode]")) {
+      if (ui.menu.hidden || busy) break;
       const label = button.dataset.label;
       button.textContent = label + " · estimation…";
       try {
@@ -157,9 +177,10 @@
         attach(row);
       }
     }
-    if (status) status.textContent = shelf.saved.length ?
-      shelf.saved.length + (shelf.saved.length === 1 ? " fiche enregistrée · " : " fiches enregistrées · ") + amount(shelf.bytes) :
-      "Aucune fiche enregistrée sur cet appareil.";
+    if (status) {
+      status.hidden = Boolean(shelf.saved.length);
+      status.textContent = shelf.saved.length ? "" : "Aucune fiche enregistrée sur cet appareil.";
+    }
     for (const ui of panels.values()) paint(ui);
   }
 
@@ -168,19 +189,26 @@
     reconcile();
   }
 
+  function report(ui, message) {
+    ui.text.textContent = message;
+    ui.text.hidden = false;
+  }
+
   async function run(ui, action, mode) {
     if (busy) return;
     busy = true;
-    const saveMode = mode || entryFor(ui.id)?.mode;
-    ui.details.open = false;
+    showMenu(ui, false);
     ui.toggle.focus();
-    ui.progress.dataset.mode = ui.kind === "technique" ? "technique" : saveMode || "solo";
-    ui.text.textContent = ["verify", "remove", "downgrade"].includes(action) ? "Contrôle du stockage…" : "Préparation du téléchargement…";
-    const job = request(action, ui.id, mode, ({ done, total }) => {
+    ui.progress.dataset.mode = ui.kind === "technique" ? "links" : mode || entryFor(ui.id)?.mode || "solo";
+    if (action === "save" || action === "repair") {
       ui.progress.hidden = false;
+      ui.progress.removeAttribute("value");
+    }
+    report(ui, ["verify", "remove", "downgrade"].includes(action) ? "Contrôle du stockage…" : "Préparation du téléchargement…");
+    const job = request(action, ui.id, mode, ({ done, total }) => {
       ui.progress.max = total || 1;
       ui.progress.value = total ? done : 1;
-      ui.text.textContent = "Enregistrement — " + (total ? Math.floor(done / total * 100) : 100) + "% · " + amount(done) + " / " + amount(total);
+      report(ui, "Enregistrement — " + (total ? Math.floor(done / total * 100) : 100) + "% · " + amount(done) + " / " + amount(total));
     });
     if (action === "save" || action === "repair") {
       ui.cancel.hidden = false;
@@ -197,11 +225,12 @@
         "Fiche réparée · " + result.files + " fichier(s) récupéré(s)." : "Aucune réparation nécessaire.";
       else output = "Enregistrement vérifié · " + amount(result.bytes) + " téléchargés.";
       await load();
-      if (ui.row.isConnected) ui.text.textContent = output;
-      else if (status) status.textContent += " " + output;
+      report(ui, output);
+      if (action === "verify" && !result.valid) showMenu(ui, true);
       channel?.postMessage({ changed: true });
     } catch (error) {
-      ui.text.textContent = error.message || "L'action a échoué. La copie précédente est conservée.";
+      report(ui, error.message || "L'action a échoué. La copie précédente est conservée.");
+      showMenu(ui, true);
     } finally {
       ui.progress.hidden = true;
       ui.cancel.hidden = true;
@@ -225,14 +254,14 @@
     }
     for (const row of document.querySelectorAll("[data-offline-fiche]")) attach(row);
     await load();
+    // Un retour par l'historique peut restaurer une liste sans recharger la page.
+    window.addEventListener("pageshow", ({ persisted }) => { if (persisted && !busy) void load().catch(() => {}); });
     const reader = document.querySelector("#mon-conteneur[data-technique-id]");
     const id = reader?.dataset.techniqueId;
     if (view.searchParams.get("lecture") === "en-ligne" && pilot[id]) {
       if (!entryFor(id) && !inherited(id)) return;
-      // Pendant le plein écran, la lecture continue normalement. Les commandes
-      // restent dans les listes, et une erreur conserve l'enregistrement précédent.
       void request("refresh", id).result.then(() => channel?.postMessage({ changed: true })).catch(() => {});
     }
   }
-  void start().catch((error) => { if (status) status.textContent = error.message; });
+  void start().catch((error) => { if (status) { status.hidden = false; status.textContent = error.message; } });
 })();

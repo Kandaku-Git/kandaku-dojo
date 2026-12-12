@@ -31,7 +31,7 @@ function harness() {
     }
   });
   vm.runInContext(fs.readFileSync("scripts/offline-runtime/worker.js", "utf8"), context);
-  const runtime = vm.runInContext("({ execute, navigate, load })", context);
+  const runtime = vm.runInContext("({ execute, navigate, load, local })", context);
   const id = "Heian_Shodan";
   const linked = "Hachiji_Dachi";
   const run = (action, fiche = id, mode = "solo") => {
@@ -41,6 +41,7 @@ function harness() {
   const read = pathname => runtime.navigate({ request: { url: site + pathname } }, new URL(site + pathname));
   const cached = entry => site + root + "contenu/" + entry.sha256;
   return { manifest, changed, cache, requests, read, run, cached, id, linked, load: () => runtime.load(cache),
+    local: (entry, solo) => runtime.local(cache, entry, solo),
     setOffline: (value) => { outage = value; } };
 }
 
@@ -105,4 +106,20 @@ test("un fichier manquant n'est plus annoncé comme prêt et se répare seul", a
   assert.equal((await h.run("repair", h.linked)).files, 1);
   assert.deepEqual(h.requests.map(r => r.url), [root + "manifeste.json", route.download]);
   assert.equal((await h.run("status")).saved[0].complete, true);
+});
+
+test("les renvois seuls sont neutralisés dans la réponse locale solo, sans modifier le cache", async () => {
+  const h = harness();
+  await h.run("save");
+  const asset = h.manifest.files["/scripts/diaporama.js"];
+  const previous = fs.readFileSync("_site/scripts/diaporama.js", "utf8");
+  assert.equal(await (await h.local(asset, false)).text(), previous);
+  const solo = await (await h.local(asset, true)).text();
+  const reader = vm.createContext({ window: {} });
+  vm.runInContext(solo, reader);
+  const rendered = vm.runInContext(`Diaporama.prototype.parseLinks(
+    '<Hachiji Dachi> <<Position>><Hachiji Dachi> <span class="diaporama-vocab" data-def="main">Te</span>'
+  )`, reader);
+  assert.equal(rendered, '<span>Hachiji Dachi</span> <span>Position</span> <span class="diaporama-vocab" data-def="main">Te</span>');
+  assert.equal(await (await h.cache.match(h.cached(asset))).text(), previous);
 });

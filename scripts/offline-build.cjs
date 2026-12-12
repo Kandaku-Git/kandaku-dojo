@@ -12,10 +12,16 @@ const write = (target, bytes) => {
 function publish(output) {
   const shell = loadShell();
   if (!shell.enabled) throw new Error("Sorties hors ligne réservées au Preview dev");
-  const copy = (file, target) => write(path.join(output, target), fs.readFileSync(path.join(__dirname, "offline-runtime", file)));
-  copy("worker.js", "kandaku-hors-ligne-sw.js");
-  copy("commandes.js", "_hors-ligne/commandes.js");
-  copy("commandes.css", "_hors-ligne/commandes.css");
+  const runtime = file => fs.readFileSync(path.join(__dirname, "offline-runtime", file), "utf8");
+  const panel = Object.fromEntries(["commandes.js", "commandes.css"].map(file => {
+    const url = "/_hors-ligne/" + file;
+    const content = runtime(file);
+    write(path.join(output, url.slice(1)), content);
+    return [url, content];
+  }));
+  // Installer l'interface en même temps que le worker, sans migrer les packs déjà téléchargés.
+  write(path.join(output, "kandaku-hors-ligne-sw.js"),
+    runtime("worker.js") + "\nconst KANDAKU_PANEL = " + JSON.stringify(panel) + ";\n");
 
   const { schema, reader, offlineShell, fiches, files } = makeManifest(path.resolve(output));
   const catalogIds = new Set(Object.keys(shell.pilot));

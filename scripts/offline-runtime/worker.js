@@ -240,15 +240,28 @@ self.addEventListener("message", (event) => {
   event.waitUntil(work);
 });
 
-async function pin(cache, event, index) {
+async function pin(cache, event, index, kataSolo = false) {
   const id = event.resultingClientId;
   if (!id) return;
-  const view = { index, created: Date.now() };
+  const view = { index, kataSolo, created: Date.now() };
   seen.set(id, view);
   await cache.put(key(PIN + id), json(view));
 }
 
-async function local(cache, entry) {
+const plainTechnicalLinks = String.raw`
+;(() => {
+  const parseLinks = Diaporama.prototype.parseLinks;
+  Diaporama.prototype.parseLinks = function (text) {
+    return parseLinks.call(this, text).replace(/<span class="diaporama-link" data-target="[^"]*">/g, "<span>");
+  };
+})();
+`;
+
+const localResponse = (url, body) => new Response(body, {
+  headers: { "Content-Type": media(url), "Cache-Control": "no-store" }
+});
+
+async function local(cache, entry, kataSolo = false) {
   const response = await cache.match(address(entry));
   if (!response) return undefined;
   let body = response.body;
@@ -257,8 +270,12 @@ async function local(cache, entry) {
     body = (await response.text()).replace(/<link\b[^>]*\bhttps:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]*>/gi, "");
   } else if (entry.url.endsWith(".css")) {
     body = (await response.text()).replace(/@import\s+url\([^)]*fonts\.googleapis\.com[^)]*\)\s*;/gi, "");
+  } else if (kataSolo && entry.url === "/scripts/diaporama.js") {
+    // Étend uniquement la réponse servie au document local en mode solo,
+    // y compris si son KPlayer a été enregistré avant le correctif.
+    body = (await response.text()) + plainTechnicalLinks;
   }
-  return new Response(body, { headers: { "Content-Type": media(entry.url), "Cache-Control": "no-store" } });
+  return localResponse(entry.url, body);
 }
 
 function unavailable(path, forced = false) {
@@ -287,7 +304,8 @@ async function navigate(event, url) {
       if ((await missing(cache, pack.index)).length || !await present(cache, pack.index[url.pathname], true)) continue;
       const result = await local(cache, pack.index[url.pathname]);
       if (result) {
-        try { await pin(cache, event, pack.index); } catch { /* La vue en mémoire est déjà épinglée. */ }
+        try { await pin(cache, event, pack.index, pack.kind === "kata" && pack.mode === "solo" && pack.url === url.pathname); }
+        catch { /* La vue en mémoire est déjà épinglée. */ }
         return result;
       }
     }
@@ -319,8 +337,11 @@ async function resource(event, url) {
       view = await getJson(await open(), PIN + client.id, null);
       seen.set(client.id, view);
     }
+    if (view && typeof KANDAKU_PANEL !== "undefined" && Object.hasOwn(KANDAKU_PANEL, url.pathname)) {
+      return localResponse(url.pathname, KANDAKU_PANEL[url.pathname]);
+    }
     if (view?.index[url.pathname]) {
-      const response = await local(await open(), view.index[url.pathname]);
+      const response = await local(await open(), view.index[url.pathname], view.kataSolo);
       if (response) return response;
     }
   } catch { /* Une éviction laisse fonctionner la lecture en ligne. */ }
