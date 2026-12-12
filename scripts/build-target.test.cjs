@@ -8,8 +8,8 @@ const { current, target } = require("./build-target.cjs");
 const catalogue = require("../src/_data/catalogue.js")();
 const read = file => fs.readFileSync(path.join("_site", file), "utf8");
 
-test("seule la production main est indexable et seule la Preview dev a le banc de test", () => {
-  for (const [environment, branch, visitors, diagnostics, noindex] of [
+test("seule la production main est indexable et seule la Preview dev utilise les PNG Godan réduits", () => {
+  for (const [environment, branch, visitors, devArtwork, noindex] of [
     ["production", "main", true, false, false],
     ["production", "dev", false, false, true],
     ["preview", "dev", true, true, true],
@@ -19,11 +19,11 @@ test("seule la production main est indexable et seule la Preview dev a le banc d
     [undefined, undefined, false, false, true]
   ]) {
     assert.deepEqual(target({ VERCEL_ENV: environment, VERCEL_GIT_COMMIT_REF: branch }),
-      { visitors, diagnostics, noindex });
+      { visitors, devArtwork, noindex });
   }
 });
 
-test("pages générées, canoniques, indexation et absence de diagnostics hors dev", () => {
+test("pages générées, canoniques, indexation et absence de page de test", () => {
   const origin = "https://dojo.kandaku.com";
   const urls = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
   assert.equal(new Set(urls).size, 88);
@@ -34,18 +34,18 @@ test("pages générées, canoniques, indexation et absence de diagnostics hors d
   for (const file of html) {
     const body = read(file);
     const route = "/" + file.replaceAll("\\", "/").replace(/index\.html$/, "").toLowerCase();
-    const technical = /^\/(?:_hors-ligne|gestion-des-enregistrements|mes-fiches-hors-ligne|navigation-hors-ligne|techniques\/test-image-secours)\//.test(route);
+    const technical = /^\/(?:_hors-ligne|gestion-des-enregistrements|mes-fiches-hors-ligne|navigation-hors-ligne)\//.test(route);
     assert.equal(body.includes('name="robots" content="noindex, nofollow"'), technical || current.noindex, route);
     if (!technical) {
       editorial.add(origin + route);
       assert(body.includes('rel="canonical" href="' + origin + route + '"'), route);
     }
     assert(!body.includes("dev.dojo.kandaku.com"));
-    if (!current.diagnostics) assert.doesNotMatch(body, /test-image-secours|Tester l’image de secours/);
+    assert.doesNotMatch(body, /test-image-secours|Tester l’image de secours/);
   }
   assert.deepEqual(new Set(urls), editorial);
-  assert.equal(fs.existsSync("_site/techniques/test-image-secours/index.html"), current.diagnostics);
-  assert.equal(read("techniques/kata/index.html").includes("/techniques/test-image-secours/"), current.diagnostics);
+  assert.equal(fs.existsSync("_site/techniques/test-image-secours/index.html"), false);
+  assert.equal(read("techniques/kata/index.html").includes("/techniques/test-image-secours/"), false);
   assert.equal(fs.existsSync("_site/kandaku-hors-ligne-sw.js"), current.visitors);
   assert.equal(read("index.html").includes("/gestion-des-enregistrements/"), current.visitors);
   assert.equal(read("robots.txt").includes("Disallow: /"), current.noindex);

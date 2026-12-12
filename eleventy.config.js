@@ -4,7 +4,7 @@ const loadCatalogue = require("./src/_data/catalogue.js");
 
 module.exports = function (config) {
   const catalogue = loadCatalogue();
-  const { visitors, diagnostics } = require("./scripts/build-target.cjs").current;
+  const { visitors, devArtwork } = require("./scripts/build-target.cjs").current;
   const godanFolder = "techniques/Heian_Godan";
   const scripts = new Set(catalogue.fiches.map(f => f.script));
   const optimizedArtwork = new Map([
@@ -54,7 +54,7 @@ module.exports = function (config) {
     if (outputs.has(output)) throw new Error(`Collision de sortie : ${file}`);
     outputs.add(output);
     const godanPng = /^techniques\/Heian_Godan\/Heian_Godan_\d+\.png$/.test(file);
-    const variant = visitors && (diagnostics && godanPng
+    const variant = visitors && (devArtwork && godanPng
       ? path.posix.join(path.posix.dirname(file), "dev-350", path.posix.basename(file))
       : optimizedArtwork.get(file));
     if (variant) {

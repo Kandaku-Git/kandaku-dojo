@@ -2,14 +2,14 @@
 
 const loadCatalogue = require("./catalogue.js");
 
-const { visitors: enabled, diagnostics } = require("../../scripts/build-target.cjs").current;
+const { visitors: enabled } = require("../../scripts/build-target.cjs").current;
 
 function page(route, output, title, mode, category = null) {
   return { route, output: "/_hors-ligne/" + output + "/", title, mode, category };
 }
 
 module.exports = function () {
-  if (!enabled) return { pages: [], management: [], savedPages: [], testPages: [] };
+  if (!enabled) return { pages: [], management: [], savedPages: [] };
   const catalogue = loadCatalogue();
   const categories = catalogue.categories;
   const savedPages = [page("/mes-fiches-hors-ligne/", "mes-fiches", "Mes fiches hors ligne", "saved")];
@@ -19,7 +19,6 @@ module.exports = function () {
     management: ["/gestion-des-enregistrements/"],
     categories,
     savedPages,
-    testPages: diagnostics ? ["/techniques/test-image-secours/"] : [],
     pages: [
       page("/", "accueil", "Accueil", "home"),
       page("/techniques/", "techniques", "Techniques fondamentales", "categories"),

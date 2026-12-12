@@ -655,3 +655,7 @@ Contrôles en copies propres avec Node 24, npm ci, npm run build puis node --tes
 Avant publication, répéter le repli avec un worker à la même adresse. Un retour Git seul peut laisser le worker installé. Les deux nouvelles règles de cache imposent la revalidation du worker et du manifeste. Les seules URL déclarées immuables par vercel.json portent une empreinte de 24 caractères. Les enregistrements Dev ne suivent pas le visiteur en production.
 
 La [procédure de livraison et de repli](livraison-hors-ligne.md) décrit le secours testé hors production et les vérifications après reconnexion.
+
+## 13 décembre 2026 — Livraison autorisée
+
+Suppression de la ligne « Tester l’image de secours » dans Kata et de sa page sur toutes les cibles. Le secours réel du lecteur et les variantes PNG Dev restent disponibles. Les tests interdisent désormais la page et son lien en Preview aussi. Vérifier les sept katas, le build des deux cibles, les empreintes de production face à bcce07a et les contrôles du guide de livraison. Une ancienne page en cache peut nécessiter un rechargement. Pour restaurer le seul test en recette, inverser ce changement sur dev. Pour retirer le hors ligne, suivre le repli spécifique du guide, en conservant le script à la racine.
