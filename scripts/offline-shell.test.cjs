@@ -8,10 +8,10 @@ const { makeManifest } = require("./offline-manifest.cjs");
 
 const read = (url) => fs.readFileSync(path.join("_site", url.slice(1), "index.html"), "utf8");
 
-test("socle de neuf routes, autonome et absent du sitemap", () => {
+test("socle de dix routes, autonome et absent du sitemap", () => {
   const { offlineShell, files } = makeManifest();
   assert(offlineShell, "Construire avec VERCEL_ENV=preview et VERCEL_GIT_COMMIT_REF=dev");
-  assert.equal(Object.keys(offlineShell.routes).length, 9);
+  assert.equal(Object.keys(offlineShell.routes).length, 10);
   assert(offlineShell.bytes < 80 * 1024);
   const sitemap = fs.readFileSync("_site/sitemap.xml", "utf8");
   assert(!sitemap.includes("/_hors-ligne/"));
@@ -21,6 +21,10 @@ test("socle de neuf routes, autonome et absent du sitemap", () => {
     assert(!canonical.startsWith("/_hors-ligne/"));
     const body = read(url);
     assert.match(body, /<meta name="robots" content="noindex, nofollow">/);
+    if (canonical === "/gestion-des-enregistrements/") {
+      assert.match(body, /Tout enregistrer/);
+      continue;
+    }
     const limited = body.replace('<script defer src="/_hors-ligne/commandes.js"></script>', "")
       .replace('<link rel="stylesheet" href="/_hors-ligne/commandes.css">', "");
     assert(!/<script\b|(?:src|poster)="[^"]+"|<link\b|https?:\/\//i.test(limited), url);
@@ -48,7 +52,9 @@ test("les artefacts du pilote sont inclus et les documents sont vérifiables oct
   const manifest = JSON.parse(fs.readFileSync("_site/_hors-ligne/manifeste.json", "utf8"));
   const digest = value => require("node:crypto").createHash("sha256").update(value).digest("hex");
   assert.equal(manifest.schema, 3);
-  assert.deepEqual(manifest.pilot, { Heian_Shodan: "kata", Hachiji_Dachi: "technique" });
+  assert.equal(Object.keys(manifest.pilot).length, 71);
+  assert.equal(Object.keys(manifest.files).filter(u => u.endsWith(".webp") && u.startsWith("/techniques/")).length, 343);
+  assert.equal(manifest.pilot.Heian_Godan, "kata");
   assert(manifest.fiches.Heian_Shodan.withLinks.included.includes("Hachiji_Dachi"));
   for (const asset of Object.values(manifest.files)) {
     const file = asset.download || asset.url;

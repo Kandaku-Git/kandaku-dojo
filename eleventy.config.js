@@ -6,7 +6,7 @@ module.exports = function (config) {
   const catalogue = loadCatalogue();
   const devPreview = process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "dev";
   const godanFolder = "techniques/Heian_Godan";
-  const godanScript = godanFolder + "/Heian_Godan.js";
+  const scripts = new Set(catalogue.fiches.map(f => f.script));
   const devArtwork = new Map([
     ["images/travaux.png", "assets-dev/travaux.png"],
     ["images/favicon.png", "assets-dev/favicon.png"]
@@ -49,7 +49,7 @@ module.exports = function (config) {
   }
   for (const file of assets) {
     // The preview gets its data script below, generated from the same source.
-    if (devPreview && file === godanScript) continue;
+    if (devPreview && scripts.has(file)) continue;
     const output = file.toLowerCase();
     if (outputs.has(output)) throw new Error(`Collision de sortie : ${file}`);
     outputs.add(output);
@@ -61,21 +61,32 @@ module.exports = function (config) {
       if (!fs.existsSync(variant)) throw new Error(`Copie dev manquante : ${variant}`);
       config.addPassthroughCopy({ [variant]: file });
     } else config.addPassthroughCopy(file);
-    if (devPreview && godanPng) {
-      const webp = file.replace(/\.png$/, ".webp");
-      const source = path.posix.join(godanFolder, "dev-350-webp", path.posix.basename(webp));
-      if (!fs.existsSync(source)) throw new Error(`Copie WebP dev manquante : ${source}`);
-      config.addPassthroughCopy({ [source]: webp });
-    }
   }
   if (devPreview) {
     config.on("eleventy.after", ({ dir }) => {
-      const content = fs.readFileSync(godanScript, "utf8");
-      const extension = /^(\s*window\.EXTENSION\s*=\s*)([`'"])\.png\2(?=\s*;)/m;
-      if (!extension.test(content)) throw new Error("Extension PNG introuvable dans les donnees de Heian Godan");
-      const output = path.join(dir.output, godanScript);
-      fs.mkdirSync(path.dirname(output), { recursive: true });
-      fs.writeFileSync(output, content.replace(extension, "$1$2.webp$2"), "utf8");
+      const hash = data => require("node:crypto").createHash("sha256").update(data).digest("hex");
+      const audit = new Map(fs.readFileSync("docs/illustrations-dev.csv", "utf8").trim().split(/\r?\n/).slice(1)
+        .map(row => row.split(",")).map(fields => [fields[0], fields]));
+      for (const fiche of catalogue.fiches) {
+        const versions = fiche.images.map(image => {
+          const webp = image.replace(/\.(gif|png)$/, ".webp");
+          const source = fiche.id === "Heian_Godan"
+            ? path.posix.join(godanFolder, "dev-350-webp", path.posix.basename(webp))
+            : path.posix.join("assets-dev", webp);
+          const bytes = fs.readFileSync(source);
+          const digest = hash(bytes);
+          const row = audit.get(image);
+          if (!row || row[1] !== hash(fs.readFileSync(image)) || row[14] !== digest) {
+            throw new Error("Illustration à vérifier avec scripts/illustrations.py : " + image);
+          }
+          fs.writeFileSync(path.join(dir.output, webp), bytes);
+          return digest;
+        });
+        const content = fs.readFileSync(fiche.script, "utf8").replace(/^[ \t]*window\.EXTENSION\s*=.*$/m, "");
+        const version = hash(versions.join("")).slice(0, 24);
+        fs.writeFileSync(path.join(dir.output, fiche.script),
+          content + '\nwindow.EXTENSION = ".webp?v=' + version + '";\n');
+      }
     });
   }
   if (require("./src/_data/offlineShell.js").enabled) {

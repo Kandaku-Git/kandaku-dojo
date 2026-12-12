@@ -587,3 +587,40 @@ restent valides et les autres builds servent les PNG habituels. Le check
 KPlayer controle l'extension attendue et la presence des 34 WebP sur dev.
 Pour revenir a la recette PNG, annuler ce lot. Les PNG et les scripts
 sources du lecteur ne sont pas modifies.
+
+### Catalogue hors ligne et illustrations du 12 décembre 2026
+
+Périmètre réservé à Preview/dev, référence c0d7067. La production garde les
+GIF et PNG. Les 71 fiches uniques du catalogue fournissent 64 techniques et
+7 katas. Le contrôle KPlayer suit 425 renvois vers 42 cibles. Le manifeste
+refuse les cycles et les ressources manquantes. Les anciens chemins restent
+publiés. Les scripts de données générés versionnent les URL WebP par empreinte
+de la série. Le lecteur et son rythme restent inchangés.
+
+Reproduction depuis la racine avec Node 24, Python et Pillow 13.0.0, hors build
+automatique, via `python scripts/illustrations.py`. Le script reconstruit les
+309 variantes GIF dans assets-dev/techniques et [l’inventaire](illustrations-dev.csv).
+Il vérifie les 34 WebP de Godan contre les PNG dev sans les réencoder. Les
+44 réductions utilisent BOX en RGBA, côté maximal 350, arrondi proportionnel.
+Les 343 décodages ont les mêmes pixels RGBA que leur référence. Juji Uke 1
+utilise deux trames complètes de 500 et 700 ms en boucle infinie. Une divergence
+arrête la conversion. Relancer le script après modification d’un dessin.
+Le build dev vérifie les empreintes des originaux et des variantes.
+
+| Fichiers en octets | Originaux | dev avant | WebP à taille dev initiale | dev après |
+| --- | ---: | ---: | ---: | ---: |
+| 309 GIF | 2 503 679 | 2 503 679 | 1 896 068 | 1 808 364 |
+| 34 Godan | 10 621 384 | 847 032 | 847 032 | 847 032 |
+| Total | 13 125 063 | 3 350 711 | 2 743 100 | 2 655 396 |
+
+Les URL et dimensions initiales ont été relevées en lecture forcée sur dev.
+Les octets sont ceux des fichiers correspondants du build, hors transport HTTP.
+Le WebP seul économise 607 611 octets, puis la réduction 87 704 octets
+supplémentaires à encodage identique. Certaines illustrations peuvent grossir.
+Ces chiffres ne mesurent ni le quota ni l’espace physique du navigateur.
+
+Voir [la recette hors ligne](hors-ligne-pilote.md) pour les tests, les risques
+de quota et la reprise. Retour arrière sur dev par `git revert <commit-du-lot>`
+puis push normal. Garder le cache et son schéma 3. Le pilote précédent limite
+de nouveau la gestion des nouvelles fiches. Vérifier les copies et la mise à
+jour du worker après retour arrière. Aucune intervention sur main ou le DNS.

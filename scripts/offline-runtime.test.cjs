@@ -24,7 +24,7 @@ function harness() {
   };
   const context = vm.createContext({
     self: { location: { origin: site }, addEventListener() {}, clients: { matchAll: async () => [] } },
-    caches: { open: async () => cache }, URL, Response, Uint8Array, crypto: webcrypto, console, DOMException,
+    caches: { open: async () => cache, delete: async () => entries.clear(), has: async () => entries.size > 0 }, URL, Response, Uint8Array, crypto: webcrypto, console, DOMException,
     KANDAKU_LIBRARY: { fiches: manifest.fiches, categories: manifest.categories,
       landing: fs.readFileSync("_site/navigation-hors-ligne/index.html", "utf8") },
     fetch: async (target, options) => {
@@ -58,7 +58,7 @@ function harness() {
       manifest.fiches[id2] = { id: id2, kind: "kata", url: route, label: "Heian Nidan", categories: ["kata"],
         alone: { version: "isolated", urls: [route] },
         withLinks: { version: "shared", included: [linked], urls: [route, ...manifest.fiches[linked].alone.urls] } };
-      vm.runInContext('PILOT.Heian_Nidan = "kata"', context);
+
       return id2;
     } };
 }
@@ -129,7 +129,7 @@ test("une coupure laisse le diagramme et ne retire que les nouveaux fichiers au 
   await h.run("save");
   const previous = await h.load();
   const protectedKeys = new Set((await h.cache.keys()).map(key => key.url));
-  const fixture = h.manifest.fiches[h.linked].alone.urls.find(url => url.includes("/Hachiji_Dachi/") && url.endsWith(".gif"));
+  const fixture = h.manifest.fiches[h.linked].alone.urls.find(url => url.includes("/Hachiji_Dachi/") && url.endsWith(".webp"));
   h.setFault(async target => {
     if (target === fixture) { await new Promise(resolve => setTimeout(resolve, 70)); throw new TypeError("Coupure simulée"); }
   });
@@ -162,7 +162,7 @@ test("la copie part sans réseau ; le mode forcé et seul le delta utilisent le 
   h.requests.length = 0;
   assert.equal((await h.run("refresh")).files, 0);
   assert.equal(h.requests.length, 1);
-  const image = h.manifest.fiches[h.id].alone.urls.find(url => /^\/techniques\/Heian_Shodan\/[^/]+\.(?:png|gif)$/.test(url));
+  const image = h.manifest.fiches[h.id].alone.urls.find(url => /^\/techniques\/Heian_Shodan\/[^/]+\.webp$/.test(url));
   assert(image);
   const original = h.manifest.files[image];
   const bytes = fs.readFileSync("_site" + image);
@@ -205,4 +205,37 @@ test("les renvois seuls sont neutralisés dans la réponse locale solo, sans mod
   )`, reader);
   assert.equal(rendered, '<span>Hachiji Dachi</span> <span>Position</span> <span class="diaporama-vocab" data-def="main">Te</span>');
   assert.equal(await (await h.cache.match(h.cached(asset))).text(), previous);
+});
+
+test("lot avec quota, reprise, partage, suppression sans réseau et réenregistrement", async () => {
+  const h = harness();
+  const estimate = await h.run("estimateAll");
+  const distinct = new Map(Object.values(h.manifest.files).map(f => [f.sha256, f.bytes]));
+  assert.equal(estimate.bytes, [...distinct.values()].reduce((a,b) => a+b, 0));
+  await h.run("save", "Heian_Godan", "solo");
+  const fail = h.cached(h.manifest.files["/techniques/haishu/"]);
+  h.setQuota(url => url === fail);
+  await assert.rejects(h.run("saveAll"), { name: "QuotaExceededError" });
+  assert((await h.run("storage")).interrupted);
+  const partial = (await h.run("status")).saved;
+  assert(partial.length > 1 && partial.every(i => i.complete && i.id !== "Haishu"));
+  h.setQuota(null);
+  h.requests.length = 0;
+  const remaining = await h.run("estimateAll");
+  assert.equal((await h.run("saveAll")).bytes, remaining.bytes);
+  assert(!h.requests.some(r => r.url.includes("/Heian_Godan/")));
+  const all = (await h.run("status")).saved;
+  assert.equal(all.filter(i => i.complete && i.kind === "technique").length, 64);
+  assert.equal(all.filter(i => i.complete && i.mode === "links").length, 7);
+  assert(!(await h.run("storage")).interrupted);
+  h.requests.length = 0;
+  assert.equal((await h.run("saveAll")).files, 0);
+  assert.equal(h.requests.length, 1);
+  h.setOffline(true);
+  await h.run("clearAll");
+  assert.equal((await h.run("status")).saved.length, 0);
+  assert.equal((await h.run("storage")).bytes, 0);
+  h.setOffline(false);
+  await h.run("save", "Zuki");
+  assert((await h.run("verify", "Zuki")).valid);
 });

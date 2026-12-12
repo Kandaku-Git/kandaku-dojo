@@ -4,7 +4,7 @@
   const view = new URL(location.href);
   const offline = document.body.hasAttribute("data-offline-shell");
   const landing = "/navigation-hors-ligne/";
-  const pilot = { Heian_Shodan: "kata", Hachiji_Dachi: "technique" };
+  const pilot = /* catalogue */ {};
   const list = document.querySelector("[data-offline-saved]");
   const status = document.querySelector("[data-offline-status]");
   const panels = new Map();
@@ -267,6 +267,74 @@
     for (const ui of panels.values()) paint(ui);
   }
 
+  const management = document.querySelector("[data-storage]");
+  const byId = id => document.getElementById(id);
+  const size = bytes => bytes < 1000 ? bytes + " o" :
+    new Intl.NumberFormat("fr", { maximumFractionDigits: 2 }).format(bytes / (bytes < 1e6 ? 1e3 : 1e6)) +
+      (bytes < 1e6 ? " ko" : " Mo");
+  let generation = 0;
+  async function summary() {
+    const current = ++generation;
+    const save = byId("save-all"), clear = byId("clear-all");
+    save.disabled = true;
+    const ready = shelf.saved.filter(item => item.complete);
+    byId("tech-count").textContent = ready.filter(item => item.kind === "technique").length;
+    byId("solo-count").textContent = ready.filter(item => item.kind === "kata" && item.mode === "solo").length;
+    byId("kata-count").textContent = ready.filter(item => item.mode === "links").length;
+    const storage = await request("storage").result;
+    if (storage.bytes === undefined) throw new Error("Mise à jour du Dojo en cours. Rechargez cette page.");
+    const quota = await navigator.storage?.estimate?.().catch(() => null);
+    if (current !== generation) return;
+    byId("storage-size").textContent = "Fichiers du Dojo ≈ " + size(storage.bytes) +
+      (quota?.quota ? " · Quota restant estimé pour ce site ≈ " + size(Math.max(0, quota.quota - quota.usage)) : "");
+    clear.disabled = !storage.bytes && !shelf.saved.length && !storage.interrupted;
+    save.textContent = storage.interrupted ? "Reprendre" : "Tout enregistrer";
+    const remaining = byId("remaining");
+    remaining.textContent = "Calcul du volume restant…";
+    try {
+      if (!navigator.onLine) throw new Error("Hors connexion.");
+      const estimate = await request("estimateAll").result;
+      if (current !== generation) return;
+      remaining.textContent = "Toutes les techniques et tous les katas complets · Reste à télécharger ≈ " + size(estimate.bytes);
+      save.disabled = false;
+    } catch (error) {
+      if (current === generation) remaining.textContent = error.message + " Réessayez en ligne.";
+    }
+  }
+
+  async function manage(action) {
+    if (busy) return;
+    const saving = action === "saveAll";
+    if (!saving && !confirm("Supprimer toutes les fiches et tous les fichiers hors ligne du Dojo sur cet appareil ?")) return;
+    busy = true;
+    generation++;
+    const stop = byId("stop-all"), bar = management.querySelector("progress");
+    byId("save-all").disabled = byId("clear-all").disabled = true;
+    stop.hidden = bar.hidden = !saving;
+    bar.removeAttribute("value");
+    status.textContent = saving ? "Vérification des fichiers…" : "Suppression…";
+    const job = request(action, null, null, ({ done, total }) => {
+      bar.max = total;
+      bar.value = done;
+      status.textContent = done + " / " + total + " fiches vérifiées";
+    });
+    stop.onclick = job.cancel;
+    window.addEventListener("pagehide", job.cancel);
+    try {
+      const result = await job.result;
+      status.textContent = saving ? (result.files ? "Toutes les fiches sont enregistrées." : "Toutes les fiches sont à jour.") :
+        "Tous les téléchargements du Dojo ont été supprimés.";
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      window.removeEventListener("pagehide", job.cancel);
+      stop.hidden = bar.hidden = true;
+      busy = false;
+      channel?.postMessage({ changed: true });
+      await load();
+    }
+  }
+
   async function load() {
     const result = await request("status").result;
     shelf = { preferences: {}, categories: [], ...result };
@@ -274,6 +342,10 @@
       void navigator.serviceWorker.getRegistration().then(registration => registration?.update()).catch(() => {});
     }
     reconcile();
+    if (management) {
+      try { await summary(); }
+      catch (error) { status.textContent = error.message; }
+    }
   }
 
   function report(ui, message) {
@@ -375,7 +447,10 @@
       channel = new BroadcastChannel("kandaku-offline-1");
       channel.onmessage = () => { if (!busy) void load().catch(() => {}); };
     }
-    navigator.serviceWorker.addEventListener("controllerchange", () => { if (!busy) void load().catch(() => {}); });
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (management && !busy) status.textContent = "";
+      if (!busy) void load().catch(() => {});
+    });
     const access = document.querySelector("[data-offline-go-online]");
     access?.addEventListener("click", async event => {
       if (!plainClick(event)) return;
@@ -387,9 +462,15 @@
         else await popup("Connexion réseau impossible");
       } finally { opening = false; }
     });
+    if (management) {
+      byId("save-all").onclick = () => manage("saveAll");
+      byId("clear-all").onclick = () => manage("clearAll");
+      status.textContent = "";
+    }
     await load();
     window.addEventListener("pageshow", ({ persisted }) => { if (persisted && !busy) void load().catch(() => {}); });
     for (const type of ["online", "offline"]) window.addEventListener(type, () => {
+      if (management && !busy) void load();
       for (const ui of panels.values()) paint(ui);
     });
     const id = document.querySelector("#mon-conteneur[data-technique-id]")?.dataset.techniqueId;

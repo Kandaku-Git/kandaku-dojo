@@ -6,7 +6,7 @@ const STATE = ROOT + "etat";
 const BLOB = ROOT + "contenu/";
 const PIN = ROOT + "session/";
 const LANDING = "/navigation-hors-ligne/";
-const PILOT = { Heian_Shodan: "kata", Hachiji_Dachi: "technique" };
+
 const jobs = new Map();
 const seen = new Map();
 let sequence = Promise.resolve();
@@ -53,8 +53,13 @@ async function present(cache, entry, deep = false) {
 
 async function missing(cache, index, deep = false) {
   const items = unique(index);
-  const checks = await Promise.all(items.map((entry) => present(cache, entry, deep)));
-  return items.filter((_, n) => !checks[n]);
+  const absent = [];
+  for (let i = 0; i < items.length; i += 24) {
+    const group = items.slice(i, i + 24);
+    const checks = await Promise.all(group.map(entry => present(cache, entry, deep)));
+    absent.push(...group.filter((_, n) => !checks[n]));
+  }
+  return absent;
 }
 
 function fileEntry(manifest, url) {
@@ -70,20 +75,22 @@ function fileEntry(manifest, url) {
 }
 
 async function freshManifest(signal) {
-  const response = await fetch(ROOT + "manifeste.json", { cache: "no-store", redirect: "error", signal });
+  const timeout = typeof AbortSignal !== "undefined" && AbortSignal.any && AbortSignal.timeout
+    ? AbortSignal.any([signal, AbortSignal.timeout(20000)]) : signal;
+  const response = await fetch(ROOT + "manifeste.json", { cache: "no-cache", redirect: "error", signal: timeout });
   if (!response.ok) throw new Error("Manifeste indisponible sur le serveur.");
   const data = await response.json();
   if (data.schema !== 3 || !data.shell || !data.reader || !data.fiches || !data.files) {
-    throw new Error("Le manifeste du pilote n'est pas compatible.");
+    throw new Error("Le manifeste n'est pas compatible.");
   }
   return data;
 }
 
 function makePlan(manifest, id, mode) {
   const fiche = manifest.fiches[id];
-  const kind = fiche?.kind ?? PILOT[id];
+  const kind = fiche?.kind;
   if (!kind || !fiche || !["solo", "links"].includes(mode) || (kind !== "kata" && mode === "links")) {
-    throw new Error("Cette fiche ou ce mode ne fait pas partie du pilote.");
+    throw new Error("Cette fiche ou ce mode est indisponible.");
   }
   const assets = (urls) => Object.fromEntries([...new Set(urls)].map((url) => [url, fileEntry(manifest, url)]));
   const alone = assets([...manifest.reader.urls, ...fiche.alone.urls]);
@@ -161,6 +168,90 @@ async function tidy(cache, state) {
   try { await collect(cache, state); } catch (error) { console.warn("[Kandaku hors ligne] Nettoyage différé", error); }
 }
 
+async function transfer(cache, todo, signal, added, abortJob, report) {
+  let downloaded = 0;
+  let cursor = 0;
+  let failure;
+  async function lane() {
+    while (!failure && cursor < todo.length) {
+      const entry = todo[cursor++];
+      try {
+        await download(cache, entry, signal, added);
+        downloaded += entry.bytes;
+        report(downloaded);
+      } catch (error) {
+        failure ??= error;
+        abortJob();
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(4, todo.length) }, lane));
+  if (failure) throw failure;
+}
+
+const MANAGEMENT = "/gestion-des-enregistrements/";
+let globalJob = false;
+
+async function storageBytes(cache) {
+  let total = 0;
+  const keys = (await cache.keys()).filter(r => r.url.startsWith(key(BLOB)));
+  for (let i = 0; i < keys.length; i += 16) {
+    await Promise.all(keys.slice(i, i + 16).map(async r => {
+      const response = await cache.match(r.url);
+      total += Number(response?.headers.get("X-Kandaku-Bytes")) || 0;
+    }));
+  }
+  return total;
+}
+
+async function batch(cache, state, estimate, progress, signal, abortJob) {
+  if (!estimate) {
+    state.interrupted = true;
+    await commit(cache, state);
+  }
+  const manifest = await freshManifest(signal);
+  const plans = Object.values(manifest.fiches)
+    .sort((a, b) => Number(a.kind === "kata") - Number(b.kind === "kata"))
+    .map(f => makePlan(manifest, f.id, f.kind === "kata" ? "links" : "solo"));
+  const entries = unique(plans.flatMap(plan => Object.values(plan.index)));
+  const pending = new Set();
+  let bytes = 0;
+  for (let i = 0; i < entries.length; i += 12) {
+    signal.throwIfAborted();
+    for (const entry of await missing(cache, entries.slice(i, i + 12), true)) {
+      pending.add(entry.sha256);
+      bytes += entry.bytes;
+    }
+  }
+  const files = pending.size;
+  if (estimate) return { bytes, files };
+  let done = 0;
+  const added = new Set();
+  for (const plan of plans) {
+    signal.throwIfAborted();
+    const todo = unique(plan.index).filter(entry => pending.has(entry.sha256));
+    await transfer(cache, todo, signal, added, abortJob, () => {});
+    signal.throwIfAborted();
+    if ((await missing(cache, plan.index)).length) throw new Error("Fiche incomplète.");
+    for (const entry of todo) pending.delete(entry.sha256);
+    const { id } = plan.record;
+    const current = state.shelf[id];
+    const unchanged = !todo.length && state.shell?.version === plan.shell.version &&
+      current?.version === plan.record.version && current.mode === plan.record.mode &&
+      Object.keys(plan.record.index).every(url => current.index[url]?.sha256 === plan.record.index[url].sha256);
+    state.interrupted = ++done < plans.length;
+    if (!unchanged) {
+      state.shell = plan.shell;
+      state.shelf[id] = plan.record;
+      state.preferences[id] ??= "local";
+    }
+    if (!unchanged || !state.interrupted) await commit(cache, state);
+    progress(done, plans.length);
+  }
+  await tidy(cache, state);
+  return { bytes, files };
+}
+
 async function execute(message, progress, signal, abortJob) {
   const { action, id, mode } = message;
   const cache = await open();
@@ -172,14 +263,28 @@ async function execute(message, progress, signal, abortJob) {
     return {};
   }
   if (action === "status") {
-    const saved = await Promise.all(Object.values(state.shelf).map(async (item) => {
-      const complete = (await missing(cache, item.index)).length === 0;
+    const records = Object.values(state.shelf);
+    const entries = records.flatMap(item => Object.values(item.index));
+    const absent = new Set((await missing(cache, entries)).map(entry => entry.sha256));
+    const intact = index => Object.values(index).every(entry => !absent.has(entry.sha256));
+    const saved = records.map(item => {
+      const complete = intact(item.index);
       return { ...publicRecord(state, item, complete),
-        diagramReady: item.kind === "kata" && (complete || !(await missing(cache, item.alone)).length) };
-    }));
+        diagramReady: item.kind === "kata" && (complete || intact(item.alone)) };
+    });
     return { saved, preferences: state.preferences, categories: catalog().categories };
   }
-  if (!Object.hasOwn(PILOT, id) && !record) throw new Error("Fiche hors pilote.");
+  if (action === "storage") return { bytes: await storageBytes(cache), interrupted: !!state.interrupted };
+  if (action === "estimateAll" || action === "saveAll") {
+    return batch(cache, state, action === "estimateAll", progress, signal, abortJob);
+  }
+  if (action === "clearAll") {
+    await caches.delete(CACHE);
+    seen.clear();
+    if (await caches.has(CACHE)) throw new Error("Suppression non confirmée.");
+    return {};
+  }
+  if (!Object.hasOwn(catalog().fiches, id) && !record) throw new Error("Fiche inconnue.");
   if (action === "preference") {
     if (!["online", "local"].includes(mode) || (mode === "local" && (!record || (await missing(cache, record.index)).length))) {
       throw new Error("Cette copie locale n'est pas disponible.");
@@ -223,26 +328,9 @@ async function execute(message, progress, signal, abortJob) {
   const bytes = todo.reduce((sum, entry) => sum + entry.bytes, 0);
   if (action === "estimate") return { files: todo.length, bytes };
   progress(0, bytes);
-  let downloaded = 0;
-  let cursor = 0;
-  let failure;
   const added = new Set();
-  async function lane() {
-    while (!failure && cursor < todo.length) {
-      const entry = todo[cursor++];
-      try {
-        await download(cache, entry, signal, added);
-        downloaded += entry.bytes;
-        progress(downloaded, bytes);
-      } catch (error) {
-        failure ??= error;
-        abortJob();
-      }
-    }
-  }
   try {
-    await Promise.all(Array.from({ length: Math.min(4, todo.length) }, lane));
-    if (failure) throw failure;
+    await transfer(cache, todo, signal, added, abortJob, done => progress(done, bytes));
     signal.throwIfAborted();
     if ((await missing(cache, plan.index)).length) throw new Error("L'enregistrement est incomplet.");
     signal.throwIfAborted();
@@ -271,6 +359,13 @@ self.addEventListener("message", (event) => {
   }
   const port = event.ports[0];
   if (!port) return;
+  const exclusive = ["saveAll", "clearAll"].includes(message.action);
+  if (exclusive && globalJob) {
+    port.postMessage({ error: "Une opération globale est déjà en cours." });
+    port.close();
+    return;
+  }
+  if (exclusive) globalJob = true;
   const jobKey = sender + ":" + message.job;
   const controller = new AbortController();
   jobs.set(jobKey, controller);
@@ -284,7 +379,7 @@ self.addEventListener("message", (event) => {
       port.postMessage({ error: error?.name === "QuotaExceededError" ? "Espace de stockage insuffisant" :
         error?.name === "TypeError" ? "Téléchargement interrompu : connexion au serveur indisponible." : error.message,
         temporary: error.temporary });
-    } finally { jobs.delete(jobKey); port.close(); }
+    } finally { if (exclusive) globalJob = false; jobs.delete(jobKey); port.close(); }
   };
   const work = sequence.then(run, run);
   sequence = work.catch(() => {});
@@ -378,7 +473,11 @@ async function navigate(event, url) {
     if (network.ok || ![401, 403, 502, 503, 504].includes(network.status)) return network;
   } catch { /* Le socle prend le relais quand la navigation normale ne répond pas. */ }
   const shellRoute = state?.shell?.routes[url.pathname];
-  if (shellRoute && catalog().landing) return landing(cache, event, state);
+  if (url.pathname !== MANAGEMENT && shellRoute && catalog().landing) return landing(cache, event, state);
+  if (url.pathname === MANAGEMENT && catalog().management) {
+    await pin(cache, event, state?.shell?.index || {}).catch(() => {});
+    return localResponse(MANAGEMENT, catalog().management);
+  }
   if (shellRoute && !(await missing(cache, state.shell.index)).length) {
     const result = await local(cache, state.shell.index[shellRoute]);
     if (result) {
@@ -417,7 +516,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin || url.pathname === ROOT + "manifeste.json" ||
       url.pathname.startsWith(ROOT + "documents/") || url.pathname === "/kandaku-hors-ligne-sw.js") return;
   if (event.request.mode === "navigate") {
-    if (url.pathname === "/" || url.pathname === "/mes-fiches-hors-ligne/" || url.pathname === LANDING ||
+    if (url.pathname === MANAGEMENT || url.pathname === "/" || url.pathname === "/mes-fiches-hors-ligne/" || url.pathname === LANDING ||
         /^\/techniques\/(?:[a-z0-9-]+\/)?$/.test(url.pathname)) {
       event.respondWith(navigate(event, url).catch(() => fetch(event.request).catch(() => unavailable(url.pathname))));
     }

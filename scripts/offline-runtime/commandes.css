@@ -85,3 +85,21 @@
 .offline-shell-access, .offline-categories a { display: inline-block; text-decoration: none; }
 .offline-categories { display: flex; flex-wrap: wrap; gap: .65rem; }
 .offline-categories[hidden] { display: none; }
+
+.storage-summary, .storage-actions {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .65rem;
+}
+.storage-summary .line-metal { cursor: default; }
+.storage-summary strong { font-size: 1.5rem; }
+[data-storage] .line-metal { font-family: inherit; text-decoration: none; }
+[data-storage] button { justify-content: center; font-size: 1rem; min-height: 3rem; }
+[data-storage] [hidden] { display: none; }
+[data-storage] button:disabled { opacity: .6; cursor: default; }
+[data-storage] progress { width: 100%; margin-top: 1rem; }
+#save-all { background: linear-gradient(135deg,#254d3f,#15151a 45%,#234438); }
+#clear-all { background: linear-gradient(135deg,#76313d,#23181d 45%,#652434); }
+[data-offline-shell] [data-storage] .line-metal {
+  display: flex; align-items: center; gap: .75rem; border: 1px solid #44445a;
+  border-radius: .5rem; padding: .65rem; color: white; background-color: #292932;
+}
+[data-offline-shell] [data-storage] [hidden] { display: none; }
