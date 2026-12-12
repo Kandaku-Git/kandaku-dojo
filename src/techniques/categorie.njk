@@ -11,7 +11,7 @@ permalink: "{{ category.url }}index.html"
 <section id="section-techniques-categories" class="content-section is-active" aria-labelledby="catalogue-title">
   {% include "techniques-categories.njk" %}
   <div class="line-list techniques-list-lines">
-    {% if offlineShell.enabled and category.key == "kata" %}<a class="line-metal technique-link" href="{{ offlineShell.testPages[0] }}">Tester l’image de secours</a>{% endif %}
+    {% if offlineShell.testPages.length and category.key == "kata" %}<a class="line-metal technique-link" href="{{ offlineShell.testPages[0] }}">Tester l’image de secours</a>{% endif %}
     {% for entry in category.entries %}
     {% if entry.separator %}
     <div class="tech-line-break" aria-hidden="true"></div>

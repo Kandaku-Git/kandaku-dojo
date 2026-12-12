@@ -2,8 +2,7 @@
 
 const loadCatalogue = require("./catalogue.js");
 
-const enabled = process.env.VERCEL_ENV === "preview" &&
-  process.env.VERCEL_GIT_COMMIT_REF === "dev";
+const { visitors: enabled, diagnostics } = require("../../scripts/build-target.cjs").current;
 
 function page(route, output, title, mode, category = null) {
   return { route, output: "/_hors-ligne/" + output + "/", title, mode, category };
@@ -20,7 +19,7 @@ module.exports = function () {
     management: ["/gestion-des-enregistrements/"],
     categories,
     savedPages,
-    testPages: ["/techniques/test-image-secours/"],
+    testPages: diagnostics ? ["/techniques/test-image-secours/"] : [],
     pages: [
       page("/", "accueil", "Accueil", "home"),
       page("/techniques/", "techniques", "Techniques fondamentales", "categories"),

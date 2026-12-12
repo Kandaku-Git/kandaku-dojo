@@ -14,7 +14,7 @@ const directoryEntries = new Map();
 const checkedImages = new Set();
 const targets = new Set();
 let references = 0;
-const webpExpected = process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "dev";
+const webpExpected = require("./build-target.cjs").current.visitors;
 
 function entries(directory) {
   if (!directoryEntries.has(directory)) {

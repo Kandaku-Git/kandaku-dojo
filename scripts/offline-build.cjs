@@ -11,7 +11,7 @@ const write = (target, bytes) => {
 
 function publish(output) {
   const shell = loadShell();
-  if (!shell.enabled) throw new Error("Sorties hors ligne réservées au Preview dev");
+  if (!shell.enabled) throw new Error("Hors ligne désactivé pour ce build");
   const runtime = file => fs.readFileSync(path.join(__dirname, "offline-runtime", file), "utf8");
   const panel = Object.fromEntries(["commandes.js", "commandes.css"].map(file => {
     const url = "/_hors-ligne/" + file;

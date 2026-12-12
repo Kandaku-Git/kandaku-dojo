@@ -4,10 +4,10 @@ const loadCatalogue = require("./src/_data/catalogue.js");
 
 module.exports = function (config) {
   const catalogue = loadCatalogue();
-  const devPreview = process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "dev";
+  const { visitors, diagnostics } = require("./scripts/build-target.cjs").current;
   const godanFolder = "techniques/Heian_Godan";
   const scripts = new Set(catalogue.fiches.map(f => f.script));
-  const devArtwork = new Map([
+  const optimizedArtwork = new Map([
     ["images/travaux.png", "assets-dev/travaux.png"],
     ["images/favicon.png", "assets-dev/favicon.png"]
   ]);
@@ -48,21 +48,21 @@ module.exports = function (config) {
     outputs.add(output);
   }
   for (const file of assets) {
-    // The preview gets its data script below, generated from the same source.
-    if (devPreview && scripts.has(file)) continue;
+    // Les données des lecteurs WebP sont générées après la copie des images.
+    if (visitors && scripts.has(file)) continue;
     const output = file.toLowerCase();
     if (outputs.has(output)) throw new Error(`Collision de sortie : ${file}`);
     outputs.add(output);
     const godanPng = /^techniques\/Heian_Godan\/Heian_Godan_\d+\.png$/.test(file);
-    const variant = devPreview && (godanPng
+    const variant = visitors && (diagnostics && godanPng
       ? path.posix.join(path.posix.dirname(file), "dev-350", path.posix.basename(file))
-      : devArtwork.get(file));
+      : optimizedArtwork.get(file));
     if (variant) {
-      if (!fs.existsSync(variant)) throw new Error(`Copie dev manquante : ${variant}`);
+      if (!fs.existsSync(variant)) throw new Error(`Variante manquante : ${variant}`);
       config.addPassthroughCopy({ [variant]: file });
     } else config.addPassthroughCopy(file);
   }
-  if (devPreview) {
+  if (visitors) {
     config.on("eleventy.after", ({ dir }) => {
       const hash = data => require("node:crypto").createHash("sha256").update(data).digest("hex");
       const audit = new Map(fs.readFileSync("docs/illustrations-dev.csv", "utf8").trim().split(/\r?\n/).slice(1)
@@ -88,8 +88,6 @@ module.exports = function (config) {
           content + '\nwindow.EXTENSION = ".webp?v=' + version + '";\n');
       }
     });
-  }
-  if (require("./src/_data/offlineShell.js").enabled) {
     config.on("eleventy.after", ({ dir }) => require("./scripts/offline-build.cjs").publish(dir.output));
   }
   console.log(`Catalogue vérifié : ${catalogue.fiches.length} fiches, ${imageCount} images.`);

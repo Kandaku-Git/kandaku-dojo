@@ -10,13 +10,13 @@ const read = (url) => fs.readFileSync(path.join("_site", url.slice(1), "index.ht
 
 test("socle de dix routes, autonome et absent du sitemap", () => {
   const { offlineShell, files } = makeManifest();
-  assert(offlineShell, "Construire avec VERCEL_ENV=preview et VERCEL_GIT_COMMIT_REF=dev");
+  assert(offlineShell, "Construire en Preview ou production/main");
   assert.equal(Object.keys(offlineShell.routes).length, 10);
   assert(offlineShell.bytes < 80 * 1024);
   const sitemap = fs.readFileSync("_site/sitemap.xml", "utf8");
   assert(!sitemap.includes("/_hors-ligne/"));
   const robots = fs.readFileSync("_site/robots.txt", "utf8");
-  assert.match(robots, /Disallow: \//);
+  assert.match(robots, require("./build-target.cjs").current.noindex ? /Disallow: \// : /Allow: \//);
   for (const [canonical, url] of Object.entries(offlineShell.routes)) {
     assert(!canonical.startsWith("/_hors-ligne/"));
     const body = read(url);

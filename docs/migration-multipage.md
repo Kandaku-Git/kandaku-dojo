@@ -641,3 +641,15 @@ simulée, le hors ligne et les WebP des fiches restent exclus. Une activation
 et une qualification distinctes sont nécessaires avant livraison. Pour annuler
 ces deux retouches, révoquer leur commit par git revert sur dev et vérifier
 l’activation du worker précédent sans effacer le stockage.
+
+## 13 décembre 2026 — Préparation de la première livraison hors ligne
+
+Cette section remplace les anciennes restrictions au pilote Dev. Base Git de la préparation sur refonte issue de dev fdb301e, main 026661c. Publication de recette uniquement. Aucun changement de production, de DNS ou des originaux kDrive.
+
+La fonction target de scripts/build-target.cjs décide du rendu Eleventy, des contrôles KPlayer et de la politique robots. Le manifeste suit le même socle via offlineShell. Production avec branche main active les lecteurs WebP et le hors ligne. Toute Preview les active avec noindex et robots Disallow. Seule la Preview dev ajoute la page de secours et son entrée de catégorie. Sans cible reconnue, rendu historique et non indexable. Les 88 canoniques restent sur dojo.kandaku.com. Gestion et navigation sont non indexables et absentes du sitemap.
+
+Le favicon 175 px et le secours travaux 350 px conservent leurs URL et réduisent les transferts. Les 34 PNG réduits de Godan restent propres à dev. Les autres sorties conservent les PNG historiques et les GIF aux anciennes adresses. Les 343 WebP contrôlés par empreinte servent au lecteur, y compris Godan 34. Les deux ancres de Manji Uke rejoignent directement /techniques/uchi-uke/ et /techniques/gedan-barai/ sans dépendre de l’ancien ouvreur de fenêtre.
+
+Contrôles en copies propres avec Node 24, npm ci, npm run build puis node --test scripts/*.test.cjs. 17 tests réussis par cible sur preview/dev, preview/qualification et production/main. Sur la sortie production, 102 documents HTML dont la vérification Google, 71 lecteurs, 425 renvois vers 42 fiches et 343 images décodées. Relecture hors connexion des 71 fiches sous Chromium après fermeture. Les 71 copies et le mode de lecture ont survécu au changement de worker sur profils persistants Chromium, Firefox et WebKit Windows. Les données privées ou évincées restent fragiles. La recette iOS physique reste distincte.
+
+Avant publication, répéter le repli avec un worker à la même adresse. Un retour Git seul peut laisser le worker installé. Les deux nouvelles règles de cache imposent la revalidation du worker et du manifeste. Les seules URL déclarées immuables par vercel.json portent une empreinte de 24 caractères. Les enregistrements Dev ne suivent pas le visiteur en production.

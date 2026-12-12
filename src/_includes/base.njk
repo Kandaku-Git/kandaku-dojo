@@ -7,7 +7,7 @@
   <title>{{ info.title if info else title }} — Kandaku Dojo</title>
   <meta name="description" content="{{ info.description if info else description }}">
   <link rel="canonical" href="{{ seo.origin }}{{ page.url | escape }}">
-  {% if seo.preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  {% if seo.noindex or noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <link rel="apple-touch-icon" href="/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">

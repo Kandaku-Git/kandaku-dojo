@@ -1,6 +1,6 @@
-# Fiches hors ligne sur dev
+# Fiches hors ligne
 
-Seul le build Preview de la branche dev publie le worker et le manifeste.
+Les Previews et la production main publient le worker et le manifeste.
 Les 64 techniques se sauvegardent seules. Pour chacun des 7 katas, choisir
 le diagramme seul (vocabulaire actif) ou le kata avec les renvois techniques.
 La lecture en ligne forcée permet aussi les renvois. Recharger garde le mode
@@ -35,7 +35,7 @@ Rebâtir dans une sortie neuve avec production/main.
 - [x] Lot vide puis partiel, second passage sans transfert de fiche, concurrence,
   coupure et quota simulés, rechargement, reprise, suppression hors ligne et réenregistrement.
 - [x] Chrome isolé en 390 et 1 280 px, modification témoin du dessin et nouvelle URL.
-- [x] Absence de gestion, worker, commandes et bascule WebP dans la sortie production.
+- [x] Gestion, worker, commandes et WebP présents en production main, sans page de test.
 - [ ] Safari iOS et Chrome Android sur appareils physiques après fermeture.
 
 Voir [le journal de migration](migration-multipage.md) pour les mesures et le retour arrière.
