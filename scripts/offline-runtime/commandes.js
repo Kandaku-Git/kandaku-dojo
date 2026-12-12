@@ -244,9 +244,9 @@
   }
 
   const savedTypes = [
-    { key: "techniques", label: "Techniques", count: "tech-count", matches: item => item.kind === "technique" },
-    { key: "diagrammes", label: "Diagrammes seuls", count: "solo-count", matches: item => item.kind === "kata" && item.mode === "solo" },
-    { key: "katas", label: "Katas complets", count: "kata-count", matches: item => item.mode === "links" }
+    { key: "techniques", label: "Techniques", singular: "Technique", count: "tech-count", matches: item => item.kind === "technique" },
+    { key: "diagrammes", label: "Diagrammes seuls", singular: "Diagramme seul", count: "solo-count", matches: item => item.kind === "kata" && item.mode === "solo" },
+    { key: "katas", label: "Katas complets", singular: "Kata complet", count: "kata-count", matches: item => item.mode === "links" }
   ];
   const selectedType = savedTypes.find(type => type.key === view.searchParams.get("type"));
   const savedOfType = type => shelf.saved.filter(item => item.complete && type.matches(item));
@@ -303,7 +303,12 @@
     const current = ++generation;
     const save = byId("save-all"), clear = byId("clear-all");
     save.disabled = true;
-    for (const type of savedTypes) byId(type.count).textContent = savedOfType(type).length;
+    for (const type of savedTypes) {
+      const count = savedOfType(type).length;
+      const number = byId(type.count);
+      number.textContent = count;
+      number.parentElement.replaceChildren(number, " " + (count > 1 ? type.label : type.singular));
+    }
     const storage = await request("storage").result;
     if (storage.bytes === undefined) throw new Error("Mise à jour du Dojo en cours. Rechargez cette page.");
     const quota = await navigator.storage?.estimate?.().catch(() => null);
