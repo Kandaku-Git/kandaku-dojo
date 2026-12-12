@@ -14,6 +14,7 @@ const directoryEntries = new Map();
 const checkedImages = new Set();
 const targets = new Set();
 let references = 0;
+const godanWebpExpected = process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "dev";
 
 function entries(directory) {
   if (!directoryEntries.has(directory)) {
@@ -64,12 +65,29 @@ if (!fs.existsSync(output)) {
       resources.push(fiche.script);
       errors.push(fiche.title + " — données du KPlayer : " + scriptProblem);
     }
+    const isGodan = fiche.id === "Heian_Godan";
+    if (isGodan && !scriptProblem) {
+      const data = fs.readFileSync(path.join(output, fiche.script), "utf8");
+      const extension = data.match(/^\s*window\.EXTENSION\s*=\s*[`'"](\.[a-z0-9]+)[`'"]/m)?.[1];
+      const expected = godanWebpExpected ? ".webp" : ".png";
+      if (extension !== expected) errors.push(`Heian Godan - extension attendue : ${expected}`);
+    }
     for (const [index, image] of fiche.images.entries()) {
       checkedImages.add(image);
       const problem = checkFile(image, fiche);
       if (problem) {
         resources.push(image);
         errors.push(fiche.title + " — diapo " + (index + 1) + " — " + problem);
+      }
+    }
+    if (isGodan && godanWebpExpected) {
+      for (const [index, image] of fiche.images.entries()) {
+        const webp = image.replace(/\.png$/, ".webp");
+        const problem = checkFile(webp, fiche);
+        if (problem) {
+          resources.push(webp);
+          errors.push(`Heian Godan - WebP ${index + 1} - ${problem}`);
+        }
       }
     }
     if (resources.length) missingByFiche.set(fiche.id, resources);

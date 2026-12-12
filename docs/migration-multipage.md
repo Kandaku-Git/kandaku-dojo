@@ -573,3 +573,17 @@ Le bouton « Tester l’image de secours », réservé à la catégorie Kata de
 dev, déclenche une erreur de décodage dans un KPlayer de recette. Il
 permet de contrôler `travaux.png` sans rendre une vraie illustration
 indisponible ni changer le lecteur utilisé par les fiches.
+
+### WebP sans perte de Heian Godan sur dev
+
+Les 34 PNG dev de 350 x 350 px ont une variante WebP sans perte dans
+`techniques/Heian_Godan/dev-350-webp`. Les pixels RGBA et les dimensions
+ont ete verifies sur les 34 images. Total : 847 032 octets contre 1 166 693
+octets en PNG, soit 319 661 octets de moins (-27,4 %).
+
+Seul le build Preview de la branche dev publie ces WebP et change
+l'extension dans les donnees generees de Heian Godan. Les adresses PNG
+restent valides et les autres builds servent les PNG habituels. Le check
+KPlayer controle l'extension attendue et la presence des 34 WebP sur dev.
+Pour revenir a la recette PNG, annuler ce lot. Les PNG et les scripts
+sources du lecteur ne sont pas modifies.
