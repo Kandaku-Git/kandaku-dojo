@@ -1,0 +1,11 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+User-agent: *
+{% if seo.preview -%}
+Disallow: /
+{% else -%}
+Allow: /
+Sitemap: {{ seo.origin }}/sitemap.xml
+{% endif -%}
