@@ -30,25 +30,25 @@ Heian_Sandan_1_L2 <Hachiji Dachi>
 Heian_Sandan_2_L1 Chudan <Uchi Uke>
 Heian_Sandan_2_L2 Hidari <Kokutsu Dachi>
 
-Heian_Sandan_3_L1 Hidari <Gedan Barai> / Migi Chudan <Uchi Uke>
+Heian_Sandan_3_L1 Hidari <Gedan Barai> "/" Migi Chudan <Uchi Uke>
 Heian_Sandan_3_L2 <Heisoku Dachi>
 
-Heian_Sandan_4_L1 Migi <Gedan Barai> / Hidari Chudan <Uchi Uke>
+Heian_Sandan_4_L1 Migi <Gedan Barai> "/" Hidari Chudan <Uchi Uke>
 Heian_Sandan_4_L2 <Heisoku Dachi>
 
 Heian_Sandan_5_L1 Chudan <Uchi Uke>
 Heian_Sandan_5_L2 Migi <Kokutsu Dachi>
 
-Heian_Sandan_6_L1 Migi <Gedan Barai> / Hidari Chudan <Uchi Uke>
+Heian_Sandan_6_L1 Migi <Gedan Barai> "/" Hidari Chudan <Uchi Uke>
 Heian_Sandan_6_L2 <Heisoku Dachi>
 
-Heian_Sandan_7_L1 Hidari <Gedan Barai> / Migi Chudan <Uchi Uke>
+Heian_Sandan_7_L1 Hidari <Gedan Barai> "/" Migi Chudan <Uchi Uke>
 Heian_Sandan_7_L2 <Heisoku Dachi>
 
 Heian_Sandan_8_L1 Chudan <Morote Uke>
 Heian_Sandan_8_L2 Hidari <Kokutsu Dachi>
 
-Heian_Sandan_9_L1 Chudan Tate <Nukite> / Gyaku <Te Osae Uke>
+Heian_Sandan_9_L1 Chudan Tate <Nukite> "/" Gyaku <Te Osae Uke>
 Heian_Sandan_9_L2 Migi <Zenkutsu Dachi>
 
 Heian_Sandan_10_L1 Hidari Chudan Yoko <Tetsui> Uchi
