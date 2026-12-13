@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-13",
+    "dateLabel": "13 décembre 2026",
+    "title": "Mode hors ligne",
+    "description": "Enregistre tes techniques et tes katas en Wi-Fi avant de partir au dojo. Tu pourras les revoir à ton rythme, même en mode avion. Dans « Gestion des enregistrements », tu peux tout télécharger en une seule fois ou supprimer les fiches de ton choix pour libérer de l’espace."
+  },
+  {
     "date": "2026-11-30",
     "dateLabel": "30 novembre 2026",
     "title": "Passage au site multipage",
