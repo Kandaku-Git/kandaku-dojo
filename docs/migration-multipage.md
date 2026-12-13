@@ -687,3 +687,7 @@ Validation sur sorties neuves locale, Preview dev et production. Les contrôles 
 ### 13 décembre 2026 — Tutoriel des enregistrements
 
 Le sommaire du tutoriel renvoie aux sections D1 à D3 lorsque le hors ligne est actif. Les deux captures zoomables montrent le menu de Heian Shodan et la liste enregistrée. Vérifier les libellés lors des changements de commandes. Essais Chrome de 320 à 1440 px, liens, zoom et fermeture au clavier. Pour revenir au tutoriel précédent, inverser ce commit et reconstruire.
+
+### 13 décembre 2026 — Menus et tutoriel des enregistrements
+
+Kata et Kata détaillé correspondent aux modes existants solo et links. Les clés des compteurs et les URL antérieures sont conservées. Les deux copies portent la mention (local). Le menu principal conserve Gestion des enregistrements et la navigation hors ligne conserve uniquement le retour en ligne. Les anciennes routes restent disponibles. Les captures des sections A et D1 à D4 proviennent du site en profil de test. Vérifier les quatre ancres, le zoom, les deux téléchargements et le mode avion après une mise à jour des commandes. Pour revenir au rendu précédent, inverser le commit et republier sur dev sans vider le stockage.

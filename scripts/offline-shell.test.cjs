@@ -21,6 +21,7 @@ test("socle de dix routes, autonome et absent du sitemap", () => {
     assert(!canonical.startsWith("/_hors-ligne/"));
     const body = read(url);
     assert.match(body, /<meta name="robots" content="noindex, nofollow">/);
+    assert(!body.includes('href="/gestion-des-enregistrements/"'));
     if (canonical === "/gestion-des-enregistrements/") {
       assert.match(body, /Tout enregistrer/);
       continue;
@@ -63,7 +64,7 @@ test("les artefacts du pilote sont inclus et les documents sont vérifiables oct
     assert.equal(digest(bytes), asset.sha256, file);
   }
   assert.match(read("/mes-fiches-hors-ligne/"), /data-offline-saved/);
-  assert.match(read("/"), /href="\/mes-fiches-hors-ligne\/"/);
+  assert.doesNotMatch(read("/"), /href="\/mes-fiches-hors-ligne\/"/);
   assert(!fs.readFileSync("_site/sitemap.xml", "utf8").includes("/mes-fiches-hors-ligne/"));
   assert(fs.existsSync("_site/kandaku-hors-ligne-sw.js"));
 });
@@ -91,4 +92,19 @@ test("une illustration liée ne modifie pas le kata seul", () => {
     fs.writeFileSync(file, old);
   }
   assert.deepEqual(makeManifest(), before);
+});
+
+test("le tutoriel guide vers C1 et D1 et les menus distinguent les deux types de kata", () => {
+  const page = read("/tutoriel/");
+  const grid = page.split('class="tuto-tiles-grid"')[1].split("</div>")[0];
+  assert.deepEqual([...grid.matchAll(/href="#([^"]+)"/g)].map(m => m[1]),
+    ["tuto-nav-kdojo", "tuto-techniques", "tuto-kplayer-lecture", "tuto-enregistrements"]);
+  assert(!grid.includes("card-description"));
+  for (const id of ["tuto-kplayer-lecture", "tuto-enregistrements", "tuto-retrouver", "tuto-gerer", "tuto-hors-ligne"])
+    assert(page.includes('id="' + id + '"'));
+  assert(!read("/navigation-hors-ligne/").includes('href="/gestion-des-enregistrements/"'));
+  const commands = fs.readFileSync("_site/_hors-ligne/commandes.js", "utf8");
+  assert(commands.includes('"Enregistrer le kata", "save", "solo"'));
+  assert(commands.includes('"Enregistrer le kata détaillé", "save", "links"'));
+  assert.doesNotMatch(commands, /diagramme local|Enregistrer le diagramme|Kata complet/i);
 });

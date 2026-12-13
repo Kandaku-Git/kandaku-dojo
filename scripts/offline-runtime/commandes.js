@@ -83,7 +83,8 @@
 
   function labelMode(ui, mode) {
     ui.bar.dataset.mode = mode;
-    ui.title.textContent = ui.label + (mode === "solo" ? " (diagramme local)" : mode === "links" ? " (local)" : "");
+    const savedKata = ui.kind === "kata" && entryFor(ui.id)?.complete;
+    ui.title.textContent = ui.label + (savedKata || mode !== "online" ? " (local)" : "");
   }
 
   function attach(row) {
@@ -149,7 +150,7 @@
     if (toggle.hidden) showMenu(ui, false);
     state.hidden = offline;
     state.textContent = !entry ? "Non enregistré - Lecture en ligne" : !available ? "Enregistrement incomplet" :
-      kind === "kata" ? entry.mode === "links" ? "Kata complet enregistré" : "Diagramme enregistré" : "Technique enregistrée";
+      kind === "kata" ? entry.mode === "links" ? "Kata détaillé enregistré" : "Kata enregistré" : "Technique enregistrée";
     buttons.replaceChildren();
     function group() {
       const el = node("div", "", buttons);
@@ -180,8 +181,8 @@
       }
       const saves = group();
       if (kind === "kata") {
-        if (!entry?.diagramReady) command(saves, "Enregistrer le diagramme", "save", "solo");
-        if (!available || entry.mode !== "links") command(saves, "Enregistrer le kata", "save", "links");
+        if (!entry?.diagramReady) command(saves, "Enregistrer le kata", "save", "solo");
+        if (!available || entry.mode !== "links") command(saves, "Enregistrer le kata détaillé", "save", "links");
       } else if (!available && pilot[id]) command(saves, "Enregistrer la technique", "save", "solo");
       if (entry) command(saves, "Recharger", "reload");
       if (!saves.childElementCount) saves.remove();
@@ -246,8 +247,8 @@
 
   const savedTypes = [
     { key: "techniques", label: "Techniques", singular: "Technique", count: "tech-count", matches: item => item.kind === "technique" },
-    { key: "diagrammes", label: "Diagrammes seuls", singular: "Diagramme seul", count: "solo-count", matches: item => item.kind === "kata" && item.mode === "solo" },
-    { key: "katas", label: "Katas complets", singular: "Kata complet", count: "kata-count", matches: item => item.mode === "links" }
+    { key: "diagrammes", label: "Katas", singular: "Kata", count: "solo-count", matches: item => item.kind === "kata" && item.mode === "solo" },
+    { key: "katas", label: "Katas détaillés", singular: "Kata détaillé", count: "kata-count", matches: item => item.mode === "links" }
   ];
   const selectedType = savedTypes.find(type => type.key === view.searchParams.get("type"));
   const savedOfType = type => shelf.saved.filter(item => item.complete && type.matches(item));
@@ -325,7 +326,7 @@
       if (!navigator.onLine) throw new Error("Hors connexion.");
       const estimate = await request("estimateAll").result;
       if (current !== generation) return;
-      remaining.textContent = "Toutes les techniques et tous les katas complets · Reste à télécharger ≈ " + size(estimate.bytes);
+      remaining.textContent = "Toutes les techniques et tous les katas détaillés · Reste à télécharger ≈ " + size(estimate.bytes);
       save.disabled = false;
     } catch (error) {
       if (current === generation) remaining.textContent = error.message + " Réessayez en ligne.";
