@@ -691,3 +691,7 @@ Le sommaire du tutoriel renvoie aux sections D1 à D3 lorsque le hors ligne est 
 ### 13 décembre 2026 — Menus et tutoriel des enregistrements
 
 Kata et Kata détaillé correspondent aux modes existants solo et links. Les clés des compteurs et les URL antérieures sont conservées. Les deux copies portent la mention (local). Le menu principal conserve Gestion des enregistrements et la navigation hors ligne conserve uniquement le retour en ligne. Les anciennes routes restent disponibles. Les captures des sections A et D1 à D4 proviennent du site en profil de test. Vérifier les quatre ancres, le zoom, les deux téléchargements et le mode avion après une mise à jour des commandes. Pour revenir au rendu précédent, inverser le commit et republier sur dev sans vider le stockage.
+
+### 13 décembre 2026 — Menus de gestion sur listes courtes
+
+Le cadre de gestion remplit la hauteur sous le bandeau. Les options s’ouvrent au-dessus si la place manque en dessous. Sur très petit écran, le menu reste défilable. Contrôle Chrome de la visibilité des commandes sur trois katas puis après enregistrement intégral, de 320 × 568 à 1912 × 917, y compris en paysage. Inverser le commit pour restaurer le positionnement précédent.

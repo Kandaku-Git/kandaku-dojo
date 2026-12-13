@@ -59,11 +59,22 @@
     });
   }
 
+  function positionStorageMenu({ row, menu }) {
+    const frame = row.closest(".main-content")?.getBoundingClientRect();
+    const bounds = row.getBoundingClientRect();
+    const above = bounds.top - (frame?.top ?? 0);
+    const below = Math.min(frame?.bottom ?? innerHeight, innerHeight) - bounds.bottom;
+    const needed = menu.offsetHeight + 8;
+    menu.classList.toggle("opens-above", below < needed && above >= needed);
+    if (above < needed && below < needed) menu.scrollIntoView({ block: "nearest" });
+  }
+
   function showMenu(ui, open) {
     if (open) for (const other of panels.values()) {
       if (other !== ui && !other.menu.hidden) showMenu(other, false);
     }
     ui.menu.hidden = !open;
+    if (open && management) positionStorageMenu(ui);
     ui.toggle.setAttribute("aria-expanded", String(open));
   }
 
@@ -502,6 +513,9 @@
       } finally { opening = false; }
     });
     if (management) {
+      window.addEventListener("resize", () => {
+        for (const ui of panels.values()) if (!ui.menu.hidden) positionStorageMenu(ui);
+      });
       byId("save-all").onclick = () => manage("saveAll");
       byId("clear-all").onclick = () => manage("clearAll");
       status.textContent = "";

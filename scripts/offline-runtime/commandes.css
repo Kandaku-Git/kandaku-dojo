@@ -87,6 +87,16 @@
 .offline-categories { display: flex; flex-wrap: wrap; gap: .65rem; }
 .offline-categories[hidden] { display: none; }
 
+/* Une liste courte doit laisser au menu toute la hauteur sous l’en-tête. */
+.main-content:has(> [data-storage]) { height: 100%; }
+[data-storage] .offline-actions {
+  max-height: calc(100dvh - var(--header-height, 0px) - 1rem);
+  overflow-y: auto;
+}
+[data-storage] .offline-actions.opens-above {
+  top: auto; bottom: 100%; margin: 0 0 .2rem;
+}
+
 .storage-summary, .storage-actions {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .65rem;
 }
