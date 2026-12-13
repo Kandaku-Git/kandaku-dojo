@@ -707,3 +707,7 @@ La description se limite à la hauteur de la diapositive et revient à son débu
 ### 13 décembre 2026 — Illustrations A et B du tutoriel
 
 A conserve le zoom avec un aperçu de 160 px. B montre les boutons à trois points sur quatre lignes de Zuki Waza. Vérification du zoom et des largeurs de 320 à 1440 px. Inverser le commit pour restaurer les aperçus précédents.
+
+### 13 décembre 2026 — Sous-menus des listes de fiches
+
+Le catalogue et les listes de fiches réutilisent le positionnement de la gestion. Les menus utilisent la hauteur disponible et remontent en cas de manque de place. Contrôle local du build Preview sur 101 pages HTML. Les six catégories présentaient des coupures avant correction. Après correction, 704 ouvertures vérifiées dans Chrome avec des fenêtres de 1910 × 997 et 390 × 844, dont 180 dans le catalogue vide de téléchargements, 464 après enregistrement intégral dans le catalogue, les fiches et la gestion, et 60 en navigation sans réseau. Les fiches protégées sans bouton ne sont pas comptées. Cas complémentaire de Heian Nidan avec un téléchargement partiel, sans défilement. En cas de régression, inverser le commit et republier sur dev.
