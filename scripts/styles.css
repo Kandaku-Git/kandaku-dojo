@@ -1078,10 +1078,10 @@ body:not(.sans-filigrane)::before { /* Filigrane absent sur l’accueil */
 
 /* Texte détaillé dans l’overlay */
 .diaporama-description-content {
-  padding: 0 10%; /* Marges horizontales internes */
+  padding: .75rem 10%;
   font-size: 1.3rem; /* Texte détaillé assez grand */
   line-height: 1.6; /* Bonne lisibilité */
-  max-height: 80vh; /* Limite pour rester dans l’écran */
+  max-height: 100%; /* Hauteur de la diapositive, commandes exclues. */
   overflow-y: auto; /* Scroll si le texte est trop long */
 }
 

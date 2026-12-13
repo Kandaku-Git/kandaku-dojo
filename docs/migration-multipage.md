@@ -699,3 +699,7 @@ Le cadre de gestion remplit la hauteur sous le bandeau. Les options s’ouvrent 
 ### 13 décembre 2026 — Mention de lecture locale
 
 La mention (local) suit le mode de lecture bleu ou vert. La ligne grise reste sans suffixe même si le menu indique une copie enregistrée. Vérifier le changement dans les deux sens pour Bassai Dai et Heian Shodan, dans le catalogue et en gestion. Le stockage reste intact. Inverser le commit pour rétablir le libellé précédent.
+
+### 13 décembre 2026 — Description du KPlayer
+
+La description se limite à la hauteur de la diapositive et revient à son début à chaque ouverture. Vérification sur Bassai Dai dans Firefox et Chrome sur six formats simulés de 320 à 1292 px, y compris paysage, avec contrôle du début et de la fin puis réouverture et centrage sur ordinateur. Une copie locale ancienne peut nécessiter Recharger en ligne. Inverser le commit pour rétablir les dimensions et le comportement précédents.

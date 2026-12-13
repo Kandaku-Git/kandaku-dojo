@@ -656,6 +656,7 @@ enrichTextWithVocabulary(htmlText) {
         contentDiv.innerHTML = this.config.description || "Pas de description détaillée.";
       }
 
+      contentDiv.scrollTop = 0;
       slide.classList.add("diaporama-details-active");
       this.dom.btns.eye.classList.add("active");
 
