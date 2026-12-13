@@ -94,8 +94,7 @@
 
   function labelMode(ui, mode) {
     ui.bar.dataset.mode = mode;
-    const savedKata = ui.kind === "kata" && entryFor(ui.id)?.complete;
-    ui.title.textContent = ui.label + (savedKata || mode !== "online" ? " (local)" : "");
+    ui.title.textContent = ui.label + (mode === "solo" || mode === "links" ? " (local)" : "");
   }
 
   function attach(row) {

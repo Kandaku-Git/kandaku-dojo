@@ -695,3 +695,7 @@ Kata et Kata détaillé correspondent aux modes existants solo et links. Les cl�
 ### 13 décembre 2026 — Menus de gestion sur listes courtes
 
 Le cadre de gestion remplit la hauteur sous le bandeau. Les options s’ouvrent au-dessus si la place manque en dessous. Sur très petit écran, le menu reste défilable. Contrôle Chrome de la visibilité des commandes sur trois katas puis après enregistrement intégral, de 320 × 568 à 1912 × 917, y compris en paysage. Inverser le commit pour restaurer le positionnement précédent.
+
+### 13 décembre 2026 — Mention de lecture locale
+
+La mention (local) suit le mode de lecture bleu ou vert. La ligne grise reste sans suffixe même si le menu indique une copie enregistrée. Vérifier le changement dans les deux sens pour Bassai Dai et Heian Shodan, dans le catalogue et en gestion. Le stockage reste intact. Inverser le commit pour rétablir le libellé précédent.
