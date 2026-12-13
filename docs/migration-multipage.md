@@ -683,3 +683,27 @@ Les 71 fiches utilisent les 343 WebP dans techniques/<identifiant>/<identifiant>
 Dans docs/illustrations-dev.csv, dev_apres et sha256_final décrivent les fichiers actifs. Les autres colonnes de comparaison documentent la conversion initiale. Lors d’un remplacement, actualiser la ligne correspondante avec les dimensions, le poids, les trames et la nouvelle empreinte SHA-256. Le script python scripts/illustrations.py vérifie les fichiers avec Pillow sans régénérer les images. Eleventy copie les WebP directement et vérifie leur empreinte pour les builds visiteurs. Utiliser une sortie propre pour éviter de conserver des fichiers d’un ancien build.
 
 Validation sur sorties neuves locale, Preview dev et production. Les contrôles KPlayer couvrent 425 renvois et 42 cibles. Les 18 tests passent sur les deux builds visiteurs. Les parcours Chrome de lecture et retour en gestion passent avec et sans réseau. Les copies déjà enregistrées sont conservées et peuvent nécessiter une actualisation après reconnexion. Pour annuler la migration du site, inverser ce commit dans Git, reconstruire et republier. Ne pas purger les enregistrements.
+
+### 13 décembre 2026 — Tutoriel des enregistrements
+
+Le sommaire du tutoriel renvoie aux sections D1 à D3 lorsque le hors ligne est actif. Les deux captures zoomables montrent le menu de Heian Shodan et la liste enregistrée. Vérifier les libellés lors des changements de commandes. Essais Chrome de 320 à 1440 px, liens, zoom et fermeture au clavier. Pour revenir au tutoriel précédent, inverser ce commit et reconstruire.
+
+### 13 décembre 2026 — Menus et tutoriel des enregistrements
+
+Kata et Kata détaillé correspondent aux modes existants solo et links. Les clés des compteurs et les URL antérieures sont conservées. Les deux copies portent la mention (local). Le menu principal conserve Gestion des enregistrements et la navigation hors ligne conserve uniquement le retour en ligne. Les anciennes routes restent disponibles. Les captures des sections A et D1 à D4 proviennent du site en profil de test. Vérifier les quatre ancres, le zoom, les deux téléchargements et le mode avion après une mise à jour des commandes. Pour revenir au rendu précédent, inverser le commit et republier sur dev sans vider le stockage.
+
+### 13 décembre 2026 — Menus de gestion sur listes courtes
+
+Le cadre de gestion remplit la hauteur sous le bandeau. Les options s’ouvrent au-dessus si la place manque en dessous. Sur très petit écran, le menu reste défilable. Contrôle Chrome de la visibilité des commandes sur trois katas puis après enregistrement intégral, de 320 × 568 à 1912 × 917, y compris en paysage. Inverser le commit pour restaurer le positionnement précédent.
+
+### 13 décembre 2026 — Mention de lecture locale
+
+La mention (local) suit le mode de lecture bleu ou vert. La ligne grise reste sans suffixe même si le menu indique une copie enregistrée. Vérifier le changement dans les deux sens pour Bassai Dai et Heian Shodan, dans le catalogue et en gestion. Le stockage reste intact. Inverser le commit pour rétablir le libellé précédent.
+
+### 13 décembre 2026 — Description du KPlayer
+
+La description se limite à la hauteur de la diapositive et revient à son début à chaque ouverture. Vérification sur Bassai Dai dans Firefox et Chrome sur six formats simulés de 320 à 1292 px, y compris paysage, avec contrôle du début et de la fin puis réouverture et centrage sur ordinateur. Une copie locale ancienne peut nécessiter Recharger en ligne. Inverser le commit pour rétablir les dimensions et le comportement précédents.
+
+### 13 décembre 2026 — Illustrations A et B du tutoriel
+
+A conserve le zoom avec un aperçu de 160 px. B montre les boutons à trois points sur quatre lignes de Zuki Waza. Vérification du zoom et des largeurs de 320 à 1440 px. Inverser le commit pour restaurer les aperçus précédents.

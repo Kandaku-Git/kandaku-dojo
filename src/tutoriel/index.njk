@@ -2,15 +2,15 @@
 layout: base.njk
 section: tuto
 title: Tuto du site
-description: Le guide de navigation du KDojo et des commandes du KPlayer, illustré étape par étape.
+description: Découvre le KPlayer et apprends à enregistrer tes techniques et tes katas pour les revoir sans connexion.
 pageScripts:
   - /scripts/page-tuto.js
 ---
-<section id="section-tuto" class="content-section is-active" aria-label="Tutoriel du visionneur">
+<section id="section-tuto" class="content-section is-active" aria-label="Tutoriel du KDojo">
 <div id="tuto-top"></div>
 <h2>Tuto du site</h2>
 <p>
-  Ce guide présente comment naviguer dans le site et comment utiliser le visionneur de techniques, le KPlayer.
+  Apprends à naviguer dans le KDojo, à utiliser le KPlayer et à enregistrer tes fiches pour les consulter hors ligne.
 </p>
 
     <!-- Tuiles de navigation interne -->
@@ -24,32 +24,14 @@ pageScripts:
   </a>
 
   <a class="technique-card tuto-tile technique-link" href="#tuto-kplayer-lecture">
-  <h3 class="card-title">KPlayer</h3>
-  <p class="card-description">Navigation</p>
-</a>
-
-<a class="technique-card tuto-tile technique-link" href="#tuto-kplayer-fiche">
-  <h3 class="card-title">KPlayer</h3>
-  <p class="card-description">Détails techniques</p>
-</a>
-
-<a class="technique-card tuto-tile technique-link" href="#tuto-kplayer-vocab">
-  <h3 class="card-title">KPlayer</h3>
-  <p class="card-description">Vocabulaire</p>
-</a>
-
-<a class="technique-card tuto-tile technique-link" href="#tuto-kplayer-liens">
-  <h3 class="card-title">KPlayer</h3>
-  <p class="card-description">Cibler une technique</p>
-</a>
-
-<a class="technique-card tuto-tile technique-link" href="#tuto-kplayer-home">
-  <h3 class="card-title">KPlayer</h3>
-  <p class="card-description">Exit</p>
-</a>
-
+    <h3 class="card-title">KPlayer</h3>
+  </a>
+  {% if offlineShell.enabled %}
+  <a class="technique-card tuto-tile technique-link" href="#tuto-enregistrements">
+    <h3 class="card-title">Hors ligne</h3>
+  </a>
+  {% endif %}
 </div>
-
 
 <div class="tuto-guide-container">
 
@@ -66,8 +48,7 @@ pageScripts:
         <p>Le site est organisé en grandes rubriques accessibles depuis le bouton MENU en haut à droite.</p>
         <ul>
           <li>
-            Clique sur le bouton <strong>MENU</strong> pour ouvrir ou fermer la liste des sections
-            (Accueil, Techniques, Vidéos, Lexique, Histoires, Liens, Tuto du site, Mises à jour et Me contacter).
+            Clique sur le bouton <strong>MENU</strong> pour afficher les rubriques du KDojo.
           </li>
           <li>
             Choisis une page en cliquant sur son nom dans le menu.
@@ -81,7 +62,7 @@ pageScripts:
       <div class="tuto-guide-image-box tuto-guide-image-box--medium">
         <img
           src="/images/tuto/tuto-menu.png"
-          alt="Menu du KDojo ouvert avec les cartes de navigation"
+          alt="Menu du KDojo avec la rubrique Gestion des enregistrements"
           class="tuto-guide-image js-tuto-zoomable"
         >
       </div>
@@ -100,7 +81,7 @@ pageScripts:
       <div class="tuto-guide-image-box tuto-guide-image-box--large">
         <img
           src="/images/tuto/tuto-techniques.png"
-          alt="Grille de catégories et liste de techniques du KDojo"
+          alt="Catégories et liste des techniques avec le menu à trois points à droite de chaque ligne"
           class="tuto-guide-image js-tuto-zoomable"
         >
       </div>
@@ -229,7 +210,7 @@ pageScripts:
   <!-- C5. KPlayer : Bouton Maison -->
   <section class="tuto-guide-section" id="tuto-kplayer-home">
     <div class="tuto-guide-section-header">
-      <h3 class="tuto-guide-title">C5. KPlayer : revenir à la liste des techniques</h3>
+      <h3 class="tuto-guide-title">C5. Quitter le diaporama</h3>
       <a class="tuto-back-top" href="#tuto-top">
         <img src="/images/haut.png" alt="Retour en haut de la page" class="tuto-back-top-icon">
       </a>
@@ -238,9 +219,10 @@ pageScripts:
       <div class="tuto-guide-text">
         <p>L’icône en forme de <strong>maison</strong> dans la barre de contrôle du visionneur permet de sortir du diaporama.</p>
         <ul>
-          <li>Clique sur la Maison pour fermer le visionneur de techniques.</li>
-          <li>Tu reviens sur la page de la catégorie depuis laquelle la fiche a été ouverte.</li>
-          <li>Depuis là, clique sur une autre tuile de catégorie ou ouvre une autre page via le MENU.</li>
+          <li>Si tu as ouvert la fiche depuis le catalogue, la maison te ramène à sa catégorie.</li>
+          {% if offlineShell.enabled %}
+          <li>Si tu es parti de <strong>Gestion des enregistrements</strong>, tu y retrouves la même liste dépliée.</li>
+          {% endif %}
         </ul>
       </div>
       <div class="tuto-guide-image-box tuto-guide-image-box--small">
@@ -253,5 +235,95 @@ pageScripts:
     </div>
   </section>
 
+  {% if offlineShell.enabled %}
+  <section class="tuto-guide-section" id="tuto-enregistrements">
+    <div class="tuto-guide-section-header">
+      <h3 class="tuto-guide-title">D1. Enregistrer une fiche avant de partir</h3>
+      <a class="tuto-back-top" href="#tuto-top">
+        <img src="/images/haut.png" alt="Retour en haut de la page" class="tuto-back-top-icon">
+      </a>
+    </div>
+    <div class="tuto-guide-content tuto-guide-content--image-right">
+      <div class="tuto-guide-text">
+        <p>Le réseau passe mal au dojo ? Enregistre tes fiches chez toi en Wi-Fi. Tu pourras revoir chaque mouvement à ton rythme, même en mode avion.</p>
+        <p>Dans <a href="/techniques/">Techniques</a>, choisis une catégorie et clique sur les <strong>trois points (⋯)</strong> à droite du nom de la fiche choisie.</p>
+        <ul>
+          <li>Pour une technique, choisis <strong>Enregistrer la technique</strong>.</li>
+          <li>Pour un kata, choisis <strong>Enregistrer le kata</strong> ou <strong>Enregistrer le kata détaillé</strong> pour également enregistrer les fiches techniques.</li>
+        </ul>
+        <p><strong>Attention :</strong> le téléchargement complet d’une ou plusieurs techniques doit se faire tant que tu as encore du réseau !</p>
+      </div>
+      <div class="tuto-guide-image-box tuto-guide-image-box--medium">
+        <img src="/images/tuto/tuto-enregistrer.png" alt="Menu de Heian Shodan avec les choix Enregistrer le kata et Enregistrer le kata détaillé" class="tuto-guide-image js-tuto-zoomable" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="tuto-guide-section" id="tuto-retrouver">
+    <div class="tuto-guide-section-header">
+      <h3 class="tuto-guide-title">D2. Gestion des enregistrements</h3>
+      <a class="tuto-back-top" href="#tuto-top">
+        <img src="/images/haut.png" alt="Retour en haut de la page" class="tuto-back-top-icon">
+      </a>
+    </div>
+    <div class="tuto-guide-content tuto-guide-content--image-left">
+      <div class="tuto-guide-image-box tuto-guide-image-box--medium">
+        <img src="/images/tuto/tuto-mes-fiches.png" alt="Gestion des enregistrements avec les boutons Tout enregistrer et Tout supprimer, puis les compteurs Techniques, Kata et Kata détaillé" class="tuto-guide-image js-tuto-zoomable" loading="lazy">
+      </div>
+      <div class="tuto-guide-text">
+        <p>Tu veux emporter tout le KDojo ? Dans le <strong>MENU</strong>, ouvre <a href="/gestion-des-enregistrements/">Gestion des enregistrements</a>. Vérifie le volume restant à télécharger et l’espace libre estimé, puis clique sur <strong>Tout enregistrer</strong>. Toutes les techniques et tous les katas détaillés se téléchargent en une seule fois.</p>
+        <p>Tu peux <strong>Interrompre</strong> le téléchargement et le <strong>Reprendre</strong> plus tard. Les fiches déjà enregistrées restent disponibles.</p>
+        <p>Sous <strong>Mes fiches hors ligne</strong>, clique sur une des trois tuiles pour déplier sa liste. Clique à nouveau pour la replier.</p>
+        <p><strong>Pour libérer de la place</strong>, ouvre les trois points d’une fiche et choisis <strong>Supprimer l’enregistrement</strong>. Si une technique fait partie d’un kata détaillé, retire d’abord les katas qui l’utilisent. Pour tout effacer de ce navigateur, clique sur <strong>Tout supprimer</strong> et confirme.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tuto-guide-section" id="tuto-gerer">
+    <div class="tuto-guide-section-header">
+      <h3 class="tuto-guide-title">D3. Site en ligne</h3>
+      <a class="tuto-back-top" href="#tuto-top">
+        <img src="/images/haut.png" alt="Retour en haut de la page" class="tuto-back-top-icon">
+      </a>
+    </div>
+    <div class="tuto-guide-content tuto-guide-content--image-right">
+      <div class="tuto-guide-text">
+        <p>Dans la liste des techniques et des katas, la couleur de la ligne indique ce qui s’ouvre quand tu cliques sur le nom.</p>
+        <ul>
+          <li><strong>Gris</strong> — tu consultes la fiche en ligne.</li>
+          <li><strong>Bleu</strong> — tu lis le kata enregistré sans les fiches techniques associées.</li>
+          <li><strong>Vert</strong> — tu lis une technique enregistrée ou un kata détaillé avec ses fiches techniques.</li>
+        </ul>
+        <p>La mention <strong>(local)</strong> apparaît uniquement quand la lecture locale est sélectionnée. Si tu repasses en ligne, elle disparaît et ta copie reste enregistrée. Sur l’exemple, Bassai Dai est enregistré seul et Heian Shodan est détaillé.</p>
+        <p>Clique sur les <strong>trois points (⋯)</strong> d’une fiche téléchargée. Choisis <strong>Lecture locale</strong> pour ouvrir ta copie ou <strong>Lecture en ligne</strong> pour consulter la version du site. Le KDojo mémorise ce choix pour cette fiche.</p>
+        <p>Avec une connexion, <strong>Recharger</strong> vérifie ta copie et télécharge les fichiers manquants ou modifiés. Le type de kata choisi reste le même.</p>
+      </div>
+      <div class="tuto-guide-image-box tuto-guide-image-box--large">
+        <img src="/images/tuto/tuto-en-ligne.png" alt="Bassai Dai en bleu, Heian Shodan en vert avec son menu de lecture ouvert et les autres katas en gris" class="tuto-guide-image js-tuto-zoomable" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="tuto-guide-section" id="tuto-hors-ligne">
+    <div class="tuto-guide-section-header">
+      <h3 class="tuto-guide-title">D4. Site hors ligne</h3>
+      <a class="tuto-back-top" href="#tuto-top">
+        <img src="/images/haut.png" alt="Retour en haut de la page" class="tuto-back-top-icon">
+      </a>
+    </div>
+    <div class="tuto-guide-content tuto-guide-content--image-left">
+      <div class="tuto-guide-image-box tuto-guide-image-box--large">
+        <img src="/images/tuto/tuto-hors-ligne.png" alt="Navigation hors ligne dans la catégorie Kata avec Heian Shodan et Bassai Dai marqués (local)" class="tuto-guide-image js-tuto-zoomable" loading="lazy">
+      </div>
+      <div class="tuto-guide-text">
+        <p>Même en mode avion, tu peux retrouver toutes les techniques et tous les katas que tu as téléchargés. Rouvre le KDojo sur le même appareil, dans le navigateur utilisé pour les enregistrements.</p>
+        <p>Dans <strong>Navigation hors ligne</strong>, seules les catégories qui contiennent des fiches enregistrées apparaissent. Choisis une catégorie, puis clique sur le nom d’une fiche pour lancer le KPlayer.</p>
+        <p>Avec un kata détaillé, tu peux aussi ouvrir les techniques associées. La flèche courbée te ramène au kata.</p>
+        <p>Quand tu retrouves du réseau, clique sur <strong>Accéder au site en ligne</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  {% endif %}
 </div>
 </section>

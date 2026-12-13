@@ -49,7 +49,6 @@
         <li class="menu-separated-item"><a href="/gestion-des-enregistrements/" class="menu-item{% if section == 'gestion' %} is-active{% endif %}"{% if section == 'gestion' %} aria-current="page"{% endif %}>Gestion des enregistrements</a></li>
         {% endif %}
         {% endfor %}
-        {% if offlineShell.enabled %}<li><a href="/mes-fiches-hors-ligne/" class="menu-item">Mes fiches hors ligne</a></li>{% endif %}
       </ul>
     </nav>
     <main class="main-content">{{ content | safe }}</main>

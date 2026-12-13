@@ -1078,10 +1078,10 @@ body:not(.sans-filigrane)::before { /* Filigrane absent sur l’accueil */
 
 /* Texte détaillé dans l’overlay */
 .diaporama-description-content {
-  padding: 0 10%; /* Marges horizontales internes */
+  padding: .75rem 10%;
   font-size: 1.3rem; /* Texte détaillé assez grand */
   line-height: 1.6; /* Bonne lisibilité */
-  max-height: 80vh; /* Limite pour rester dans l’écran */
+  max-height: 100%; /* Hauteur de la diapositive, commandes exclues. */
   overflow-y: auto; /* Scroll si le texte est trop long */
 }
 
@@ -1938,6 +1938,9 @@ body:not(.sans-filigrane)::before { /* Filigrane absent sur l’accueil */
   max-width: 520px;
 }
 
+#tuto-nav-kdojo .tuto-guide-image-box { max-width: 160px; }
+#tuto-techniques .tuto-guide-image-box { max-width: min(440px, 100%); }
+
 /* Image : border et redimensionnement */
 .tuto-guide-image {
   width: 100%;
@@ -2012,8 +2015,7 @@ body:not(.sans-filigrane)::before { /* Filigrane absent sur l’accueil */
 /* Grille des tuiles du tuto (sommaire KPlayer) */
 .tuto-tiles-grid {
   display: grid;                           /* Utilise une grille comme pour les catégories techniques */
-  grid-auto-flow: column;                  /* Toutes les tuiles sur une seule ligne */
-  grid-auto-columns: minmax(180px, 1fr);   /* Largeur mini de chaque tuile */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;                               /* Espacement entre tuiles */
   margin: 1.5rem 0 2rem;                   /* Espace autour du bloc de tuiles */
 }
@@ -2032,12 +2034,19 @@ body:not(.sans-filigrane)::before { /* Filigrane absent sur l’accueil */
   object-fit: contain;
 }
 
-/* Mobile : on repasse en grille multi-lignes classique */
-@media (max-width: 768px) {
-  .tuto-tiles-grid {
-    grid-auto-flow: row;                   /* On n’impose plus une seule ligne */
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  }
+#tuto-enregistrements li { line-height: 1.5; }
+#tuto-enregistrements li + li { margin-top: .5rem; }
+.tuto-guide-text a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.tuto-tile .card-title { overflow-wrap: anywhere; }
+
+@media (max-width: 1000px) {
+  .tuto-tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .tuto-tiles-grid { gap: .6rem; }
+  .tuto-tile { padding-inline: .35rem; }
+  .tuto-tile .card-title { font-size: 1.08rem; }
+  .tuto-guide-section { padding: 1rem; }
 }
 
 
