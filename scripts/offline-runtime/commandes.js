@@ -59,7 +59,7 @@
     });
   }
 
-  function positionStorageMenu({ row, menu }) {
+  function positionFicheMenu({ row, menu }) {
     const frame = row.closest(".main-content")?.getBoundingClientRect();
     const bounds = row.getBoundingClientRect();
     const above = bounds.top - (frame?.top ?? 0);
@@ -74,7 +74,7 @@
       if (other !== ui && !other.menu.hidden) showMenu(other, false);
     }
     ui.menu.hidden = !open;
-    if (open && management) positionStorageMenu(ui);
+    if (open) positionFicheMenu(ui);
     ui.toggle.setAttribute("aria-expanded", String(open));
   }
 
@@ -511,10 +511,12 @@
         else await popup("Connexion réseau impossible");
       } finally { opening = false; }
     });
-    if (management) {
+    if (management || list || document.querySelector("[data-offline-fiche]")) {
       window.addEventListener("resize", () => {
-        for (const ui of panels.values()) if (!ui.menu.hidden) positionStorageMenu(ui);
+        for (const ui of panels.values()) if (!ui.menu.hidden) positionFicheMenu(ui);
       });
+    }
+    if (management) {
       byId("save-all").onclick = () => manage("saveAll");
       byId("clear-all").onclick = () => manage("clearAll");
       status.textContent = "";
