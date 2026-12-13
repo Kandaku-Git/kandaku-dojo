@@ -3,8 +3,7 @@
  */
 
 // --- 1. Extension des images ---
-// Par défaut ".gif". Décommentez si différent.
-// window.EXTENSION = `.gif`;
+window.EXTENSION = `.webp`;
 
 // --- 2. Nombre d'images ---
 window.COUNT = `1`;

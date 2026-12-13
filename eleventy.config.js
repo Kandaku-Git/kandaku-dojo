@@ -4,8 +4,7 @@ const loadCatalogue = require("./src/_data/catalogue.js");
 
 module.exports = function (config) {
   const catalogue = loadCatalogue();
-  const { visitors, devArtwork } = require("./scripts/build-target.cjs").current;
-  const godanFolder = "techniques/Heian_Godan";
+  const { visitors } = require("./scripts/build-target.cjs").current;
   const scripts = new Set(catalogue.fiches.map(f => f.script));
   const optimizedArtwork = new Map([
     ["images/travaux.png", "assets-dev/travaux.png"],
@@ -53,10 +52,7 @@ module.exports = function (config) {
     const output = file.toLowerCase();
     if (outputs.has(output)) throw new Error(`Collision de sortie : ${file}`);
     outputs.add(output);
-    const godanPng = /^techniques\/Heian_Godan\/Heian_Godan_\d+\.png$/.test(file);
-    const variant = visitors && (devArtwork && godanPng
-      ? path.posix.join(path.posix.dirname(file), "dev-350", path.posix.basename(file))
-      : optimizedArtwork.get(file));
+    const variant = visitors && optimizedArtwork.get(file);
     if (variant) {
       if (!fs.existsSync(variant)) throw new Error(`Variante manquante : ${variant}`);
       config.addPassthroughCopy({ [variant]: file });
@@ -66,20 +62,13 @@ module.exports = function (config) {
     config.on("eleventy.after", ({ dir }) => {
       const hash = data => require("node:crypto").createHash("sha256").update(data).digest("hex");
       const audit = new Map(fs.readFileSync("docs/illustrations-dev.csv", "utf8").trim().split(/\r?\n/).slice(1)
-        .map(row => row.split(",")).map(fields => [fields[0], fields]));
+        .map(row => row.split(",")).map(fields => [fields[10], fields[14]]));
       for (const fiche of catalogue.fiches) {
         const versions = fiche.images.map(image => {
-          const webp = image.replace(/\.(gif|png)$/, ".webp");
-          const source = fiche.id === "Heian_Godan"
-            ? path.posix.join(godanFolder, "dev-350-webp", path.posix.basename(webp))
-            : path.posix.join("assets-dev", webp);
-          const bytes = fs.readFileSync(source);
-          const digest = hash(bytes);
-          const row = audit.get(image);
-          if (!row || row[1] !== hash(fs.readFileSync(image)) || row[14] !== digest) {
-            throw new Error("Illustration à vérifier avec scripts/illustrations.py : " + image);
+          const digest = hash(fs.readFileSync(image));
+          if (audit.get(image) !== digest) {
+            throw new Error("WebP absent de l’inventaire ou modifié : " + image);
           }
-          fs.writeFileSync(path.join(dir.output, webp), bytes);
           return digest;
         });
         const content = fs.readFileSync(fiche.script, "utf8").replace(/^[ \t]*window\.EXTENSION\s*=.*$/m, "");

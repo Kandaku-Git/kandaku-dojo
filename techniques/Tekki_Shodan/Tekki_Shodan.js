@@ -6,9 +6,7 @@
 // ---------------------------------------------------------------
 
 // 1. Extension des images (Optionnel)
-// Par défaut : .gif
-// Décommentez si vos images sont en .jpg ou .png
-// window.EXTENSION = `.jpg`;
+window.EXTENSION = `.webp`;
 
 // 2. Nombre d'images (Obligatoire)
 window.COUNT = 39;

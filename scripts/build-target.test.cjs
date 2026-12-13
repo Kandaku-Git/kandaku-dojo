@@ -8,18 +8,18 @@ const { current, target } = require("./build-target.cjs");
 const catalogue = require("../src/_data/catalogue.js")();
 const read = file => fs.readFileSync(path.join("_site", file), "utf8");
 
-test("seule la production main est indexable et seule la Preview dev utilise les PNG Godan réduits", () => {
-  for (const [environment, branch, visitors, devArtwork, noindex] of [
-    ["production", "main", true, false, false],
-    ["production", "dev", false, false, true],
-    ["preview", "dev", true, true, true],
-    ["preview", "main", true, false, true],
-    ["preview", "qualification", true, false, true],
-    ["development", "dev", false, false, true],
-    [undefined, undefined, false, false, true]
+test("seule la production main est indexable", () => {
+  for (const [environment, branch, visitors, noindex] of [
+    ["production", "main", true, false],
+    ["production", "dev", false, true],
+    ["preview", "dev", true, true],
+    ["preview", "main", true, true],
+    ["preview", "qualification", true, true],
+    ["development", "dev", false, true],
+    [undefined, undefined, false, true]
   ]) {
     assert.deepEqual(target({ VERCEL_ENV: environment, VERCEL_GIT_COMMIT_REF: branch }),
-      { visitors, devArtwork, noindex });
+      { visitors, noindex });
   }
 });
 
@@ -69,4 +69,17 @@ test("worker et manifeste revalidables, ressources à empreinte immuables", () =
     assert.equal(rule.headers.find(h => h.key === "Cache-Control").value, "no-cache, must-revalidate");
   }
   assert(rules.some(r => r.source.startsWith("/assets-versionnes/") && r.headers[0].value.includes("immutable")));
+});
+
+test("chaque illustration est un WebP directement dans le dossier de sa fiche", () => {
+  for (const fiche of catalogue.fiches) {
+    const folder = "techniques/" + fiche.id;
+    for (const [i, image] of fiche.images.entries()) {
+      assert.equal(image, folder + "/" + fiche.id + "_" + (i + 1) + ".webp");
+      assert.deepEqual(fs.readFileSync(path.join("_site", image)), fs.readFileSync(image));
+      for (const ext of [".gif", ".png"]) {
+        assert(!fs.existsSync(image.replace(/\.webp$/, ext)), image);
+      }
+    }
+  }
 });

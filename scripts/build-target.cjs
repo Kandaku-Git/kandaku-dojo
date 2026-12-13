@@ -5,7 +5,6 @@ function target({ VERCEL_ENV: environment, VERCEL_GIT_COMMIT_REF: branch }) {
   const production = environment === "production" && branch === "main";
   return {
     visitors: production || preview,
-    devArtwork: preview && branch === "dev",
     noindex: !production
   };
 }

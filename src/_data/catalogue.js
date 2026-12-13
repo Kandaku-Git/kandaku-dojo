@@ -16,7 +16,7 @@ function readFiche(id, fallbackTitle) {
   const script = requireFile(`${id}.js`);
   const text = fs.readFileSync(script, "utf8");
   const count = Number(text.match(/^\s*window\.COUNT\s*=\s*[`'"]?(\d+)/m)?.[1]);
-  const extension = text.match(/^\s*window\.EXTENSION\s*=\s*[`'"](\.[a-z0-9]+)[`'"]/mi)?.[1] ?? ".gif";
+  const extension = text.match(/^\s*window\.EXTENSION\s*=\s*[`'"](\.[a-z0-9]+)[`'"]/mi)?.[1] ?? ".webp";
   if (!Number.isSafeInteger(count) || count < 1) throw new Error(`COUNT invalide : ${script}`);
   const images = Array.from({length: count}, (_, i) => requireFile(`${id}_${i + 1}${extension}`));
 

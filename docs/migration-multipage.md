@@ -675,3 +675,11 @@ Les compteurs de gestion emploient le singulier à 0 et 1, le pluriel dès 2. Co
 ### 13 décembre 2026 — Retour du lecteur vers la gestion
 
 Les fiches ouvertes depuis la gestion transmettent une clé de catégorie reconnue. Le bouton maison restitue la liste ouverte sous le titre. Les accès directs gardent leur catalogue. Contrôle Chrome avec et sans réseau pour les trois catégories. Les anciennes commandes en cache peuvent nécessiter une actualisation en ligne. Inverser le commit pour restaurer les retours antérieurs.
+
+### 13 décembre 2026 — WebP directement dans les dossiers des fiches
+
+Les 71 fiches utilisent les 343 WebP dans techniques/<identifiant>/<identifiant>_<numéro>.webp. Les WebP sont les sources de référence. Aucun GIF ou PNG intermédiaire n’est requis. Les dossiers de variantes Godan et assets-dev/techniques ont été retirés. Les deux images d’interface dans assets-dev sont indépendantes. Les anciennes URL GIF et PNG de Godan sont redirigées vers les WebP. Les URL WebP, les octets et les versions par série restent identiques.
+
+Dans docs/illustrations-dev.csv, dev_apres et sha256_final décrivent les fichiers actifs. Les autres colonnes de comparaison documentent la conversion initiale. Lors d’un remplacement, actualiser la ligne correspondante avec les dimensions, le poids, les trames et la nouvelle empreinte SHA-256. Le script python scripts/illustrations.py vérifie les fichiers avec Pillow sans régénérer les images. Eleventy copie les WebP directement et vérifie leur empreinte pour les builds visiteurs. Utiliser une sortie propre pour éviter de conserver des fichiers d’un ancien build.
+
+Validation sur sorties neuves locale, Preview dev et production. Les contrôles KPlayer couvrent 425 renvois et 42 cibles. Les 18 tests passent sur les deux builds visiteurs. Les parcours Chrome de lecture et retour en gestion passent avec et sans réseau. Les copies déjà enregistrées sont conservées et peuvent nécessiter une actualisation après reconnexion. Pour annuler la migration du site, inverser ce commit dans Git, reconstruire et republier. Ne pas purger les enregistrements.

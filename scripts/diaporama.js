@@ -44,7 +44,7 @@ class Diaporama {
       background: 1,
       technique: null,
       nombrePhotos: 1,
-      extension: ".gif",
+      extension: ".webp",
       donneesTexte: ""
     };
 

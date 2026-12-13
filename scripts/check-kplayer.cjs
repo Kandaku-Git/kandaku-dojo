@@ -14,7 +14,6 @@ const directoryEntries = new Map();
 const checkedImages = new Set();
 const targets = new Set();
 let references = 0;
-const webpExpected = require("./build-target.cjs").current.visitors;
 
 function entries(directory) {
   if (!directoryEntries.has(directory)) {
@@ -65,11 +64,10 @@ if (!fs.existsSync(output)) {
       resources.push(fiche.script);
       errors.push(fiche.title + " — données du KPlayer : " + scriptProblem);
     }
-    const isGodan = fiche.id === "Heian_Godan";
-    if ((isGodan || webpExpected) && !scriptProblem) {
+    if (!scriptProblem) {
       const data = fs.readFileSync(path.join(output, fiche.script), "utf8");
       const extension = data.match(/^\s*window\.EXTENSION\s*=\s*[`'"](\.[a-z0-9]+)(?:\?v=[a-f0-9]{24})?[`'"]/m)?.[1];
-      const expected = webpExpected ? ".webp" : ".png";
+      const expected = ".webp";
       if (extension !== expected) errors.push(`${fiche.title} - extension attendue : ${expected}`);
     }
     for (const [index, image] of fiche.images.entries()) {
@@ -78,16 +76,6 @@ if (!fs.existsSync(output)) {
       if (problem) {
         resources.push(image);
         errors.push(fiche.title + " — diapo " + (index + 1) + " — " + problem);
-      }
-    }
-    if (webpExpected) {
-      for (const [index, image] of fiche.images.entries()) {
-        const webp = image.replace(/\.(png|gif)$/, ".webp");
-        const problem = checkFile(webp, fiche);
-        if (problem) {
-          resources.push(webp);
-          errors.push(`${fiche.title} - WebP ${index + 1} - ${problem}`);
-        }
       }
     }
     if (resources.length) missingByFiche.set(fiche.id, resources);

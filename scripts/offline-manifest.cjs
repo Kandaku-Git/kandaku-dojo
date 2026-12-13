@@ -63,7 +63,7 @@ function makeManifest(output = path.resolve("_site")) {
   const reader = bundle(playerAssets);
   const shared = bundle([...routes, ...routes.flatMap(pageAssets), ...playerAssets]);
   const definitions = catalogue.fiches.map((fiche) => {
-    const ownUrls = [fiche.url, "/" + fiche.script, ...fiche.images.map(image => "/" + (loadOfflineShell.enabled ? image.replace(/\.(gif|png)$/, ".webp") : image)),
+    const ownUrls = [fiche.url, "/" + fiche.script, ...fiche.images.map(image => "/" + image),
       ...pageAssets(fiche.url)];
     const script = fs.readFileSync(path.join(output, fiche.script), "utf8");
     const direct = sort([...referencesForFiche(script, fiche)].map(ref => ref.target));

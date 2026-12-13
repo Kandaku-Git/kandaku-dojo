@@ -21,6 +21,16 @@
   ],
   "redirects": [
     {
+      "source": "/techniques/:folder/:image.gif",
+      "destination": "/techniques/:folder/:image.webp",
+      "permanent": false
+    },
+    {
+      "source": "/techniques/Heian_Godan/:image.png",
+      "destination": "/techniques/Heian_Godan/:image.webp",
+      "permanent": false
+    },
+    {
       "source": "/techniques/Tekki_Shodan/tekkishodan.html",
       "destination": "/techniques/tekki-shodan/",
       "permanent": true
