@@ -1938,6 +1938,9 @@ body:not(.sans-filigrane)::before { /* Filigrane absent sur l’accueil */
   max-width: 520px;
 }
 
+#tuto-nav-kdojo .tuto-guide-image-box { max-width: 160px; }
+#tuto-techniques .tuto-guide-image-box { max-width: min(440px, 100%); }
+
 /* Image : border et redimensionnement */
 .tuto-guide-image {
   width: 100%;

@@ -703,3 +703,7 @@ La mention (local) suit le mode de lecture bleu ou vert. La ligne grise reste sa
 ### 13 décembre 2026 — Description du KPlayer
 
 La description se limite à la hauteur de la diapositive et revient à son début à chaque ouverture. Vérification sur Bassai Dai dans Firefox et Chrome sur six formats simulés de 320 à 1292 px, y compris paysage, avec contrôle du début et de la fin puis réouverture et centrage sur ordinateur. Une copie locale ancienne peut nécessiter Recharger en ligne. Inverser le commit pour rétablir les dimensions et le comportement précédents.
+
+### 13 décembre 2026 — Illustrations A et B du tutoriel
+
+A conserve le zoom avec un aperçu de 160 px. B montre les boutons à trois points sur quatre lignes de Zuki Waza. Vérification du zoom et des largeurs de 320 à 1440 px. Inverser le commit pour restaurer les aperçus précédents.
