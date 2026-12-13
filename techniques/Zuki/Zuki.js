@@ -12,7 +12,7 @@ window.COUNT = `1`;
 
 // --- 3. Description ---
 window.DESCRIPTION = `
-<center><b>Coup de point direct</b></center>
+<center><b>Coup de poing direct</b></center>
 <br>
 <br>
 <b> Armer :</b>
