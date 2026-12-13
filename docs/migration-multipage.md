@@ -683,3 +683,7 @@ Les 71 fiches utilisent les 343 WebP dans techniques/<identifiant>/<identifiant>
 Dans docs/illustrations-dev.csv, dev_apres et sha256_final décrivent les fichiers actifs. Les autres colonnes de comparaison documentent la conversion initiale. Lors d’un remplacement, actualiser la ligne correspondante avec les dimensions, le poids, les trames et la nouvelle empreinte SHA-256. Le script python scripts/illustrations.py vérifie les fichiers avec Pillow sans régénérer les images. Eleventy copie les WebP directement et vérifie leur empreinte pour les builds visiteurs. Utiliser une sortie propre pour éviter de conserver des fichiers d’un ancien build.
 
 Validation sur sorties neuves locale, Preview dev et production. Les contrôles KPlayer couvrent 425 renvois et 42 cibles. Les 18 tests passent sur les deux builds visiteurs. Les parcours Chrome de lecture et retour en gestion passent avec et sans réseau. Les copies déjà enregistrées sont conservées et peuvent nécessiter une actualisation après reconnexion. Pour annuler la migration du site, inverser ce commit dans Git, reconstruire et republier. Ne pas purger les enregistrements.
+
+### 13 décembre 2026 — Tutoriel des enregistrements
+
+Le sommaire du tutoriel renvoie aux sections D1 à D3 lorsque le hors ligne est actif. Les deux captures zoomables montrent le menu de Heian Shodan et la liste enregistrée. Vérifier les libellés lors des changements de commandes. Essais Chrome de 320 à 1440 px, liens, zoom et fermeture au clavier. Pour revenir au tutoriel précédent, inverser ce commit et reconstruire.

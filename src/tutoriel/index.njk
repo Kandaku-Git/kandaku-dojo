@@ -2,15 +2,15 @@
 layout: base.njk
 section: tuto
 title: Tuto du site
-description: Le guide de navigation du KDojo et des commandes du KPlayer, illustré étape par étape.
+description: Découvre le KPlayer et apprends à enregistrer tes techniques et tes katas pour les revoir sans connexion.
 pageScripts:
   - /scripts/page-tuto.js
 ---
-<section id="section-tuto" class="content-section is-active" aria-label="Tutoriel du visionneur">
+<section id="section-tuto" class="content-section is-active" aria-label="Tutoriel du KDojo">
 <div id="tuto-top"></div>
 <h2>Tuto du site</h2>
 <p>
-  Ce guide présente comment naviguer dans le site et comment utiliser le visionneur de techniques, le KPlayer.
+  Apprends à naviguer dans le KDojo, à utiliser le KPlayer et à enregistrer tes fiches pour les consulter hors ligne.
 </p>
 
     <!-- Tuiles de navigation interne -->
@@ -45,11 +45,16 @@ pageScripts:
 
 <a class="technique-card tuto-tile technique-link" href="#tuto-kplayer-home">
   <h3 class="card-title">KPlayer</h3>
-  <p class="card-description">Exit</p>
+  <p class="card-description">Quitter le diaporama</p>
 </a>
 
+{% if offlineShell.enabled %}
+<a class="technique-card tuto-tile technique-link" href="#tuto-enregistrements">
+  <h3 class="card-title">Hors ligne</h3>
+  <p class="card-description">Enregistrer tes fiches</p>
+</a>
+{% endif %}
 </div>
-
 
 <div class="tuto-guide-container">
 
@@ -66,8 +71,7 @@ pageScripts:
         <p>Le site est organisé en grandes rubriques accessibles depuis le bouton MENU en haut à droite.</p>
         <ul>
           <li>
-            Clique sur le bouton <strong>MENU</strong> pour ouvrir ou fermer la liste des sections
-            (Accueil, Techniques, Vidéos, Lexique, Histoires, Liens, Tuto du site, Mises à jour et Me contacter).
+            Clique sur le bouton <strong>MENU</strong> pour afficher les rubriques du KDojo.
           </li>
           <li>
             Choisis une page en cliquant sur son nom dans le menu.
@@ -229,7 +233,7 @@ pageScripts:
   <!-- C5. KPlayer : Bouton Maison -->
   <section class="tuto-guide-section" id="tuto-kplayer-home">
     <div class="tuto-guide-section-header">
-      <h3 class="tuto-guide-title">C5. KPlayer : revenir à la liste des techniques</h3>
+      <h3 class="tuto-guide-title">C5. Quitter le diaporama</h3>
       <a class="tuto-back-top" href="#tuto-top">
         <img src="/images/haut.png" alt="Retour en haut de la page" class="tuto-back-top-icon">
       </a>
@@ -238,9 +242,10 @@ pageScripts:
       <div class="tuto-guide-text">
         <p>L’icône en forme de <strong>maison</strong> dans la barre de contrôle du visionneur permet de sortir du diaporama.</p>
         <ul>
-          <li>Clique sur la Maison pour fermer le visionneur de techniques.</li>
-          <li>Tu reviens sur la page de la catégorie depuis laquelle la fiche a été ouverte.</li>
-          <li>Depuis là, clique sur une autre tuile de catégorie ou ouvre une autre page via le MENU.</li>
+          <li>Si tu as ouvert la fiche depuis le catalogue, la maison te ramène à sa catégorie.</li>
+          {% if offlineShell.enabled %}
+          <li>Si tu es parti de <strong>Gestion des enregistrements</strong>, tu y retrouves la même liste dépliée.</li>
+          {% endif %}
         </ul>
       </div>
       <div class="tuto-guide-image-box tuto-guide-image-box--small">
@@ -252,6 +257,67 @@ pageScripts:
       </div>
     </div>
   </section>
+
+  {% if offlineShell.enabled %}
+  <section class="tuto-guide-section" id="tuto-enregistrements">
+    <div class="tuto-guide-section-header">
+      <h3 class="tuto-guide-title">D1. Enregistrer une fiche avant de partir</h3>
+      <a class="tuto-back-top" href="#tuto-top">
+        <img src="/images/haut.png" alt="Retour en haut de la page" class="tuto-back-top-icon">
+      </a>
+    </div>
+    <div class="tuto-guide-content tuto-guide-content--image-right">
+      <div class="tuto-guide-text">
+        <p>Le réseau passe mal au dojo ? Enregistre tes fiches chez toi en Wi-Fi. Tu pourras revoir chaque mouvement à ton rythme, même en mode avion.</p>
+        <p>Dans <a href="/techniques/">Techniques</a>, choisis une catégorie et clique sur les <strong>trois points (⋯)</strong> à droite du nom de la fiche.</p>
+        <ul>
+          <li>Pour une technique, choisis <strong>Enregistrer la technique</strong>.</li>
+          <li>Pour revoir seulement l’enchaînement d’un kata, choisis <strong>Enregistrer le diagramme</strong>.</li>
+          <li>Pour ouvrir aussi les fiches des techniques du kata sans réseau, choisis <strong>Enregistrer le kata</strong>.</li>
+        </ul>
+        <p>Essaie avec <strong>Heian Shodan</strong> dans la catégorie <a href="/techniques/kata/">Kata</a>. Le compteur des techniques augmente si le kata complet ajoute des fiches que tu n’avais pas encore.</p>
+      </div>
+      <div class="tuto-guide-image-box tuto-guide-image-box--medium">
+        <img src="/images/tuto/tuto-enregistrer.png" alt="Menu de Heian Shodan ouvert avec les choix Enregistrer le diagramme et Enregistrer le kata" class="tuto-guide-image js-tuto-zoomable" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="tuto-guide-section" id="tuto-retrouver">
+    <div class="tuto-guide-section-header">
+      <h3 class="tuto-guide-title">D2. Retrouver tes fiches sans connexion</h3>
+      <a class="tuto-back-top" href="#tuto-top">
+        <img src="/images/haut.png" alt="Retour en haut de la page" class="tuto-back-top-icon">
+      </a>
+    </div>
+    <div class="tuto-guide-content tuto-guide-content--image-left">
+      <div class="tuto-guide-image-box tuto-guide-image-box--medium">
+        <img src="/images/tuto/tuto-mes-fiches.png" alt="Dans Mes fiches hors ligne, la tuile 1 Kata complet est ouverte et Heian Shodan apparaît sous les trois compteurs" class="tuto-guide-image js-tuto-zoomable" loading="lazy">
+      </div>
+      <div class="tuto-guide-text">
+        <p>Ouvre <a href="/gestion-des-enregistrements/">Gestion des enregistrements</a> depuis le <strong>MENU</strong>. Sous <strong>Mes fiches hors ligne</strong>, clique sur une des trois tuiles pour afficher les fiches correspondantes juste en dessous.</p>
+        <p>Tu peux aussi ouvrir <a href="/mes-fiches-hors-ligne/">Mes fiches hors ligne</a> depuis le menu pour voir toute ta liste.</p>
+        <p>La tuile sélectionnée devient verte pour les techniques et les katas complets, bleue pour les diagrammes seuls. Clique sur un nom pour lancer le KPlayer. La <strong>maison</strong> te ramène à la liste. Clique à nouveau sur la tuile pour la replier.</p>
+        <p><strong>Avant de partir</strong>, attends la fin du téléchargement, puis passe en mode avion et rouvre le site dans le même navigateur. Sur la page <strong>Navigation hors ligne</strong>, choisis une catégorie et ouvre une fiche pour vérifier que tu peux la lire.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tuto-guide-section" id="tuto-gerer">
+    <div class="tuto-guide-section-header">
+      <h3 class="tuto-guide-title">D3. Gérer tes enregistrements</h3>
+      <a class="tuto-back-top" href="#tuto-top">
+        <img src="/images/haut.png" alt="Retour en haut de la page" class="tuto-back-top-icon">
+      </a>
+    </div>
+    <div class="tuto-guide-text">
+      <p>Dans <a href="/gestion-des-enregistrements/">Gestion des enregistrements</a>, vérifie le volume restant à télécharger et l’espace libre estimé par ton navigateur. <strong>Tout enregistrer</strong> télécharge toutes les techniques et tous les katas complets. Si tu dois partir, clique sur <strong>Interrompre</strong>, puis sur <strong>Reprendre</strong> quand tu auras de nouveau une connexion.</p>
+      <p>Pour une seule fiche, ouvre les <strong>trois points (⋯)</strong>. Choisis <strong>Lecture locale</strong> pour lire la copie enregistrée ou <strong>Lecture en ligne</strong> pour consulter le site. Avec une connexion, <strong>Recharger</strong> actualise ta copie.</p>
+      <p>Pour libérer de la place, choisis <strong>Supprimer l’enregistrement</strong> quand cette option est disponible. Pour retirer toutes les copies de ce navigateur, clique sur <strong>Tout supprimer</strong> et confirme.</p>
+      <p><strong>À retenir</strong> — Les fiches restent dans le navigateur qui les a enregistrées. Si tu changes de téléphone ou de navigateur, ou si tu effaces les données du site, tu devras les télécharger à nouveau.</p>
+    </div>
+  </section>
+  {% endif %}
 
 </div>
 </section>
