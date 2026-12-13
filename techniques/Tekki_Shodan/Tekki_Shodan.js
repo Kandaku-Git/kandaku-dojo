@@ -12,7 +12,7 @@ window.EXTENSION = `.webp`;
 window.COUNT = 39;
 
 // 3. Description (Optionnel)
-window.DESCRIPTION = `<b>Tekki Shodan</b> est un kata du style <b>Shotokan</b>, servant de support à l'apprentissage progressif des déplacements, des positions et des techniques de base.<br><br>Son étude aide le pratiquant à structurer le travail du rythme, des changements de direction et de la coordination entre blocages et attaques, tout en développant stabilité et concentration.`;
+window.DESCRIPTION = `<b>Tekki Shodan</b> est le premier des trois katas de la série <b>Tekki</b>, dont le nom signifie « cavalier de fer », en référence à la solidité de la position du cavalier (Kiba Dachi), caractéristique de cette série.<br><br>SIl se distingue par des déplacements exclusivement latéraux sur une même ligne, des techniques courtes et puissantes et des mouvements de jambes caractéristiques. Son étude développe l’enracinement, la mobilité des hanches et la capacité à générer de la puissance à courte distance, tout en conservant une grande stabilité.`;
 
 // 4. Arrière-plan (Optionnel)
 window.BACKGROUND = 1;
