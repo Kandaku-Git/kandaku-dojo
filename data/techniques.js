@@ -120,6 +120,8 @@ module.exports = [
     techniques: [
       { label: "Bassai Dai", dataTechnique: "Bassai_Dai" },
             { label: "", dataTechnique: "RetourLigne" },
+      { label: "Gojushio Sho", dataTechnique: "Gojushio_Sho" },
+            { label: "", dataTechnique: "RetourLigne" },
       { label: "Heian Shodan", dataTechnique: "Heian_Shodan" },
       { label: "Heian Nidan", dataTechnique: "Heian_Nidan" },
       { label: "Heian Sandan", dataTechnique: "Heian_Sandan" },
