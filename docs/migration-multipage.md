@@ -715,3 +715,9 @@ Le catalogue et les listes de fiches réutilisent le positionnement de la gestio
 ### 13 décembre 2026 — Zuki et Maite Zuki
 
 Correction de « point » en « poing » dans les deux descriptions. Build, 19 tests et ouverture des descriptions dans Chrome vérifiés sur le build de recette. Une copie hors ligne existante peut nécessiter « Recharger ». Pour revenir en arrière, inverser le commit sur la branche concernée.
+
+### 20 décembre 2026 - Illustrations et légendes de Gojushio Sho
+
+Les légendes locales et la description rejoignent la fiche. Les 53 WebP remplacés et les empreintes correspondantes sont livrés ensemble pour le contrôle du build et le renouvellement des ressources hors ligne. Contrôles de livraison : syntaxe JavaScript, build Preview et vérification KPlayer. Pour revenir en arrière, inverser le commit complet afin de rétablir simultanément les images et leurs empreintes.
+
+Les renvois des légendes reprennent les alias des fiches publiées. Les intitulés dépourvus de fiche restent lisibles en texte simple.

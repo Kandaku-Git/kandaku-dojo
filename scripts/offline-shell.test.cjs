@@ -53,8 +53,12 @@ test("les artefacts du pilote sont inclus et les documents sont vérifiables oct
   const manifest = JSON.parse(fs.readFileSync("_site/_hors-ligne/manifeste.json", "utf8"));
   const digest = value => require("node:crypto").createHash("sha256").update(value).digest("hex");
   assert.equal(manifest.schema, 3);
-  assert.equal(Object.keys(manifest.pilot).length, 71);
-  assert.equal(Object.keys(manifest.files).filter(u => u.endsWith(".webp") && u.startsWith("/techniques/")).length, 343);
+  const catalogue = require("../src/_data/catalogue.js")();
+  assert.equal(Object.keys(manifest.pilot).length, catalogue.fiches.length);
+  const expectedImages = new Set(catalogue.fiches.flatMap(fiche => fiche.images.map(image => "/" + image)));
+  const actualImages = new Set(Object.keys(manifest.files).filter(url => url.endsWith(".webp") && url.startsWith("/techniques/")));
+  assert.deepEqual(actualImages, expectedImages);
+  assert.equal(manifest.pilot.Gojushio_Sho, "kata");
   assert.equal(manifest.pilot.Heian_Godan, "kata");
   assert(manifest.fiches.Heian_Shodan.withLinks.included.includes("Hachiji_Dachi"));
   for (const asset of Object.values(manifest.files)) {
