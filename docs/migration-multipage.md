@@ -721,3 +721,6 @@ Correction de « point » en « poing » dans les deux descriptions. Build, 19 t
 Les légendes locales et la description rejoignent la fiche. Les 53 WebP remplacés et les empreintes correspondantes sont livrés ensemble pour le contrôle du build et le renouvellement des ressources hors ligne. Contrôles de livraison : syntaxe JavaScript, build Preview et vérification KPlayer. Pour revenir en arrière, inverser le commit complet afin de rétablir simultanément les images et leurs empreintes.
 
 Les renvois des légendes reprennent les alias des fiches publiées. Les intitulés dépourvus de fiche restent lisibles en texte simple.
+### 20 décembre 2026 - Transitions sans légende de Gojushio Sho
+
+Les lignes sans légende contiennent une espace insécable littérale entre guillemets. Le lecteur garde ainsi la légende vide et l’analyse du bloc DONNEES reste statique. Les liens invalides du même envoi sont corrigés. Vérifications : build Preview, contrôle KPlayer et test des transitions. Pour retirer la correction, repartir du dernier déploiement valide de dev.
