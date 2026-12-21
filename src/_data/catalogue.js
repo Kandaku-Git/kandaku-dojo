@@ -1,5 +1,5 @@
 const fs = require("node:fs");
-const source = require("../../data/techniques.js");
+const source = require("../../scripts/techniques.js");
 
 const slug = (value) => value.toLowerCase().replaceAll("_", "-").replaceAll(" ", "-");
 

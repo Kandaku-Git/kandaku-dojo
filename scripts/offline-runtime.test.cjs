@@ -225,8 +225,12 @@ test("lot avec quota, reprise, partage, suppression sans réseau et réenregistr
   assert.equal((await h.run("saveAll")).bytes, remaining.bytes);
   assert(!h.requests.some(r => r.url.includes("/Heian_Godan/")));
   const all = (await h.run("status")).saved;
-  assert.equal(all.filter(i => i.complete && i.kind === "technique").length, 64);
-  assert.equal(all.filter(i => i.complete && i.mode === "links").length, 7);
+  const { fiches } = require("../src/_data/catalogue.js")();
+  const expected = kata => fiches.filter(f => f.categories.includes("kata") === kata).map(f => f.id).sort();
+  const savedIds = items => Array.from(items, item => item.id).sort();
+  assert.equal(all.length, fiches.length);
+  assert.deepEqual(savedIds(all.filter(i => i.complete && i.kind === "technique")), expected(false));
+  assert.deepEqual(savedIds(all.filter(i => i.complete && i.mode === "links")), expected(true));
   assert(!(await h.run("storage")).interrupted);
   h.requests.length = 0;
   assert.equal((await h.run("saveAll")).files, 0);

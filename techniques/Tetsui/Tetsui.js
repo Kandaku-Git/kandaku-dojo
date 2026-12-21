@@ -12,7 +12,7 @@ window.COUNT = `1`;
 
 // --- 3. Description ---
 window.DESCRIPTION = `
-<center><b>... Partie hachurée ...</b></center>
+<center><b>... Partie rouge ...</b></center>
 <br>
 <br>
 <b> Armer :</b>
@@ -27,7 +27,7 @@ La main va vers le point d'impact sans que le poignet soit 'cassé'
 <br>
 <b> Résultat : </b>
 <br>
-La partie hachurée permet alors de bloquer (Uke) ou de frapper (Uchi) 
+La partie rouge permet alors de bloquer (Uke) ou de frapper (Uchi)
 `;
 
 // --- 4. Données Techniques ---

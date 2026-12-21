@@ -154,7 +154,6 @@ module.exports = [
       { label: "Kosa Dachi", dataTechnique: "Kake_Dachi" },
       { label: "Koshi Gamae", dataTechnique: "Koshi_Gamae" },
             { label: "", dataTechnique: "RetourLigne" },
-      { label: "Morote Koko Gamae", dataTechnique: "Morote_Koko_Gamae" },
       { label: "Moto Dachi", dataTechnique: "Zenkutsu_Dachi" },
       { label: "Musubi Dachi", dataTechnique: "Musubi_Dachi" },
             { label: "", dataTechnique: "RetourLigne" },
