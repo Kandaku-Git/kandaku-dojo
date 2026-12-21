@@ -32,7 +32,7 @@ Gojushio_Sho_1_L2 <Hachiji Dachi>
 Gojushio_Sho_2_L1 " "
 Gojushio_Sho_2_L2 " "
 
-Gojushio_Sho_3_L1 Jodan <<Tate Uraken Uchi>><Uraken> - Gyaku "Mizu Nagare Gamae"
+Gojushio_Sho_3_L1 Jodan <<Tate Uraken Uchi>><Uraken>
 Gojushio_Sho_3_L2 Migi <Zenkutsu Dachi>
 
 Gojushio_Sho_4_L1 " "
@@ -95,7 +95,7 @@ Gojushio_Sho_22_L2 Migi <Zenkutsu Dachi>
 Gojushio_Sho_23_L1 " "
 Gojushio_Sho_23_L2 " "
 
-Gojushio_Sho_24_L1 Gyaku Yoko <Shuto Uke>
+Gojushio_Sho_24_L1 Gyaku Yoko <<Shuto Uke>><Shuto>
 Gojushio_Sho_24_L2 Hidari <Kokutsu Dachi>
 
 Gojushio_Sho_25_L1 Gedan <<Shuto Barai>><Shuto> - Gyaku <<Haishu Uke>><Haishu>
@@ -113,7 +113,7 @@ Gojushio_Sho_28_L2 Migi <Zenkutsu Dachi>
 Gojushio_Sho_29_L1 " "
 Gojushio_Sho_29_L2 " "
 
-Gojushio_Sho_30_L1 Gyaku Yoko <Shuto Uke>
+Gojushio_Sho_30_L1 Gyaku Yoko <<Shuto Uke>><Shuto>
 Gojushio_Sho_30_L2 Hidari <Kokutsu Dachi>
 
 Gojushio_Sho_31_L1 Gedan <<Shuto Barai>><Shuto> - Gyaku <<Haishu Uke>><Haishu>
@@ -161,7 +161,7 @@ Gojushio_Sho_44_L2 <Kiba Dachi>
 Gojushio_Sho_45_L1 " "
 Gojushio_Sho_45_L2 " "
 
-Gojushio_Sho_46_L1 Gyaku Yoko <Shuto Uke>
+Gojushio_Sho_46_L1 Gyaku Yoko <<Shuto Uke>><Shuto>
 Gojushio_Sho_46_L2 Hidari <Kokutsu Dachi>
 
 Gojushio_Sho_47_L1 Gedan <<Shuto Barai>><Shuto> - Gyaku <<Haishu Uke>><Haishu>
@@ -221,7 +221,7 @@ Gojushio_Sho_64_L2 " "
 Gojushio_Sho_65_L1 Gyaku Ushiro <Gedan Barai>
 Gojushio_Sho_65_L2 Hidari <Zenkutsu Dachi>
 
-Gojushio_Sho_66_L1 Gyaku Yoko <Shuto Uke>
+Gojushio_Sho_66_L1 Gyaku Yoko <<Shuto Uke>><Shuto>
 Gojushio_Sho_66_L2 Hidari <Kokutsu Dachi>
 
 Gojushio_Sho_67_L1 Gedan <<Shuto Barai>><Shuto> - Gyaku <<Haishu Uke>><Haishu>
@@ -317,7 +317,7 @@ Gojushio_Sho_96_L2 Migi <Neko Ashi Dachi>
 Gojushio_Sho_97_L1 " "
 Gojushio_Sho_97_L2 " "
 
-Gojushio_Sho_98_L1 Gyaku Yoko <Shuto Uke>
+Gojushio_Sho_98_L1 Gyaku Yoko <<Shuto Uke>><Shuto>
 Gojushio_Sho_98_L2 Hidari <Kokutsu Dachi>
 
 Gojushio_Sho_99_L1 Yoi
