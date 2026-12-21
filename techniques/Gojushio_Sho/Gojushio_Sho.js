@@ -134,7 +134,7 @@ Gojushio_Sho_35_L2 Migi <Zenkutsu Dachi>
 Gojushio_Sho_36_L1 " "
 Gojushio_Sho_36_L2 " "
 
-Gojushio_Sho_37_L1 Hidari Gedan <<Haito Uke>><Haito> - Migi Gedan <Shuto Uke>
+Gojushio_Sho_37_L1 Hidari Gedan <<Haito Uke>><Haito> - Migi Gedan <<Shuto Uke>><Shuto>
 Gojushio_Sho_37_L2 <Kiba Dachi>
 
 Gojushio_Sho_38_L1 " "
@@ -146,7 +146,7 @@ Gojushio_Sho_39_L2 Hidari <Fumikomi>
 Gojushio_Sho_40_L1 Hidari <Koshi Gamae>
 Gojushio_Sho_40_L2 <Kiba Dachi>
 
-Gojushio_Sho_41_L1 Hidari Gedan <Shuto Uke> - Migi Gedan <<Haito Uke>><Haito>
+Gojushio_Sho_41_L1 Hidari Gedan <<Shuto Uke>><Shuto> - Migi Gedan <<Haito Uke>><Haito>
 Gojushio_Sho_41_L2 <Kiba Dachi>
 
 Gojushio_Sho_42_L1 " "
@@ -239,7 +239,7 @@ Gojushio_Sho_70_L2 Migi <Zenkutsu Dachi>
 Gojushio_Sho_71_L1 " "
 Gojushio_Sho_71_L2 " "
 
-Gojushio_Sho_72_L1 Hidari Gedan <<Haito Uke>><Haito> - Migi Gedan <Shuto Uke>
+Gojushio_Sho_72_L1 Hidari Gedan <<Haito Uke>><Haito> - Migi Gedan <<Shuto Uke>><Shuto>
 Gojushio_Sho_72_L2 <Kiba Dachi>
 
 Gojushio_Sho_73_L1 " "
@@ -257,7 +257,7 @@ Gojushio_Sho_76_L2 <Kiba Dachi>
 Gojushio_Sho_77_L1 " "
 Gojushio_Sho_77_L2 " "
 
-Gojushio_Sho_78_L1 Hidari Gedan <Shuto Uke> - Migi Gedan <<Haito Uke>><Haito>
+Gojushio_Sho_78_L1 Hidari Gedan <<Shuto Uke>><Shuto> - Migi Gedan <<Haito Uke>><Haito>
 Gojushio_Sho_78_L2 <Kiba Dachi>
 
 Gojushio_Sho_79_L1 " "
