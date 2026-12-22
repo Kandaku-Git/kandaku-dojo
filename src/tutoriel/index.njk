@@ -31,7 +31,15 @@ pageScripts:
     <h3 class="card-title">Hors ligne</h3>
   </a>
   {% endif %}
+  <a class="technique-card tuto-tile technique-link tuto-video" href="/videos/tuto_V1.mp4" data-tuto-video aria-haspopup="dialog">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M6 3.8v16.4L20 12z"/>
+    </svg>
+    <h3 class="card-title">Tuto en vidéo</h3>
+  </a>
 </div>
+
+{% include "tuto-player.njk" %}
 
 <div class="tuto-guide-container">
 

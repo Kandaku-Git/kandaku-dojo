@@ -17,6 +17,7 @@ module.exports = function (config) {
     "scripts/page-lexique.js",
     "scripts/page-videos.js",
     "scripts/page-tuto.js",
+    "videos/tuto_V1.mp4",
     "scripts/page-contact.js"
   ]);
 

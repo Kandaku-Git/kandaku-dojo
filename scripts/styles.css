@@ -2027,6 +2027,50 @@ body:not(.sans-filigrane)::before { /* Filigrane absent sur l’accueil */
   padding-bottom: 0.7rem;
 }
 
+.updates-card [data-tuto-video] { color: #b6d5ff; text-decoration: underline; }
+
+.tuto-tile.tuto-video {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: center;
+  gap: .45rem;
+  color: #b6d5ff;
+  background: #192942;
+  border-color: #344c70;
+}
+
+.tuto-video:hover, .tuto-video:focus-visible { background: #223b61; }
+
+#tuto-player {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: black;
+}
+
+#tuto-player::backdrop { background: black; }
+#tuto-player video { display: block; width: 100%; height: 100%; object-fit: contain; }
+#tuto-player button {
+  position: absolute;
+  z-index: 1;
+  top: calc(.5rem + env(safe-area-inset-top));
+  right: calc(.5rem + env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  color: white;
+  background: #111b;
+  font: 30px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
 /* Icône flèche (tuto C4) alignée sur la taille de l'icône Maison */
 .tuto-retour-icon {
   width: 48px;      /* même largeur que la Maison */
