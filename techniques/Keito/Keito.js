@@ -32,6 +32,6 @@ La partie rouge permet alors de bloquer (Uke) ou de frapper (Uchi)
 
 // --- 4. Données Techniques ---
 window.DONNEES = `
-FIXE_L1 Zuki Waza
-FIXE_L2 "Technique de poing"
+FIXE_L1 Uke Waza
+FIXE_L2 "Technique de blocage"
 `;
