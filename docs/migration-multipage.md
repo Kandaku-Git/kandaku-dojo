@@ -741,3 +741,9 @@ Vérifier les 443 images, la génération Preview, les renvois KPlayer, le plan 
 Les 34 fichiers de images sont en WebP. Les icônes de 80 px disposent de 240 px, les captures du tutoriel gardent leur définition et travaux.webp mesure 350 × 350 px. Le favicon WebP et le PNG dédié aux raccourcis Apple (src/apple-touch-icon.png) mesurent 180 × 180 px. Mettre à jour les deux en cas de changement de logo. Le dossier assets-dev et les substitutions Eleventy sont supprimés.
 
 Vercel redirige les anciennes adresses PNG et JPEG de ces dossiers. Les fichiers stockés hors ligne peuvent demander une actualisation. La génération Preview à partir d’un dossier vide, le décodage des 34 WebP, les références des pages, KPlayer et les 19 tests ont été vérifiés. Pour revenir en arrière, inverser le commit complet sur dev afin de restaurer les anciens chemins et fichiers ensemble.
+
+### 22 décembre 2026 — Tuto en vidéo
+
+Le sommaire de « Tuto du site » et le journal du 22 décembre ouvrent le même lecteur. Eleventy copie uniquement videos/tuto_V1.mp4 dans la rubrique existante. Le navigateur charge la vidéo au clic, sans l’ajouter aux fiches hors ligne. Le plein écran natif dépend du navigateur. Si celui-ci le refuse, la fenêtre de lecture occupe toute la page. Sans JavaScript, les deux liens pointent directement vers le MP4.
+
+Vérifications locales en configuration Preview avec le build, le contrôle du KPlayer et les 19 tests. Chrome à 390 et 1 280 px a lu le film en plein écran depuis les deux pages. À 320 px, la lecture de secours a été testée sans API plein écran. Vérifier également sur iPhone réel. Pour revenir en arrière, inverser le commit complet sur dev.

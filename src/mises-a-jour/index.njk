@@ -3,6 +3,8 @@ layout: base.njk
 title: Mises à jour
 description: Le journal des évolutions de Kandaku Dojo.
 section: mises-a-jour
+pageScripts:
+  - /scripts/page-tuto.js
 permalink: /mises-a-jour/index.html
 ---
 <section id="section-mises-a-jour" class="content-section is-active" aria-labelledby="updates-title">
@@ -17,6 +19,9 @@ permalink: /mises-a-jour/index.html
       {% if entry.description %}
       <p>{% for part in entry.description.split('**') %}{% if loop.index is even %}<strong>{{ part | escape }}</strong>{% else %}{{ part | escape }}{% endif %}{% endfor %}</p>
       {% endif %}
+      {% if entry.tutorialVideo %}
+      <p><strong>Modification de la page Tuto du site</strong> avec l’ajout d’une <a href="{{ entry.tutorialVideo | escape }}" data-tuto-video aria-haspopup="dialog">vidéo</a>.</p>
+      {% endif %}
       {% if entry.link %}
       <p><a href="{{ entry.link.url | escape }}">{{ entry.link.label | escape }}</a></p>
       {% endif %}
@@ -27,3 +32,4 @@ permalink: /mises-a-jour/index.html
   <p>L’historique sera complété après vérification.</p>
   {% endif %}
 </section>
+{% include "tuto-player.njk" %}
