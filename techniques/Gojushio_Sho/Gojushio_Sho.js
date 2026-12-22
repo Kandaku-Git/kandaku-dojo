@@ -287,7 +287,7 @@ Gojushio_Sho_86_L2 " "
 Gojushio_Sho_87_L1 Migi Yoko <<Tetsui Uchi>><Tetsui>
 Gojushio_Sho_87_L2 <Kiba Dachi>
 
-Gojushio_Sho_88_L1 <<<Oi Zuki>><Zuki>><Zuki>
+Gojushio_Sho_88_L1 <<Oi Zuki>><Zuki>
 Gojushio_Sho_88_L2 Migi <Zenkutsu Dachi>
 
 Gojushio_Sho_89_L1 " "
