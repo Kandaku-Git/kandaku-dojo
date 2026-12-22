@@ -20,7 +20,7 @@ permalink: /mises-a-jour/index.html
       <p>{% for part in entry.description.split('**') %}{% if loop.index is even %}<strong>{{ part | escape }}</strong>{% else %}{{ part | escape }}{% endif %}{% endfor %}</p>
       {% endif %}
       {% if entry.tutorialVideo %}
-      <p><strong>Modification de la page Tuto du site</strong> avec l’ajout d’une <a href="{{ entry.tutorialVideo | escape }}" data-tuto-video aria-haspopup="dialog">vidéo</a>.</p>
+      <p>Modification de la page <strong>Tuto du site</strong> avec l’ajout d’une <a href="{{ entry.tutorialVideo | escape }}" data-tuto-video aria-haspopup="dialog">vidéo</a>.</p>
       {% endif %}
       {% if entry.link %}
       <p><a href="{{ entry.link.url | escape }}">{{ entry.link.label | escape }}</a></p>
