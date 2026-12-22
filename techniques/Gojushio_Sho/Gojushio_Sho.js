@@ -308,10 +308,10 @@ Gojushio_Sho_93_L2 Hidari <Zenkutsu Dachi>
 Gojushio_Sho_94_L1 Morote Gedan <<Shuto Nagashi Uke>><Shuto Uke>
 Gojushio_Sho_94_L2 Migi <Neko Ashi Dachi>
 
-Gojushio_Sho_95_L1 Morote Chudan "Keito Uke"
+Gojushio_Sho_95_L1 Morote Chudan <<Keito Uke>><Keito>
 Gojushio_Sho_95_L2 Migi <Neko Ashi Dachi>
 
-Gojushio_Sho_96_L1 Morote Chudan "Seiryuto Uke"
+Gojushio_Sho_96_L1 Morote Chudan <<Seiryuto Uke>><Seiryuto>
 Gojushio_Sho_96_L2 Migi <Neko Ashi Dachi>
 
 Gojushio_Sho_97_L1 " "
