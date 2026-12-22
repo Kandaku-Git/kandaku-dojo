@@ -1,8 +1,8 @@
 module.exports = {
   categories: [
-    { key: "Kata", label: "Kata", icon: "/images/kata.png" },
-    { key: "Kumite", label: "Kumite", icon: "/images/kumite.png" },
-    { key: "KarateContact", label: "Karate Contact", icon: "/images/karate-contact.png" }
+    { key: "Kata", label: "Kata", icon: "/images/kata.webp" },
+    { key: "Kumite", label: "Kumite", icon: "/images/kumite.webp" },
+    { key: "KarateContact", label: "Karate Contact", icon: "/images/karate-contact.webp" }
   ],
   items: [
     { url: "https://www.youtube.com/watch?v=yL9N3-Ig2Pc", categorie: "Kata", titre: "Empi", sousTitre: "Jérôme"},

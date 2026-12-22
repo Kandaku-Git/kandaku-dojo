@@ -2,7 +2,7 @@
 module.exports = [
   {
     label: "Zuki Waza",
-    icon: "/images/zuki-waza.png",
+    icon: "/images/zuki-waza.webp",
     description: "Techniques d’attaque avec la main",
     intro: "Liste des coups de poing et attaques de main (Zuki, Shuto...)",
     techniques: [
@@ -38,7 +38,7 @@ module.exports = [
   },
   {
     label: "Empi Waza",
-    icon: "/images/empi-waza.png",
+    icon: "/images/empi-waza.webp",
     description: "Percussions du coude",
     intro: "Liste des techniques de coude",
     techniques: [
@@ -53,7 +53,7 @@ module.exports = [
   },
   {
     label: "Geri Waza",
-    icon: "/images/geri-waza.png",
+    icon: "/images/geri-waza.webp",
     description: "Techniques de coups de pied",
     intro: "Liste des coups de pied",
     techniques: [
@@ -71,7 +71,7 @@ module.exports = [
   },
   {
     label: "Uke Waza",
-    icon: "/images/uke-waza.png",
+    icon: "/images/uke-waza.webp",
     description: "Techniques de blocages",
     intro: "Liste des techniques de blocage",
     techniques: [
@@ -116,7 +116,7 @@ module.exports = [
   },
   {
     label: "Kata",
-    icon: "/images/kata.png",
+    icon: "/images/kata.webp",
     description: "Enchaînements techniques codifiés",
     intro: "Liste de Katas",
     techniques: [
@@ -135,7 +135,7 @@ module.exports = [
   },
   {
     label: "Dachi",
-    icon: "/images/dachi.png",
+    icon: "/images/dachi.webp",
     description: "Positions et postures de karaté",
     intro: "Liste des principales positions et postures",
     techniques: [

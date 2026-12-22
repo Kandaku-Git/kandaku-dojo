@@ -735,3 +735,9 @@ Contrôles à effectuer avant envoi sur dev : inventaire, génération Preview, 
 Les deux fiches portent le catalogue à 73 techniques et le plan du site à 90 URL. Les WebP locaux sont publiés avec le suffixe _1 attendu par le lecteur. Les étapes 54 et 58 de Gojushio Sho affichent Shuto Uke et renvoient à Shuto. Une image mal nommée ou une empreinte périmée empêcherait la génération.
 
 Vérifier les 443 images, la génération Preview, les renvois KPlayer, le plan du site et le cache hors ligne. Pour revenir à la version précédente, inverser ce commit sur dev avec son inventaire et ses tests.
+
+### 22 décembre 2026 — Images du site en WebP
+
+Les 34 fichiers de images sont en WebP. Les icônes de 80 px disposent de 240 px, les captures du tutoriel gardent leur définition et travaux.webp mesure 350 × 350 px. Le favicon WebP et le PNG dédié aux raccourcis Apple (src/apple-touch-icon.png) mesurent 180 × 180 px. Mettre à jour les deux en cas de changement de logo. Le dossier assets-dev et les substitutions Eleventy sont supprimés.
+
+Vercel redirige les anciennes adresses PNG et JPEG de ces dossiers. Les fichiers stockés hors ligne peuvent demander une actualisation. La génération Preview à partir d’un dossier vide, le décodage des 34 WebP, les références des pages, KPlayer et les 19 tests ont été vérifiés. Pour revenir en arrière, inverser le commit complet sur dev afin de restaurer les anciens chemins et fichiers ensemble.

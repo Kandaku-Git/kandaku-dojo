@@ -8,7 +8,7 @@ module.exports = [
 alors que celui-ci séjournait au Japon afin de tenter de diffuser le Karaté d'Okinawa.
 Maître Funakoshi fut donc le premier Okinawaïen à implanter le karaté en métropole
 japonaise.</p> <br>
-<img src="/images/histoires/funakoshi.jpg" alt="Gichin Funakoshi" align="right" border="0" WIDTH="139" HEIGHT="229"></p>
+<img src="/images/histoires/funakoshi.webp" alt="Gichin Funakoshi" align="right" border="0" WIDTH="139" HEIGHT="229"></p>
 
 <p align="left">Né en 1868 à Shuri sur l'île d'Okimawa, Gichin Funakoshi commence à pratiquer le karaté à l'âge de 12 ans sous
 la oulette d'Anko Asato (1818-1906).</p>
@@ -31,7 +31,7 @@ d'Asato. A l'époque, les entraînements se faisiant en secret et de nuit, dans 
 du maître et éclairés par une unique lanterne. Bien qu'Anko Asato fut un des grands
 maîtres du Té (ancien nom du karaté), Gichin fut le seul élève qu'on lui connut.</p>
 
-<p align="left"><img src="/images/histoires/entrainement.jpg" alt="Entrainement" align="left" border="0" WIDTH="259" HEIGHT="168">C'est à ses début dans le cycle scolaire secondaire que Gichin
+<p align="left"><img src="/images/histoires/entrainement.webp" alt="Entrainement" align="left" border="0" WIDTH="259" HEIGHT="168">C'est à ses début dans le cycle scolaire secondaire que Gichin
 fait la connaissance d'un autre grand maître, Anko Itosu (1930-1915), ami d'Anko Asato. Suivant le
 conseil d'Asato, Gichin s'entraîne indifféremment avec l'un et l'autre des deux
 maîtres. Les deux mentors ont cependant une conception différente du karaté et une
@@ -114,7 +114,7 @@ père n'apprécie pas toujours. Il prone les techniques plus puissantes et dynam
 ainsi que le combat souple.</p>
 
 <p align="left">Sous l'impulsion de plusieurs élèves (dont Sensei Nakayama), Yoshitaka
-Funakoshi décide<img src="/images/histoires/yoshitaka.jpg" alt="Yoshitaka" align="right" border="0" WIDTH="161" HEIGHT="222"> d'inclure l'exercice du combat libre dans son enseignement,
+Funakoshi décide<img src="/images/histoires/yoshitaka.webp" alt="Yoshitaka" align="right" border="0" WIDTH="161" HEIGHT="222"> d'inclure l'exercice du combat libre dans son enseignement,
 ainsi que plusieurs nouveaux coups de pieds tels que le mawashi geri. Lors d'une rencontre
 avec des pratiquants de Goju Ryu, Yoshitaka et plusieurs de ses élèves essuient une
 défaite retentissante.</p>

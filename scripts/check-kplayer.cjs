@@ -54,7 +54,7 @@ if (!fs.existsSync(output)) {
   console.error("[KPlayer] Le dossier _site est absent. Lance d’abord npm run build.");
   process.exitCode = 1;
 } else {
-  const fallbackProblem = checkFile("images/travaux.png");
+  const fallbackProblem = checkFile("images/travaux.webp");
   if (fallbackProblem) errors.push("Illustration de secours — " + fallbackProblem);
 
   for (const fiche of fiches.values()) {

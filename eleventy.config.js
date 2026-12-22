@@ -6,10 +6,7 @@ module.exports = function (config) {
   const catalogue = loadCatalogue();
   const { visitors } = require("./scripts/build-target.cjs").current;
   const scripts = new Set(catalogue.fiches.map(f => f.script));
-  const optimizedArtwork = new Map([
-    ["images/travaux.png", "assets-dev/travaux.png"],
-    ["images/favicon.png", "assets-dev/favicon.png"]
-  ]);
+  config.addPassthroughCopy({ "src/apple-touch-icon.png": "apple-touch-icon.png" });
 
   const assets = new Set([
     "scripts/styles.css",
@@ -52,11 +49,7 @@ module.exports = function (config) {
     const output = file.toLowerCase();
     if (outputs.has(output)) throw new Error(`Collision de sortie : ${file}`);
     outputs.add(output);
-    const variant = visitors && optimizedArtwork.get(file);
-    if (variant) {
-      if (!fs.existsSync(variant)) throw new Error(`Variante manquante : ${variant}`);
-      config.addPassthroughCopy({ [variant]: file });
-    } else config.addPassthroughCopy(file);
+    config.addPassthroughCopy(file);
   }
   if (visitors) {
     config.on("eleventy.after", ({ dir }) => {
