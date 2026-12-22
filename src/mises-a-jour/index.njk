@@ -15,7 +15,7 @@ permalink: /mises-a-jour/index.html
       <h3>{{ entry.title | escape }}</h3>
       <p><i><time datetime="{{ entry.date | escape }}">{{ entry.dateLabel | default(entry.date) | escape }}</time></i></p>
       {% if entry.description %}
-      <p>{{ entry.description | escape }}</p>
+      <p>{% for part in entry.description.split('**') %}{% if loop.index is even %}<strong>{{ part | escape }}</strong>{% else %}{{ part | escape }}{% endif %}{% endfor %}</p>
       {% endif %}
       {% if entry.link %}
       <p><a href="{{ entry.link.url | escape }}">{{ entry.link.label | escape }}</a></p>
