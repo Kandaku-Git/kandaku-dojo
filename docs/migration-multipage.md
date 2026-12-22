@@ -147,7 +147,7 @@ Le premier Preview est prêt sur le SHA publié
 
 ## Phase 5 — Catalogue complet
 
-`data/techniques.js` reprend les six catégories, les visuels, les libellés,
+`scripts/techniques.js` reprend les six catégories, les visuels, les libellés,
 les alias et l'ordre historique. `src/_data/catalogue.js` dérive les routes et
 vérifie les ressources des fiches sans exécuter leurs scripts. Le même jeu de
 données alimente les trois modèles et le contrôle de collision du build.
@@ -184,7 +184,7 @@ et les valeurs CSS par défaut restent utilisables si le stockage échoue.
    utiliser l'extension commune déclarée dans `window.EXTENSION`.
    Déclarer `window.COUNT` avec le nombre exact, à partir de 1.
 4. Ajouter le libellé et `dataTechnique: "Nom_Fiche"` à la catégorie
-   voulue dans `data/techniques.js`. Un alias reprend le même identifiant.
+   voulue dans `scripts/techniques.js`. Un alias reprend le même identifiant.
 5. Exécuter `npm ci` puis `npm run build`. Le build signale les chemins
    manquants ou les collisions et génère `_site/techniques/nom-fiche/index.html`.
    Aucun fichier HTML n'est à saisir à la main.
@@ -269,7 +269,6 @@ sur le serveur local. L'ordre des catégories est celui du catalogue.
 | Kata Hiza Dachi | `/techniques/kata-hiza-dachi/` | — |
 | Kiba Dachi | `/techniques/kiba-dachi/` | — |
 | Koshi Gamae | `/techniques/koshi-gamae/` | Soete Koshi Gamae |
-| Morote Koko Gamae | `/techniques/morote-koko-gamae/` | — |
 | Zenkutsu Dachi | `/techniques/zenkutsu-dachi/` | Moto Dachi |
 | Musubi Dachi | `/techniques/musubi-dachi/` | — |
 | Neko Ashi Dachi | `/techniques/neko-ashi-dachi/` | — |
@@ -335,7 +334,7 @@ Le build produit 87 pages HTML et recopie 452 fichiers. Les 79 pages déjà gén
 
 Le gabarit `src/_includes/base.njk` génère les métadonnées, l'en-tête, les liens actifs, le menu et l'action Couleurs. La navigation native, le logo et les retours utilisent l'historique normal du navigateur. Les scripts spécifiques sont déclarés dans le front matter des pages. L'accueil contient son seul contenu éditorial. Le formulaire de couleurs est une boîte de dialogue commune, avec les mêmes champs, valeurs par défaut, validation, réinitialisation et clé `kandaku-dojo:couleurs`. Elle fonctionne sur toute l'origine. Sans JavaScript, les liens du menu restent visibles et les contenus statiques restent disponibles.
 
-Les catégories et le catalogue génèrent les six tuiles depuis `data/techniques.js` et l'inclusion `src/_includes/techniques-categories.njk`. La catégorie courante est signalée par `is-active` et `aria-current="page"`. L'en-tête spécifique et le bouton Toutes les catégories sont retirés. Les lignes et séparateurs suivent immédiatement la grille, sur les mêmes routes. Les fiches multilistes utilisent toujours le paramètre de catégorie validé par le montage KPlayer.
+Les catégories et le catalogue génèrent les six tuiles depuis `scripts/techniques.js` et l'inclusion `src/_includes/techniques-categories.njk`. La catégorie courante est signalée par `is-active` et `aria-current="page"`. L'en-tête spécifique et le bouton Toutes les catégories sont retirés. Les lignes et séparateurs suivent immédiatement la grille, sur les mêmes routes. Les fiches multilistes utilisent toujours le paramètre de catégorie validé par le montage KPlayer.
 
 Les vidéos présentent 11 liens YouTube natifs, avec ouverture dans un autre onglet et filtres Kata, Kumite et Karaté Contact lorsque JavaScript est actif. Ajouter ou modifier une vidéo dans `src/_data/videos.js` en préservant la clé de catégorie et l'ordre, puis contrôler le filtre correspondant. Sans JavaScript, la liste complète est disponible.
 
@@ -715,3 +714,30 @@ Le catalogue et les listes de fiches réutilisent le positionnement de la gestio
 ### 13 décembre 2026 — Zuki et Maite Zuki
 
 Correction de « point » en « poing » dans les deux descriptions. Build, 19 tests et ouverture des descriptions dans Chrome vérifiés sur le build de recette. Une copie hors ligne existante peut nécessiter « Recharger ». Pour revenir en arrière, inverser le commit sur la branche concernée.
+
+### 20 décembre 2026 - Illustrations et légendes de Gojushio Sho
+
+Les légendes locales et la description rejoignent la fiche. Les 53 WebP remplacés et les empreintes correspondantes sont livrés ensemble pour le contrôle du build et le renouvellement des ressources hors ligne. Contrôles de livraison : syntaxe JavaScript, build Preview et vérification KPlayer. Pour revenir en arrière, inverser le commit complet afin de rétablir simultanément les images et leurs empreintes.
+
+Les renvois des légendes reprennent les alias des fiches publiées. Les intitulés dépourvus de fiche restent lisibles en texte simple.
+### 20 décembre 2026 - Transitions sans légende de Gojushio Sho
+
+Les lignes sans légende contiennent une espace insécable littérale entre guillemets. Le lecteur garde ainsi la légende vide et l’analyse du bloc DONNEES reste statique. Les liens invalides du même envoi sont corrigés. Vérifications : build Preview, contrôle KPlayer et test des transitions. Pour retirer la correction, repartir du dernier déploiement valide de dev.
+
+### 21 décembre 2026 — Catalogue et illustrations sur dev
+
+Le catalogue passe dans `scripts/techniques.js`. Le retrait de Morote Koko Gamae laisse 71 fiches et 441 WebP. Les 91 illustrations remplacées sont versionnées avec leur empreinte pour que les copies hors ligne puissent être actualisées. Les variantes H_ des katas restent hors publication.
+
+Contrôles à effectuer avant envoi sur dev : inventaire, génération Preview, vérification des renvois KPlayer, tests du cache et absence de la fiche retirée. Une empreinte obsolète bloque la génération. Pour revenir en arrière, inverser le commit complet sur dev afin de restaurer ensemble le catalogue, les fichiers et leurs empreintes.
+
+### 22 décembre 2026 — Keito Uke et Seiryuto Uke sur dev
+
+Les deux fiches portent le catalogue à 73 techniques et le plan du site à 90 URL. Les WebP locaux sont publiés avec le suffixe _1 attendu par le lecteur. Les étapes 54 et 58 de Gojushio Sho affichent Shuto Uke et renvoient à Shuto. Une image mal nommée ou une empreinte périmée empêcherait la génération.
+
+Vérifier les 443 images, la génération Preview, les renvois KPlayer, le plan du site et le cache hors ligne. Pour revenir à la version précédente, inverser ce commit sur dev avec son inventaire et ses tests.
+
+### 22 décembre 2026 — Images du site en WebP
+
+Les 34 fichiers de images sont en WebP. Les icônes de 80 px disposent de 240 px, les captures du tutoriel gardent leur définition et travaux.webp mesure 350 × 350 px. Le favicon WebP et le PNG dédié aux raccourcis Apple (src/apple-touch-icon.png) mesurent 180 × 180 px. Mettre à jour les deux en cas de changement de logo. Le dossier assets-dev et les substitutions Eleventy sont supprimés.
+
+Vercel redirige les anciennes adresses PNG et JPEG de ces dossiers. Les fichiers stockés hors ligne peuvent demander une actualisation. La génération Preview à partir d’un dossier vide, le décodage des 34 WebP, les références des pages, KPlayer et les 19 tests ont été vérifiés. Pour revenir en arrière, inverser le commit complet sur dev afin de restaurer les anciens chemins et fichiers ensemble.

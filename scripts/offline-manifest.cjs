@@ -59,7 +59,7 @@ function makeManifest(output = path.resolve("_site")) {
     };
   }
   const routes = ["/", "/techniques/", ...catalogue.categories.map(category => category.url)];
-  const playerAssets = ["/scripts/diaporama.js", "/scripts/kplayer-page.js", "/scripts/lexique.js", "/images/travaux.png"];
+  const playerAssets = ["/scripts/diaporama.js", "/scripts/kplayer-page.js", "/scripts/lexique.js", "/images/travaux.webp"];
   const reader = bundle(playerAssets);
   const shared = bundle([...routes, ...routes.flatMap(pageAssets), ...playerAssets]);
   const definitions = catalogue.fiches.map((fiche) => {

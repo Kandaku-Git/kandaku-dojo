@@ -1,7 +1,7 @@
 # Fiches hors ligne
 
 Les Previews et la production main publient le worker et le manifeste.
-Les 64 techniques se sauvegardent seules. Pour chacun des 7 katas, choisir
+Les 63 techniques se sauvegardent seules. Pour chacun des 8 katas, choisir
 le diagramme seul (vocabulaire actif) ou le kata avec les renvois techniques.
 La lecture en ligne forcée permet aussi les renvois. Recharger garde le mode
 choisi. Les techniques communes restent disponibles après retrait du kata.

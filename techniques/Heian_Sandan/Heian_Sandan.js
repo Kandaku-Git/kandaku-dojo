@@ -59,7 +59,7 @@ Heian_Sandan_12_L1 <Ryoken Koshi Gamae>
 Heian_Sandan_12_L2 <Heisoku Dachi>
 
 Heian_Sandan_13_L1 Migi Yoko <Fumikomi>
-Heian_Sandan_13_L2 
+Heian_Sandan_13_L2 " "
 
 Heian_Sandan_14_L1 Migi Yoko <Empi Uke>
 Heian_Sandan_14_L2 <Kiba Dachi>
@@ -68,7 +68,7 @@ Heian_Sandan_15_L1 Migi Jodan Tate <Uraken> Uchi
 Heian_Sandan_15_L2 <Kiba Dachi>
 
 Heian_Sandan_16_L1 Hidari Yoko <Fumikomi>
-Heian_Sandan_16_L2
+Heian_Sandan_16_L2 " "
 
 Heian_Sandan_17_L1 Hidari Yoko <Empi Uke>
 Heian_Sandan_17_L2 <Kiba Dachi>
@@ -77,7 +77,7 @@ Heian_Sandan_18_L1 Hidari Jodan Tate <Uraken> Uchi
 Heian_Sandan_18_L2 <Kiba Dachi>
 
 Heian_Sandan_19_L1 Migi Yoko <Fumikomi>
-Heian_Sandan_19_L2
+Heian_Sandan_19_L2 " "
 
 Heian_Sandan_20_L1 Migi Yoko <Empi Uke>
 Heian_Sandan_20_L2 <Kiba Dachi>

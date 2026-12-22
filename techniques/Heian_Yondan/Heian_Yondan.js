@@ -50,13 +50,13 @@ Heian_Yondan_9_L1 <Koshi Gamae>
 Heian_Yondan_9_L2 Migi <Tsuru Ashi Dachi>
 
 Heian_Yondan_10_L1 Hidari Jodan Yoko Mawashi <Uraken> Uchi
-Heian_Yondan_10_L2 "."
+Heian_Yondan_10_L2 " "
                    
 Heian_Yondan_11_L1 Hidari Jodan Yoko Mawashi <Uraken> Uchi
 Heian_Yondan_11_L2 Hidari <Yoko Geri>
                    
 Heian_Yondan_12_L1 Hidari Jodan Yoko Mawashi <Uraken> Uchi
-Heian_Yondan_12_L2 "."
+Heian_Yondan_12_L2 " "
                    
 Heian_Yondan_13_L1 Gyaku <Mae Empi Uchi> Chudan
 Heian_Yondan_13_L2 Hidari <Zenkutsu Dachi>

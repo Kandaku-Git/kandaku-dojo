@@ -6,12 +6,12 @@ const FILIGRANE = "/images/logo-filigrane.webp";
 const CSS = "/scripts/styles.css";
 const output = join(__dirname, "..", "..", "_site", "assets-versionnes");
 const resources = [
-  "/images/zuki-waza.png",
-  "/images/empi-waza.png",
-  "/images/geri-waza.png",
-  "/images/uke-waza.png",
-  "/images/kata.png",
-  "/images/dachi.png",
+  "/images/zuki-waza.webp",
+  "/images/empi-waza.webp",
+  "/images/geri-waza.webp",
+  "/images/uke-waza.webp",
+  "/images/kata.webp",
+  "/images/dachi.webp",
   FILIGRANE,
   "/scripts/navigation-multipage.js",
   CSS

@@ -1,0 +1,37 @@
+﻿/**
+
+* FICHIER DE CONFIGURATION DE LA TECHNIQUE : Shuto
+
+*/
+
+// --- 1. Extension des images ---
+window.EXTENSION = `.webp`;
+
+// --- 2. Nombre d'images ---
+window.COUNT = `1`;
+
+// --- 3. Description ---
+window.DESCRIPTION = `
+<center><b>... Partie rouge ...</b></center>
+<br>
+<br>
+<b> Armer :</b>
+<br>
+La main qui va frapper est soit sur la hanche, soit à hauteur de l'épaule opposée
+<br>
+<br>
+<b> Développer : </b>
+<br>
+La main va vers le point d'impact en pliant le poignet
+<br>
+<br>
+<b> Résultat : </b>
+<br>
+La partie rouge permet alors de bloquer (Uke) ou de frapper (Uchi)
+`;
+
+// --- 4. Données Techniques ---
+window.DONNEES = `
+FIXE_L1 Zuki Waza
+FIXE_L2 "Technique de poing"
+`;

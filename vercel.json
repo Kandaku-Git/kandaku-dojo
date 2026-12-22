@@ -21,6 +21,21 @@
   ],
   "redirects": [
     {
+      "source": "/images/:image.png",
+      "destination": "/images/:image.webp",
+      "permanent": false
+    },
+    {
+      "source": "/images/tuto/:image.png",
+      "destination": "/images/tuto/:image.webp",
+      "permanent": false
+    },
+    {
+      "source": "/images/histoires/:image.jpg",
+      "destination": "/images/histoires/:image.webp",
+      "permanent": false
+    },
+    {
       "source": "/techniques/:folder/:image.gif",
       "destination": "/techniques/:folder/:image.webp",
       "permanent": false
