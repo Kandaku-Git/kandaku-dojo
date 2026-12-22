@@ -274,25 +274,35 @@
   }
 
   let expandedType = selectedType;
+  const labelOrder = new Intl.Collator("fr", { sensitivity: "base", numeric: true });
   function storageView() {
     const items = expandedType ? savedOfType(expandedType) : [];
     byId("saved-results").hidden = !expandedType;
     byId("saved-empty").hidden = Boolean(items.length);
-    return items;
+    return items.sort((a, b) => labelOrder.compare(a.label, b.label) || a.id.localeCompare(b.id, "fr"));
   }
 
   function reconcile() {
     if (list) {
       const items = management ? storageView() : selectedType ? filteredView() : offline ? offlineView() : shelf.saved;
+      const labels = new Map(items.map(item => [item.id, item.label]));
+      const rows = new Map();
       for (const row of list.querySelectorAll("[data-offline-fiche]")) {
-        if (!items.some(item => item.id === row.dataset.offlineFiche)) { panels.delete(row); row.remove(); }
+        const id = row.dataset.offlineFiche;
+        if (labels.has(id) && labels.get(id) === panels.get(row)?.label) rows.set(id, row);
+        else { panels.delete(row); row.remove(); }
       }
-      for (const item of items) {
-        if (Array.from(list.children).some(row => row.dataset.offlineFiche === item.id)) continue;
-        const row = node("li", "", list);
-        row.className = "offline-row";
-        row.dataset.offlineFiche = item.id;
-        node("a", item.label, row).href = item.url;
+      for (const [index, item] of items.entries()) {
+        let row = rows.get(item.id);
+        if (!row) {
+          row = node("li");
+          row.className = "offline-row";
+          row.dataset.offlineFiche = item.id;
+          node("a", item.label, row).href = item.url;
+        }
+        // Un autre onglet peut ajouter une fiche au début ou au milieu de la liste ouverte.
+        const current = list.children[index] ?? null;
+        if (row !== current) list.insertBefore(row, current);
         attach(row);
       }
       if (!management && !offline && !selectedType) {

@@ -747,3 +747,11 @@ Vercel redirige les anciennes adresses PNG et JPEG de ces dossiers. Les fichiers
 Le sommaire de « Tuto du site » et le journal du 22 décembre ouvrent le même lecteur. Eleventy copie uniquement videos/tuto_V1.mp4 dans la rubrique existante. Le navigateur charge la vidéo au clic, sans l’ajouter aux fiches hors ligne. Le plein écran natif dépend du navigateur. Si celui-ci le refuse, la fenêtre de lecture occupe toute la page. Sans JavaScript, les deux liens pointent directement vers le MP4.
 
 Vérifications locales en configuration Preview avec le build, le contrôle du KPlayer et les 19 tests. Chrome à 390 et 1 280 px a lu le film en plein écran depuis les deux pages. À 320 px, la lecture de secours a été testée sans API plein écran. Vérifier également sur iPhone réel. Pour revenir en arrière, inverser le commit complet sur dev.
+
+### 23 décembre 2026 — Tri dans la gestion des enregistrements
+
+Dans « Gestion des enregistrements », chaque catégorie affiche les fiches par nom de A à Z. Le tri français porte sur le libellé de la fiche, sans la mention « (local) ». L’identifiant départage les noms équivalents. Une fiche ajoutée depuis un autre onglet prend sa place dans la liste ouverte. Le catalogue et les données enregistrées conservent leur ordre.
+
+Les deux builds locaux, Preview et production, passent les 19 tests et le contrôle KPlayer. Dans Chromium à 390 et 1 280 px, vérifier les trois catégories en ligne et hors connexion, la suppression suivie d’un nouvel enregistrement, le retour du lecteur et « Tout enregistrer » (65 techniques et 8 katas détaillés). Cas reproduit avant et après mise à jour du service worker avec les mêmes copies de Zuki, Tate Nukite, Shuto Uchi et Awase Zuki. Après mise à jour, Awase Zuki apparaît en premier et Zuki en dernier.
+
+Une page déjà ouverte peut conserver l’ancien script. La recharger en ligne pour actualiser l’affichage. Pour revenir à l’ordre précédent, inverser ce commit et republier sans supprimer les enregistrements.
