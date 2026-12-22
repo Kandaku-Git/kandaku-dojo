@@ -26,8 +26,9 @@ test("seule la production main est indexable", () => {
 test("pages générées, canoniques, indexation et absence de page de test", () => {
   const origin = "https://dojo.kandaku.com";
   const urls = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-  assert.equal(new Set(urls).size, 88);
-  assert.equal(urls.length, 88);
+  assert.equal(new Set(urls).size, 90);
+  assert.equal(urls.length, 90);
+  for (const id of ["keito", "seiryuto"]) assert(urls.includes(origin + "/techniques/" + id + "/"));
   const html = fs.readdirSync("_site", { recursive: true })
     .filter(file => file.endsWith("index.html"));
   const editorial = new Set();

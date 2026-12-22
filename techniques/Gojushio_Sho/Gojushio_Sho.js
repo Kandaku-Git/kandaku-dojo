@@ -185,7 +185,7 @@ Gojushio_Sho_52_L2 " "
 Gojushio_Sho_53_L1 Gyaku Jodan Soto <<Shuto Uchi>><Shuto>
 Gojushio_Sho_53_L2 Hidari <Zenkutsu Dachi>
 
-Gojushio_Sho_54_L1 Jodan Uchi <Shuto Uke>
+Gojushio_Sho_54_L1 Jodan Uchi <<Shuto Uke>><Shuto>
 Gojushio_Sho_54_L2 Migi <Zenkutsu Dachi>
 
 Gojushio_Sho_55_L1 " "
@@ -197,7 +197,7 @@ Gojushio_Sho_56_L2 Migi <Zenkutsu Dachi>
 Gojushio_Sho_57_L1 " "
 Gojushio_Sho_57_L2 " "
 
-Gojushio_Sho_58_L1 Jodan Uchi <Shuto Uke>
+Gojushio_Sho_58_L1 Jodan Uchi <<Shuto Uke>><Shuto>
 Gojushio_Sho_58_L2 Hidari <Zenkutsu Dachi>
 
 Gojushio_Sho_59_L1 " "

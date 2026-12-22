@@ -729,3 +729,9 @@ Les lignes sans légende contiennent une espace insécable littérale entre guil
 Le catalogue passe dans `scripts/techniques.js`. Le retrait de Morote Koko Gamae laisse 71 fiches et 441 WebP. Les 91 illustrations remplacées sont versionnées avec leur empreinte pour que les copies hors ligne puissent être actualisées. Les variantes H_ des katas restent hors publication.
 
 Contrôles à effectuer avant envoi sur dev : inventaire, génération Preview, vérification des renvois KPlayer, tests du cache et absence de la fiche retirée. Une empreinte obsolète bloque la génération. Pour revenir en arrière, inverser le commit complet sur dev afin de restaurer ensemble le catalogue, les fichiers et leurs empreintes.
+
+### 22 décembre 2026 — Keito Uke et Seiryuto Uke sur dev
+
+Les deux fiches portent le catalogue à 73 techniques et le plan du site à 90 URL. Les WebP locaux sont publiés avec le suffixe _1 attendu par le lecteur. Les étapes 54 et 58 de Gojushio Sho affichent Shuto Uke et renvoient à Shuto. Une image mal nommée ou une empreinte périmée empêcherait la génération.
+
+Vérifier les 443 images, la génération Preview, les renvois KPlayer, le plan du site et le cache hors ligne. Pour revenir à la version précédente, inverser ce commit sur dev avec son inventaire et ses tests.
