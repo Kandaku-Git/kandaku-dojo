@@ -812,3 +812,7 @@ Les 74 fiches, dont Yoi hors catalogue, utilisent les mêmes six rubriques. Le g
 ### 23 décembre 2026 — Retour à la ligne du catalogue
 
 La maison du KPlayer restaure la hauteur de la ligne choisie dans la catégorie, avec un repère temporaire en sessionStorage propre à l’onglet. Les URL restent identiques. En accès direct, si le stockage est bloqué ou si la ligne a changé, le lien habituel continue de fonctionner. Vérification locale sur trois tailles d’écran pour Oi Zuki, Yumi Zuki, Tekki Shodan et Uraken Uke, avec contrôle du menu de lecture, des renvois et des liens directs. Les 19 tests passent en configuration production. Pour annuler, restaurer scripts/navigation-multipage.js depuis 9484614 et reconstruire le site.
+
+### 23 décembre 2026 — Retour depuis les copies locales antérieures
+
+Une ancienne fiche conserve son script de navigation sans gestion du retour. Le catalogue accepte alors la page précédente si elle correspond à la fiche locale sélectionnée sur la même origine. Si le navigateur masque cette provenance, une ancienne copie peut encore revenir en haut. Aucun enregistrement à migrer. Sur Chrome mobile simulé, Zuki et Oi Zuki retrouvent leur position exacte avec les copies anciennes et récentes. Les 12 parcours précédents, les accès directs et les 19 tests Preview passent. Pour annuler, restaurer scripts/navigation-multipage.js depuis 6bd50f5 et reconstruire.

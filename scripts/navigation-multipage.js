@@ -79,7 +79,12 @@ if (location.pathname === "/") {
     const offset = link => (link.closest(".offline-row") || link).getBoundingClientRect().top
       - frame.getBoundingClientRect().top;
     const link = links[saved?.index];
-    if (saved?.returning && link && saved.category === location.pathname &&
+    // Les anciennes copies locales n'ont pas le gestionnaire de la maison.
+    // Dans ce cas, vérifier que l'on revient de la fiche locale sélectionnée.
+    const from = document.referrer && new URL(document.referrer);
+    const localReturn = from && from.origin === location.origin &&
+      from.pathname === saved?.fiche && from.searchParams.get("lecture") === "locale";
+    if ((saved?.returning || localReturn) && link && saved.category === location.pathname &&
         link.pathname === saved.fiche && Number.isFinite(saved.top)) {
       // Si l'écran a changé de taille, garder la ligne dans la zone visible.
       const top = Math.max(0, Math.min(saved.top, frame.clientHeight - link.offsetHeight));
