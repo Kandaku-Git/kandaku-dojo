@@ -93,7 +93,7 @@ if (location.pathname === "/") {
       // La ligne reste en place quand le menu hors ligne est ajouté.
       const row = link.closest(".offline-row") || link;
       row.classList.add("is-returned");
-      setTimeout(() => row.classList.remove("is-returned"), 2000);
+      setTimeout(() => row.classList.remove("is-returned"), 1000);
     }
 
     list.addEventListener("click", event => {

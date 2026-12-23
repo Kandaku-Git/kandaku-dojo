@@ -820,3 +820,7 @@ Une ancienne fiche conserve son script de navigation sans gestion du retour. Le 
 ### 23 décembre 2026 — Surbrillance au retour du KPlayer
 
 La maison met en évidence la ligne retrouvée pendant deux secondes sans modifier sa hauteur ni les autres lignes qui partagent la fiche. Retour sans repère si la fiche a été ouverte directement. Contrôle du rendu et de la durée sur 12 parcours à trois tailles d’écran et 4 retours depuis des copies anciennes et récentes. Les 19 tests passent en Preview et production. Pour retirer cet effet, rétablir les deux fichiers de navigation et de styles depuis f1c9225 et reconstruire.
+
+### 23 décembre 2026 — Durée de la surbrillance
+
+La ligne retrouvée reste en surbrillance une seconde. Les 16 parcours, dont les anciennes copies locales, confirment la durée et la position. Les 19 tests passent en Preview et production. Si le repère est trop bref, rétablir les 2 000 ms de 50f3f61 dans scripts/navigation-multipage.js et reconstruire.
