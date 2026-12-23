@@ -792,3 +792,7 @@ Les consignes actuelles sont séparées des anciennes procédures pour éviter d
 ### 23 décembre 2026 — Bande-son du tutoriel smartphone
 
 La version musicale validée remplace le fichier `videos/tuto_V1.mp4` à adresse constante. Les images, les trois chapitres et la durée sont conservés. Une copie en cache peut encore contenir la piste précédente. Les générations Preview et production, les contrôles KPlayer et les 19 tests par cible ont réussi. Les liens du tutoriel et du journal restent identiques. Vérifier le SHA-256 du MP4 servi après déploiement (`195415a553dbe86b16fab5b1f0112c7031124358897098eff1d30e0823e28a83`). Pour revenir à la version précédente, restaurer uniquement ce MP4 depuis `035a943cca1588956a0934395347bad4dece98fe` et republier.
+
+### 23 décembre 2026 — Classement de Yumi Zuki
+
+Yumi Zuki passe de Dachi à Zuki Waza, après Yama Zuki. La fiche conserve son adresse. Les deux générations, KPlayer et les 19 tests par cible réussissent. Les pages générées confirment le nouveau classement sans doublon. Une ancienne copie hors ligne peut afficher le classement précédent. Pour annuler, rétablir les deux emplacements de scripts/techniques.js depuis 6d0883f et republier.

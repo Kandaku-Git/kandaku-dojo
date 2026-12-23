@@ -32,6 +32,7 @@ module.exports = [
       { label: "Uraken Uchi", dataTechnique: "Uraken" },
             { label: "", dataTechnique: "RetourLigne" },
       { label: "Yama Zuki", dataTechnique: "Yama_Zuki" },
+      { label: "Yumi Zuki", dataTechnique: "Yumi_Zuki" },
             { label: "", dataTechnique: "RetourLigne" },
       { label: "Zuki", dataTechnique: "Zuki" }
     ]
@@ -171,8 +172,6 @@ module.exports = [
             { label: "", dataTechnique: "RetourLigne" },
       { label: "Teiji Dachi", dataTechnique: "Teiji_Dachi" },
       { label: "Tsuru Ashi Dachi", dataTechnique: "Tsuru_Ashi_Dachi" },
-            { label: "", dataTechnique: "RetourLigne" },
-      { label: "Yumi Zuki", dataTechnique: "Yumi_Zuki" },
             { label: "", dataTechnique: "RetourLigne" },
       { label: "Zenkutsu Dachi", dataTechnique: "Zenkutsu_Dachi" }
     ]
