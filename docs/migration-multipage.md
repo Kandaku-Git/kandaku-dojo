@@ -824,3 +824,7 @@ La maison met en évidence la ligne retrouvée pendant deux secondes sans modifi
 ### 23 décembre 2026 — Durée de la surbrillance
 
 La ligne retrouvée reste en surbrillance une seconde. Les 16 parcours, dont les anciennes copies locales, confirment la durée et la position. Les 19 tests passent en Preview et production. Si le repère est trop bref, rétablir les 2 000 ms de 50f3f61 dans scripts/navigation-multipage.js et reconstruire.
+
+### 23 décembre 2026 — Surbrillance de 500 ms sur Dev
+
+Le délai de retour du KPlayer passe à 500 ms. Les 19 tests Preview et les 16 parcours de retour passent. Un navigateur occupé peut retarder la disparition du repère. Pour revenir à une seconde, rétablir les 1 000 ms de b4b6dc9 dans scripts/navigation-multipage.js et reconstruire.
