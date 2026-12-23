@@ -1394,6 +1394,12 @@ body:not(.sans-filigrane)::before { /* Filigrane absent sur l’accueil */
 }
 
 
+/* Retour du KPlayer : conserver la couleur de la fiche sous le reflet. */
+.techniques-list-lines .is-returned.line-metal,
+.techniques-list-lines .is-returned > .line-metal {
+  box-shadow: inset 0 0 0 2px #ff7373, inset 0 0 0 100px rgba(205, 25, 45, 0.38);
+}
+
 /* Reflet mobile au hover */
 .line-metal::after {
   content: ""; /* Reflet mobile */

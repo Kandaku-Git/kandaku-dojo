@@ -816,3 +816,7 @@ La maison du KPlayer restaure la hauteur de la ligne choisie dans la catégorie,
 ### 23 décembre 2026 — Retour depuis les copies locales antérieures
 
 Une ancienne fiche conserve son script de navigation sans gestion du retour. Le catalogue accepte alors la page précédente si elle correspond à la fiche locale sélectionnée sur la même origine. Si le navigateur masque cette provenance, une ancienne copie peut encore revenir en haut. Aucun enregistrement à migrer. Sur Chrome mobile simulé, Zuki et Oi Zuki retrouvent leur position exacte avec les copies anciennes et récentes. Les 12 parcours précédents, les accès directs et les 19 tests Preview passent. Pour annuler, restaurer scripts/navigation-multipage.js depuis 6bd50f5 et reconstruire.
+
+### 23 décembre 2026 — Surbrillance au retour du KPlayer
+
+La maison met en évidence la ligne retrouvée pendant deux secondes sans modifier sa hauteur ni les autres lignes qui partagent la fiche. Retour sans repère si la fiche a été ouverte directement. Contrôle du rendu et de la durée sur 12 parcours à trois tailles d’écran et 4 retours depuis des copies anciennes et récentes. Les 19 tests passent en Preview et production. Pour retirer cet effet, rétablir les deux fichiers de navigation et de styles depuis f1c9225 et reconstruire.

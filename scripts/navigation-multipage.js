@@ -89,6 +89,11 @@ if (location.pathname === "/") {
       // Si l'écran a changé de taille, garder la ligne dans la zone visible.
       const top = Math.max(0, Math.min(saved.top, frame.clientHeight - link.offsetHeight));
       frame.scrollTop += offset(link) - top;
+
+      // La ligne reste en place quand le menu hors ligne est ajouté.
+      const row = link.closest(".offline-row") || link;
+      row.classList.add("is-returned");
+      setTimeout(() => row.classList.remove("is-returned"), 2000);
     }
 
     list.addEventListener("click", event => {
