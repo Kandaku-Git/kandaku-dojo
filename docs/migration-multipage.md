@@ -828,3 +828,7 @@ La ligne retrouvée reste en surbrillance une seconde. Les 16 parcours, dont les
 ### 23 décembre 2026 — Surbrillance de 500 ms sur Dev
 
 Le délai de retour du KPlayer passe à 500 ms. Les 19 tests Preview et les 16 parcours de retour passent. Un navigateur occupé peut retarder la disparition du repère. Pour revenir à une seconde, rétablir les 1 000 ms de b4b6dc9 dans scripts/navigation-multipage.js et reconstruire.
+
+### 23 décembre 2026 — Dégradé rouge au retour du KPlayer
+
+La ligne retrouvée prend pendant 500 ms un dégradé rouge à 135 degrés, avec le même centre sombre que les lignes vertes et bleues. Le contour a été retiré. Contrôle du retour à la couleur initiale, y compris au retour de fiches locales, sur 17 parcours. Les 19 tests Preview passent. En cas de contraste insuffisant, restaurer le style de retour de c784241 dans scripts/styles.css.

@@ -1394,10 +1394,15 @@ body:not(.sans-filigrane)::before { /* Filigrane absent sur l’accueil */
 }
 
 
-/* Retour du KPlayer : conserver la couleur de la fiche sous le reflet. */
-.techniques-list-lines .is-returned.line-metal,
-.techniques-list-lines .is-returned > .line-metal {
-  box-shadow: inset 0 0 0 2px #ff7373, inset 0 0 0 100px rgba(205, 25, 45, 0.38);
+/* Retour du KPlayer : même dégradé que les lignes locales, en rouge. */
+#section-techniques-categories .line-metal.is-returned,
+#section-techniques-categories .is-returned > .line-metal {
+  background: linear-gradient(135deg, #842b32 0%, #15151a 40%, #70242b 100%);
+}
+
+#section-techniques-categories .line-metal.is-returned:hover,
+#section-techniques-categories .is-returned > .line-metal:hover {
+  background: linear-gradient(135deg, #a23e46 0%, #1d1e24 45%, #91353d 100%);
 }
 
 /* Reflet mobile au hover */
