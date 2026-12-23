@@ -788,3 +788,7 @@ Le guide distingue les sources, les archives et la copie de test. Il décrit les
 ### 23 décembre 2026 — Actualisation des guides techniques dans kDrive
 
 Les consignes actuelles sont séparées des anciennes procédures pour éviter de qualifier le site avec des chiffres périmés. Le journal, les résultats du pilote et la procédure initiale de livraison et de repli sont conservés. Contrôles effectués sur le catalogue, les renvois, les ressources versionnées, les règles d’indexation et les liens locaux. Aucune nouvelle génération ni publication. Pour revenir en arrière, restaurer uniquement les cinq guides Markdown de cette révision depuis leur version kDrive précédente en préservant les entrées locales antérieures et le CSV.
+
+### 23 décembre 2026 — Bande-son du tutoriel smartphone
+
+La version musicale validée remplace le fichier `videos/tuto_V1.mp4` à adresse constante. Les images, les trois chapitres et la durée sont conservés. Une copie en cache peut encore contenir la piste précédente. Les générations Preview et production, les contrôles KPlayer et les 19 tests par cible ont réussi. Les liens du tutoriel et du journal restent identiques. Vérifier le SHA-256 du MP4 servi après déploiement (`195415a553dbe86b16fab5b1f0112c7031124358897098eff1d30e0823e28a83`). Pour revenir à la version précédente, restaurer uniquement ce MP4 depuis `035a943cca1588956a0934395347bad4dece98fe` et republier.
