@@ -12,16 +12,18 @@ window.COUNT = `1`;
 
 // --- 3. Description ---
 window.DESCRIPTION = `
-<center><b>Posture</b></center>
+<center><b>Coup-de-poing</b> (zuki) <br><b>de l'arc</b> (Yumi)</center>
 <br>
 <br>
-. Le poing est fermé au niveau de la poitrine, phalanges vers le bas
+Cette technique combine :<br>
+. une traction de poing arrière<br>
+. une poussée du poing avant<br>
 <br>
-. L'ensemble poitrine-poing-coude est parallèle au sol
+Cette technique particulière se trouve, exécutée lentement, à la fin des katas Jion & Sochin
 `;
 
 // --- 4. Données Techniques ---
 window.DONNEES = `
-FIXE_L1 Dachi Waza
-FIXE_L2 "Technique de position"
+Yumi_Zuki_1_L1 Zuki Waza
+Yumi_Zuki_1_L2 "Technique de poing"
 `;

@@ -796,3 +796,7 @@ La version musicale validée remplace le fichier `videos/tuto_V1.mp4` à adresse
 ### 23 décembre 2026 — Classement de Yumi Zuki
 
 Yumi Zuki passe de Dachi à Zuki Waza, après Yama Zuki. La fiche conserve son adresse. Les deux générations, KPlayer et les 19 tests par cible réussissent. Les pages générées confirment le nouveau classement sans doublon. Une ancienne copie hors ligne peut afficher le classement précédent. Pour annuler, rétablir les deux emplacements de scripts/techniques.js depuis 6d0883f et republier.
+
+### 23 décembre 2026 — Fiche Yumi Zuki
+
+La description du coup de poing de l’arc remplace celle de la posture. Les deux légendes ciblent Yumi_Zuki_1 pour éviter un affichage vide. Générations Preview et production, contrôle KPlayer et 19 tests réussis par cible. En affichage mobile, vérification des légendes et de l’ouverture puis de la fermeture du descriptif. Pour revenir en arrière, restaurer techniques/Yumi_Zuki/Yumi_Zuki.js depuis a869a1b et republier.
