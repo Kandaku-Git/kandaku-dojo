@@ -1,30 +1,22 @@
-// FICHIER DE CONFIGURATION DU KATA Gojushio Sho
+// Fichier de configuration
 
 // 1. Extension des images
 window.EXTENSION = `.webp`;
 
-// 2. Nombre d’images
-// Fichiers attendus de Gojushio_Sho_1.webp à Gojushio_Sho_99.webp.
+// 2. Nombre d'images
 window.COUNT = 99;
 
-// 3. Description affichée dans la bulle d’information (facultative)
+// 3. Description
 window.DESCRIPTION = `<b>Gojushio Sho</b> est un kata avancé de karaté <b>Shotokan</b>. Son nom évoque « cinquante-quatre pas ». Il s’inscrit dans la tradition du <b>Shuri-te</b> d’Okinawa, où sa forme ancienne était connue sous le nom d’<b>Useishi</b>. Cette forme est notamment associée à l’enseignement du maître <b>Ankō Itosu</b>.<br><br>
 Le kata se distingue par ses blocages à main ouverte, ses séries de <b>Nukite</b> et ses changements de direction. L’alternance entre gestes contrôlés et enchaînements rapides demande de la précision, des appuis stables et une bonne maîtrise du rythme.`;
 
-// 4. Arrière-plan (1 = blanc, 0 = noir ou transparent)
+// 4. Arrière-plan
 window.BACKGROUND = 1;
 
-// 5. Durée par défaut en millisecondes
-window.SLIDEDURATION = 800;
+// 5. Durée par défaut
+window.SLIDE_DURATION = 700;
 
-// 6. Données techniques à compléter
-// _L1  = technique, _L2  = position.
-// Écrire le texte après la clé, sur la même ligne.
-// Entourer un nom de technique de < > pour activer le lien de vocabulaire.
-// Pour une durée particulière, ajouter une ligne telle que Gojushio_Sho_1_TIME 1200.
-// Les lignes laissées vides après leur clé ne produisent pas de légende.
-
-// Légende vide : espace insécable U+00A0 saisie entre guillemets. Le build refuse les séquences d’échappement.
+// 6. Données techniques et temps
 window.DONNEES = `
 Gojushio_Sho_1_L1 Yoi
 Gojushio_Sho_1_L2 <Hachiji Dachi>

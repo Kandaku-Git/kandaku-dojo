@@ -1,26 +1,21 @@
-﻿// FICHIER DE CONFIGURATION DE LA TECHNIQUE Heian Yodan
+﻿// Fichier de configuration
 
-// ---------------------------------------------------------------
-// Instructions - Respectez la syntaxe window.VARIABLE = `valeur`;
-// avec les accents graves.
-// ---------------------------------------------------------------
-
-// 1. Extension des images (Optionnel)
+// 1. Extension des images
 window.EXTENSION = `.webp`;
 
-// 2. Nombre d'images (Obligatoire)
+// 2. Nombre d'images
 window.COUNT = 37;
 
-// 3. Description (Optionnel)
+// 3. Description
 window.DESCRIPTION = `<b>Heian Yodan</b> (平安四段), traduit par « paix et tranquillité, quatrième niveau », appartient à la série Pinan développée par Anko Itosu à Okinawa au début du XXe siècle pour simplifier l'enseignement du karaté aux enfants des écoles primaires.<br><br> Gichin Funakoshi, en transplantant le karaté au Japon dans les années 1920, les transforma en Heian et les positionna comme piliers de la progression technique, soulignant leur rôle dans le développement harmonieux du pratiquant.<br><br> Avec 27 mouvements, ce kata introduit le <b>Kizami Zuki</b> et des <b>Shuto Uke</b> en duo, ainsi que des déplacements latéraux en <b>Zenkutsu Dachi</b> et <b>Kokutsu Dachi</b>, exigeant une précision accrue dans les transitions et la respiration synchronisée.`;
 
-// 4. Arrière-plan (Optionnel)
+// 4. Arrière-plan
 window.BACKGROUND = 1;
 
-// 5. Durée par défaut (Optionnel)
-window.SLIDEDURATION = 800;
+// 5. Durée par défaut
+window.SLIDE_DURATION = 700;
 
-// 6. Données Techniques : Texte et Temps
+// 6. Données techniques et temps
 window.DONNEES = `
 Heian_Yondan_1_L1 Yoi
 Heian_Yondan_1_L2 <Hachiji Dachi>

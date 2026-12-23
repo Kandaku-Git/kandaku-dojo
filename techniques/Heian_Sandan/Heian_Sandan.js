@@ -1,26 +1,21 @@
-﻿// FICHIER DE CONFIGURATION DE LA TECHNIQUE Heian Sandan
+﻿// Fichier de configuration
 
-// ---------------------------------------------------------------
-// Instructions - Respectez la syntaxe window.VARIABLE = `valeur`;
-// avec les accents graves.
-// ---------------------------------------------------------------
-
-// 1. Extension des images (Optionnel)
+// 1. Extension des images
 window.EXTENSION = `.webp`;
 
-// 2. Nombre d'images (Obligatoire)
+// 2. Nombre d'images
 window.COUNT = 26;
 
-// 3. Description (Optionnel)
+// 3. Description
 window.DESCRIPTION = `<b>Heian Sandan</b> (平安三段), traduit par « paix et tranquillité, troisième niveau », provient des katas Pinan d'Anko Itosu, conçus au début du XXe siècle à Okinawa pour rendre le karaté accessible aux élèves des écoles primaires.<br><br> Gichin Funakoshi, lors de son introduction du karaté au Japon dans les années 1920, les rebaptisa Heian et les intégra dans son enseignement, les considérant essentiels pour bâtir les fondations techniques des pratiquants débutants.<br><br> Ce kata de 20 mouvements marque une évolution avec l'introduction du <b>Morote Uke</b> et des <b>Kiba Dachi</b>, combinés à <b>Gedan Barai</b>, <b>Oi Zuki</b> et <b>Shuto Uke</b> en <b>Zenkutsu Dachi</b> et <b>Kokutsu Dachi</b>, pour perfectionner l'équilibre et la puissance.`;
 
-// 4. Arrière-plan (Optionnel)
+// 4. Arrière-plan
 window.BACKGROUND = 1;
 
-// 5. Durée par défaut (Optionnel)
-window.SLIDEDURATION = 800;
+// 5. Durée par défaut
+window.SLIDE_DURATION = 700;
 
-// 6. Données Techniques : Texte et Temps
+// 6. Données techniques et temps
 window.DONNEES = `
 Heian_Sandan_1_L1 Yoi
 Heian_Sandan_1_L2 <Hachiji Dachi>

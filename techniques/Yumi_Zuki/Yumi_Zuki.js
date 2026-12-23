@@ -1,16 +1,12 @@
-﻿/**
+﻿// Fichier de configuration
 
-* FICHIER DE CONFIGURATION DE LA TECHNIQUE : Yumi Zuki
-
-*/
-
-// --- 1. Extension des images ---
+// 1. Extension des images
 window.EXTENSION = `.webp`;
 
-// --- 2. Nombre d'images ---
-window.COUNT = `1`;
+// 2. Nombre d'images
+window.COUNT = 1;
 
-// --- 3. Description ---
+// 3. Description
 window.DESCRIPTION = `
 <center><b>Coup-de-poing</b> (zuki) <b>de l'arc</b> (Yumi)</center>
 <br>
@@ -22,8 +18,14 @@ Cette technique combine :<br>
 Cette technique particulière se trouve, exécutée lentement, à la fin des katas Jion & Sochin
 `;
 
-// --- 4. Données Techniques ---
+// 4. Arrière-plan
+window.BACKGROUND = 1;
+
+// 5. Durée par défaut
+window.SLIDE_DURATION = 700;
+
+// 6. Données techniques et temps
 window.DONNEES = `
-Yumi_Zuki_1_L1 Zuki Waza
-Yumi_Zuki_1_L2 "Technique de poing"
+FIXE_L1 Zuki Waza
+FIXE_L2 "Technique de poing"
 `;

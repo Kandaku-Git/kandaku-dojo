@@ -1,26 +1,21 @@
-﻿// FICHIER DE CONFIGURATION DE LA TECHNIQUE Heian Nidan
+﻿// Fichier de configuration
 
-// ---------------------------------------------------------------
-// Instructions - Respectez la syntaxe window.VARIABLE = `valeur`;
-// avec les accents graves.
-// ---------------------------------------------------------------
-
-// 1. Extension des images (Optionnel)
+// 1. Extension des images
 window.EXTENSION = `.webp`;
 
-// 2. Nombre d'images (Obligatoire)
+// 2. Nombre d'images
 window.COUNT = 32;
 
-// 3. Description (Optionnel)
+// 3. Description
 window.DESCRIPTION = `<b>Heian Nidan</b> (平安二段), traduit par « paix et tranquillité, deuxième niveau », fait partie des katas Pinan créés par Anko Itosu à Okinawa au début du XXe siècle pour faciliter l'enseignement du karaté dans les écoles primaires.<br><br> Gichin Funakoshi, en les adaptant pour le Japon dans les années 1920, les renomma Heian et plaça initialement ce kata en premier dans la série, avant d'inverser l'ordre avec Heian Shodan vers 1930, car Shodan offrait une meilleure entrée pour les novices.<br><br> Composé de 26 mouvements, il introduit des techniques comme <b>Tate Zuki</b>, <b>Uchi Uke</b> et <b>Kake Uke</b> avec des pivots plus complexes en <b>Zenkutsu Dachi</b>, <b>Kokutsu Dachi</b> et <b>Kiba Dachi</b>, affinant le contrôle du corps et du timing.`;
 
-// 4. Arrière-plan (Optionnel)
+// 4. Arrière-plan
 window.BACKGROUND = 1;
 
-// 5. Durée par défaut (Optionnel)
-window.SLIDEDURATION = 800;
+// 5. Durée par défaut
+window.SLIDE_DURATION = 700;
 
-// 6. Données Techniques : Texte et Temps
+// 6. Données techniques et temps
 window.DONNEES = `
 Heian_Nidan_1_L1 Yoi
 Heian_Nidan_1_L2 <Hachiji Dachi>

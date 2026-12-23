@@ -1,28 +1,23 @@
-﻿// FICHIER DE CONFIGURATION DE LA TECHNIQUE Heian Godan
+﻿// Fichier de configuration
 
-// ---------------------------------------------------------------
-// Instructions - Respectez la syntaxe window.VARIABLE = `valeur`;
-// avec les accents graves.
-// ---------------------------------------------------------------
-
-// 1. Extension des images (Optionnel)
+// 1. Extension des images
 window.EXTENSION = `.webp`;
 
-// 2. Nombre d'images (Obligatoire)
+// 2. Nombre d'images
 window.COUNT = 34;
 
-// 3. Description (Optionnel)
+// 3. Description
 window.DESCRIPTION = `<b>Heian Godan</b> (平安五段), traduit par « paix et tranquillité, cinquième niveau », clôt la série Pinan conçue par Anko Itosu à Okinawa au début du XXe siècle pour adapter le karaté à l'enseignement scolaire des enfants.<br><br>
 Gichin Funakoshi, en les introduisant au Japon dans les années 1920, les renomma Heian et les érigea en socle de la formation shotokan, les présentant comme un chemin progressif vers la maîtrise technique et mentale.<br><br>
 Ce kata de 23 mouvements se distingue par l'usage du <b>Shotei Uke</b>, des coups de pied <b>Mae Geri</b> et des rotations en <b>Kiba Dachi</b>, ainsi que <b>Zenkutsu Dachi</b> et <b>Kokutsu Dachi</b>, pour forger coordination avancée et explosivité contrôlée.`;
 
-// 4. Arrière-plan (Optionnel)
+// 4. Arrière-plan
 window.BACKGROUND = 1;
 
-// 5. Durée par défaut (Optionnel)
-window.SLIDEDURATION = 800;
+// 5. Durée par défaut
+window.SLIDE_DURATION = 700;
 
-// 6. Données Techniques : Texte et Temps
+// 6. Données techniques et temps
 window.DONNEES = `
 Heian_Godan_1_L1 Yoi
 Heian_Godan_1_L2 <Hachiji Dachi>

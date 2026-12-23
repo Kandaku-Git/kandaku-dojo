@@ -1,14 +1,12 @@
-/**
- * FICHIER DE CONFIGURATION DE LA TECHNIQUE : Awase Zuki
- */
+// Fichier de configuration
 
-// --- 1. Extension des images ---
+// 1. Extension des images
 window.EXTENSION = `.webp`;
 
-// --- 2. Nombre d'images ---
-window.COUNT = `1`;
+// 2. Nombre d'images
+window.COUNT = 1;
 
-// --- 3. Description ---
+// 3. Description
 window.DESCRIPTION = `
 <b> Armer :</b>
 <br>    
@@ -29,7 +27,13 @@ Une double frappe a été effectuée :
 . l'autre au niveau <b>Chudan</b>, les phalanges sont tournées vers le haut
 `;
 
-// --- 4. Données Techniques ---
+// 4. Arrière-plan
+window.BACKGROUND = 1;
+
+// 5. Durée par défaut
+window.SLIDE_DURATION = 700;
+
+// 6. Données techniques et temps
 window.DONNEES = `
 Awase_Zuki_1_L1 Zuki Waza
 Awase_Zuki_1_L2 "Technique de poing"

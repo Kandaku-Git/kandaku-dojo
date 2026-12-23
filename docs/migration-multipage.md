@@ -804,3 +804,7 @@ La description du coup de poing de l’arc remplace celle de la posture. Les deu
 ### 23 décembre 2026 — Titre de Yumi Zuki
 
 Suppression du saut de ligne imposé après (zuki). Le titre peut revenir à la ligne sur un écran étroit. Les deux générations, les 19 tests par cible et la consultation du descriptif dans le KPlayer mobile ont réussi. Pour annuler, restaurer Yumi_Zuki.js depuis ebe28a3 et republier.
+
+### 23 décembre 2026 — Harmonisation locale des fiches
+
+Les 74 fiches, dont Yoi hors catalogue, utilisent les mêmes six rubriques. Le guide techniques/MODOP.js reste hors du site généré. Les légendes et les durées sont préservées. Les corrections HTML portent sur Age Empi Uchi, Kagi Zuki, Manji Uke, Zenkutsu Dachi, Zuki et les commentaires de Mae Empi Uchi, Otoshi Uke et Uchi Uke. Risque de changement de mise en forme ou de nouvelle version en cache. Les deux générations locales et les 19 tests par cible ont réussi. Les huit descriptions et Heian Godan ont été vérifiés en affichage mobile. Aucune publication. Pour annuler, reprendre les fiches dans la sauvegarde locale avant-harmonisation en préservant les éventuelles retouches ultérieures.

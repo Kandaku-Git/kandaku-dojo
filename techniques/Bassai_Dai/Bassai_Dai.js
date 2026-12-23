@@ -1,42 +1,22 @@
-// FICHIER DE CONFIGURATION DE LA TECHNIQUE Bassai Dai
+// Fichier de configuration
 
-// ---------------------------------------------------------------
-// Instructions - Respectez la syntaxe window.VARIABLE = `valeur`;
-// avec les accents graves.
-// ---------------------------------------------------------------
-
-// 1. Extension des images (Optionnel)
+// 1. Extension des images
 window.EXTENSION = `.webp`;
 
-// 2. Nombre d'images (Obligatoire)
-// Nombre total de photos dans le dossier (Bassai_Dai_1 ... Bassai_Dai_60)
+// 2. Nombre d'images
 window.COUNT = 60;
 
-// 3. Description (Optionnel)
-// Texte affiché dans la bulle d’information (bouton "i")
+// 3. Description
 window.DESCRIPTION = `<b>Bassai Dai</b> est un kata avancé d’origine <b>Shuri-te</b>, dont le nom est généralement compris comme « briser » ou « pénétrer la forteresse », image d’une action résolue pour traverser une défense solide.<br><br>
 Il se distingue par des techniques puissantes, des changements de direction marqués et un travail important sur la stabilité, la vitesse et le rythme, ce qui en fait un kata essentiel dans la progression du karatéka.`;
 
-// 4. Arrière-plan (Optionnel)
-// Valeurs possibles : 1 (Blanc), 0 (Noir/transparent), codeHexa, "url(image.jpg)"
-// Défaut : 1
+// 4. Arrière-plan
 window.BACKGROUND = 1;
 
-// 5. Durée par défaut (Optionnel)
-// Temps en millisecondes par image si non spécifié dans DONNEES
-// Défaut : 800
-window.SLIDEDURATION = 800;
+// 5. Durée par défaut
+window.SLIDE_DURATION = 700;
 
-// 6. Données Techniques : Texte et Temps
-// ---------------------------------------------------------------
-// Syntaxe des lignes :
-//   NomImageL1 `Texte Ligne 1`   (Bleu)
-//   NomImageL2 `Texte Ligne 2`   (Vert)
-//   NomImageTIME Temps en ms (facultatif, surcharge SLIDEDURATION)
-//
-// FIXE_L1 / FIXE_L2 (facultatifs) : texte commun à toutes les images.
-// ---------------------------------------------------------------
-
+// 6. Données techniques et temps
 window.DONNEES = `
 Bassai_Dai_1_L1 Yoi
 Bassai_Dai_1_L2 <Hachiji Dachi>

@@ -1,29 +1,24 @@
-// FICHIER DE CONFIGURATION DE LA TECHNIQUE Heian Shodan
+// Fichier de configuration
 
-// ---------------------------------------------------------------
-// Instructions - Respectez la syntaxe window.VARIABLE = `valeur`;
-// avec les accents graves.
-// ---------------------------------------------------------------
-
-// 1. Extension des images (Optionnel)
+// 1. Extension des images
 window.EXTENSION = `.webp`;
 
-// 2. Nombre d'images (Obligatoire)
+// 2. Nombre d'images
 window.COUNT = 23;
 
-// 3. Description (Optionnel)
+// 3. Description
 window.DESCRIPTION = `<b>Heian Shodan</b> (平安初段), traduit par « paix et tranquillité, premier niveau », tire son origine des katas Pinan créés par le maître okinawais Anko Itosu au début du XXe siècle pour enseigner le karaté aux écoliers.<br><br>
 Funakoshi Gichin, en introduisant le karaté au Japon dans les années 1920, les renomma Heian pour mieux les adapter à la langue japonaise et les rendre accessibles.<br>
 À l'origine, Heian Nidan précéderait Heian Shodan dans la séquence, mais Funakoshi inversa leur ordre dans les années 1930, jugeant Shodan plus simple pour les débutants.<br>
 Ce kata de 21 mouvements met l'accent sur des enchaînements clairs avec <b>Gedan Barai</b>, <b>Oi Zuki</b>, <b>Jodan Age Uke</b> et <b>Shuto Uke</b>, en positions <b>Zenkutsu Dachi</b> et <b>Kokutsu Dachi</b>.`;
 
-// 4. Arrière-plan (Optionnel)
+// 4. Arrière-plan
 window.BACKGROUND = 1;
 
-// 5. Durée par défaut (Optionnel)
-window.SLIDEDURATION = 800;
+// 5. Durée par défaut
+window.SLIDE_DURATION = 700;
 
-// 6. Données Techniques : Texte et Temps
+// 6. Données techniques et temps
 window.DONNEES = `
 Heian_Shodan_1_L1 Yoi
 Heian_Shodan_1_L2 <Hachiji Dachi>

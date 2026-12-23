@@ -1,16 +1,12 @@
-﻿/**
+﻿// Fichier de configuration
 
-* FICHIER DE CONFIGURATION DE LA TECHNIQUE : Neko Ashi Dachi
-
-*/
-
-// --- 1. Extension des images ---
+// 1. Extension des images
 window.EXTENSION = `.webp`;
 
-// --- 2. Nombre d'images ---
-window.COUNT = `1`;
+// 2. Nombre d'images
+window.COUNT = 1;
 
-// --- 3. Description ---
+// 3. Description
 window.DESCRIPTION = `
 . La jambe arrière fortement fléchie
 <br>
@@ -28,7 +24,13 @@ window.DESCRIPTION = `
 . Il doit être aisé de donner un coup de pied avant
 `;
 
-// --- 4. Données Techniques ---
+// 4. Arrière-plan
+window.BACKGROUND = 1;
+
+// 5. Durée par défaut
+window.SLIDE_DURATION = 700;
+
+// 6. Données techniques et temps
 window.DONNEES = `
 FIXE_L1 Dachi
 FIXE_L2 "Technique de position"

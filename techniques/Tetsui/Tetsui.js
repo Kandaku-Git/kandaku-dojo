@@ -1,16 +1,12 @@
-﻿/**
+﻿// Fichier de configuration
 
-* FICHIER DE CONFIGURATION DE LA TECHNIQUE : Tetsui
-
-*/
-
-// --- 1. Extension des images ---
+// 1. Extension des images
 window.EXTENSION = `.webp`;
 
-// --- 2. Nombre d'images ---
-window.COUNT = `1`;
+// 2. Nombre d'images
+window.COUNT = 1;
 
-// --- 3. Description ---
+// 3. Description
 window.DESCRIPTION = `
 <center><b>... Partie rouge ...</b></center>
 <br>
@@ -27,10 +23,16 @@ La main va vers le point d'impact sans que le poignet soit 'cassé'
 <br>
 <b> Résultat : </b>
 <br>
-La partie rouge permet alors de bloquer (Uke) ou de frapper (Uchi)
+La partie rouge permet alors de bloquer (Uke) ou de frapper (Uchi) 
 `;
 
-// --- 4. Données Techniques ---
+// 4. Arrière-plan
+window.BACKGROUND = 1;
+
+// 5. Durée par défaut
+window.SLIDE_DURATION = 700;
+
+// 6. Données techniques et temps
 window.DONNEES = `
 FIXE_L1 Zuki Waza
 FIXE_L2 "Technique de poing"

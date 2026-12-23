@@ -1,26 +1,21 @@
-﻿// FICHIER DE CONFIGURATION DE LA TECHNIQUE Tekki Shodan
+﻿// Fichier de configuration
 
-// ---------------------------------------------------------------
-// Instructions - Respectez la syntaxe window.VARIABLE = `valeur`;
-// avec les accents graves.
-// ---------------------------------------------------------------
-
-// 1. Extension des images (Optionnel)
+// 1. Extension des images
 window.EXTENSION = `.webp`;
 
-// 2. Nombre d'images (Obligatoire)
+// 2. Nombre d'images
 window.COUNT = 39;
 
-// 3. Description (Optionnel)
+// 3. Description
 window.DESCRIPTION = `<b>Tekki Shodan</b> est le premier des trois katas de la série <b>Tekki</b>, dont le nom signifie « cavalier de fer », en référence à la solidité de la position du cavalier (Kiba Dachi), caractéristique de cette série.<br><br>SIl se distingue par des déplacements exclusivement latéraux sur une même ligne, des techniques courtes et puissantes et des mouvements de jambes caractéristiques. Son étude développe l’enracinement, la mobilité des hanches et la capacité à générer de la puissance à courte distance, tout en conservant une grande stabilité.`;
 
-// 4. Arrière-plan (Optionnel)
+// 4. Arrière-plan
 window.BACKGROUND = 1;
 
-// 5. Durée par défaut (Optionnel)
-window.SLIDEDURATION = 800;
+// 5. Durée par défaut
+window.SLIDE_DURATION = 700;
 
-// 6. Données Techniques : Texte et Temps
+// 6. Données techniques et temps
 window.DONNEES = `
 Tekki_Shodan_1_L1 Yoi "Tekki Shodan"
 Tekki_Shodan_1_L2 <Heisoku Dachi>

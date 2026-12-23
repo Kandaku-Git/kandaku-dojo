@@ -1,16 +1,12 @@
-﻿/**
+﻿// Fichier de configuration
 
-* FICHIER DE CONFIGURATION DE LA TECHNIQUE : Jodan Age Uke
-
-*/
-
-// --- 1. Extension des images ---
+// 1. Extension des images
 window.EXTENSION = `.webp`;
 
-// --- 2. Nombre d'images ---
-window.COUNT = `4`;
+// 2. Nombre d'images
+window.COUNT = 4;
 
-// --- 3. Description ---
+// 3. Description
 window.DESCRIPTION = `
 <b> Armer :</b>
 <br>
@@ -42,7 +38,13 @@ window.DESCRIPTION = `
 En fin de course, l'avant-bras doit être au dessus du champ visuel
 `;
 
-// --- 4. Données Techniques ---
+// 4. Arrière-plan
+window.BACKGROUND = 1;
+
+// 5. Durée par défaut
+window.SLIDE_DURATION = 700;
+
+// 6. Données techniques et temps
 window.DONNEES = `
 FIXE_L1 Uke Waza
 FIXE_L2 "Technique de défense"

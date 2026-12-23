@@ -1,16 +1,12 @@
-﻿/**
+﻿// Fichier de configuration
 
-* FICHIER DE CONFIGURATION DE LA TECHNIQUE : Yama Zuki
-
-*/
-
-// --- 1. Extension des images ---
+// 1. Extension des images
 window.EXTENSION = `.webp`;
 
-// --- 2. Nombre d'images ---
-window.COUNT = `1`;
+// 2. Nombre d'images
+window.COUNT = 1;
 
-// --- 3. Description ---
+// 3. Description
 window.DESCRIPTION = `
 <center><b>Coup de poing de la montagne</b></center>
 <br>
@@ -32,7 +28,13 @@ Les deux poings sont au niveau de la hanche
 Un Morote Zuki a donc été porté (coups de poing doubles simultanés) 
 `;
 
-// --- 4. Données Techniques ---
+// 4. Arrière-plan
+window.BACKGROUND = 1;
+
+// 5. Durée par défaut
+window.SLIDE_DURATION = 700;
+
+// 6. Données techniques et temps
 window.DONNEES = `
 FIXE_L1 Zuki Waza
 FIXE_L2 "Technique de poing"
