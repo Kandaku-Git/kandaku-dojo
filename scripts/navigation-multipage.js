@@ -52,3 +52,54 @@ if (location.pathname === "/") {
   followLegacyFragment();
   window.addEventListener("hashchange", followLegacyFragment);
 }
+
+// Aller-retour catalogue → KPlayer → maison, dans le même onglet.
+// Plusieurs lignes (Age Zuki, Oi Zuki…) peuvent ouvrir la même fiche.
+(() => {
+  const key = "kandaku:retour-catalogue";
+  const list = document.querySelector(".techniques-list-lines");
+  const frame = list?.closest(".main-content");
+  const player = document.querySelector("#mon-conteneur[data-technique-id]");
+  const plainClick = event => event.button === 0 && !event.ctrlKey && !event.metaKey &&
+    !event.shiftKey && !event.altKey;
+  let saved;
+  try {
+    saved = JSON.parse(sessionStorage.getItem(key));
+    sessionStorage.removeItem(key);
+  } catch { return; } // Le stockage peut être désactivé.
+
+  function save(position) {
+    try { sessionStorage.setItem(key, JSON.stringify(position)); }
+    catch { /* Le lien reste utilisable même sans stockage. */ }
+  }
+
+  if (frame) {
+    const links = Array.from(list.querySelectorAll("a.technique-line"));
+    // La barre des trois points est ajoutée après le chargement de la liste.
+    const offset = link => (link.closest(".offline-row") || link).getBoundingClientRect().top
+      - frame.getBoundingClientRect().top;
+    const link = links[saved?.index];
+    if (saved?.returning && link && saved.category === location.pathname &&
+        link.pathname === saved.fiche && Number.isFinite(saved.top)) {
+      // Si l'écran a changé de taille, garder la ligne dans la zone visible.
+      const top = Math.max(0, Math.min(saved.top, frame.clientHeight - link.offsetHeight));
+      frame.scrollTop += offset(link) - top;
+    }
+
+    list.addEventListener("click", event => {
+      if (!plainClick(event)) return;
+      const clicked = event.target.closest("a.technique-line, a.offline-reading");
+      if (!clicked || clicked.target === "_blank") return;
+      const row = clicked.closest(".offline-row")?.querySelector("a.technique-line") || clicked;
+      save({ category: location.pathname, fiche: row.pathname, index: links.indexOf(row), top: offset(row) });
+    }, true);
+  } else if (player && saved?.fiche === location.pathname && !saved.returning) {
+    // Le lecteur recrée le bouton lorsqu'on ouvre une technique depuis un kata.
+    player.addEventListener("click", event => {
+      const home = event.target.closest("#diaporama-home");
+      if (plainClick(event) && home?.pathname === saved.category) {
+        save({ ...saved, returning: true });
+      }
+    });
+  }
+})();

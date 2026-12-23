@@ -808,3 +808,7 @@ Suppression du saut de ligne imposé après (zuki). Le titre peut revenir à la 
 ### 23 décembre 2026 — Harmonisation locale des fiches
 
 Les 74 fiches, dont Yoi hors catalogue, utilisent les mêmes six rubriques. Le guide techniques/MODOP.js reste hors du site généré. Les légendes et les durées sont préservées. Les corrections HTML portent sur Age Empi Uchi, Kagi Zuki, Manji Uke, Zenkutsu Dachi, Zuki et les commentaires de Mae Empi Uchi, Otoshi Uke et Uchi Uke. Risque de changement de mise en forme ou de nouvelle version en cache. Les deux générations locales et les 19 tests par cible ont réussi. Les huit descriptions et Heian Godan ont été vérifiés en affichage mobile. Aucune publication. Pour annuler, reprendre les fiches dans la sauvegarde locale avant-harmonisation en préservant les éventuelles retouches ultérieures.
+
+### 23 décembre 2026 — Retour à la ligne du catalogue
+
+La maison du KPlayer restaure la hauteur de la ligne choisie dans la catégorie, avec un repère temporaire en sessionStorage propre à l’onglet. Les URL restent identiques. En accès direct, si le stockage est bloqué ou si la ligne a changé, le lien habituel continue de fonctionner. Vérification locale sur trois tailles d’écran pour Oi Zuki, Yumi Zuki, Tekki Shodan et Uraken Uke, avec contrôle du menu de lecture, des renvois et des liens directs. Les 19 tests passent en configuration production. Pour annuler, restaurer scripts/navigation-multipage.js depuis 9484614 et reconstruire le site.
