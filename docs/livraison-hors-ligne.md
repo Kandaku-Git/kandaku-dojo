@@ -1,4 +1,22 @@
-# Première publication du hors ligne
+# Livraison des fiches hors ligne
+
+## Contrôles pour les prochaines versions
+
+1. Vérifier les branches et identifier le commit à qualifier. Conserver la référence du dernier déploiement sain. Les domaines Dev et Production ont des stockages distincts.
+2. Dans une copie isolée hors de kDrive, suivre le [README](../README.md) pour générer et tester les deux configurations dans des sorties neuves. Comparer les résultats du KPlayer et du sitemap aux [repères du catalogue](migration-multipage.md). Contrôler les empreintes des WebP et les renvois de Gojushio Sho vers Keito et Seiryuto.
+3. Après accord pour Dev, vérifier la Preview Vercel avec un accès autorisé. Tester les [parcours hors ligne](hors-ligne-pilote.md), le tri, la reprise et « Tout enregistrer ». Le lot complet doit couvrir chaque technique et chaque kata détaillé. Vérifier la réouverture hors réseau et le retour en ligne.
+4. Après accord distinct pour la production, vérifier le commit sur `main` et laisser Vercel générer la sortie de production. Une Preview contient `noindex`. Contrôler le domaine, le [référencement](referencement.md) et le [cache des ressources](cache-techniques.md).
+5. Vérifier que `/kandaku-hors-ligne-sw.js` et `/_hors-ligne/manifeste.json` répondent en HTTP 200 avec les types JavaScript et JSON attendus et `Cache-Control: no-cache, must-revalidate`. Vérifier que les enregistrements antérieurs restent lisibles sur la même origine avec un profil de test.
+
+## Retour arrière
+
+Identifier la dernière version saine et vérifier sa compatibilité avec les copies enregistrées avant tout retour autorisé. Le secours décrit dans l’archive concerne le retour à une version dépourvue de service worker. Le [script de préparation](../scripts/prepare-repli.cjs) refuse une source qui contient déjà le système hors ligne. Préserver les caches des visiteurs.
+
+---
+
+# Archives — Première publication du hors ligne
+
+Les procédures, références et résultats qui suivent concernent la première livraison du 13 décembre 2026. Pour les prochaines versions, utiliser les contrôles en tête de ce document.
 
 ## État qualifié le 13 décembre 2026
 

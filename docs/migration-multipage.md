@@ -1,6 +1,27 @@
 # Migration multipage
 
-## Références actuelles
+## Repères du catalogue local au 23 décembre 2026
+
+| Élément | Effectif | Source de contrôle |
+|---|---:|---|
+| Fiches | 73 | 65 techniques et 8 katas distincts dans [le catalogue](../scripts/techniques.js) |
+| Illustrations des fiches | 443 WebP | [Inventaire et empreintes](illustrations-dev.csv) |
+| Renvois du KPlayer | 564 vers 47 cibles | [Lecture des légendes](../scripts/kplayer-references.cjs) |
+| URL publiques attendues | 90 | 73 fiches, 6 catégories, 2 récits et 9 pages fixes |
+
+Après une évolution du catalogue, recalculer les effectifs et vérifier les [tests du sitemap](../scripts/build-target.test.cjs) et les guides concernés. Les pages techniques hors ligne sont exclues du décompte public.
+
+## Procédure actuelle
+
+- Conserver les sources dans `Kandaku Dojo` et les travaux préparatoires dans le dossier voisin `Kandaku Dojo - Travail`. Pour les tests, suivre le [README](../README.md) dans une copie isolée hors de kDrive.
+- Vérifier les références de `Kandaku-Git/kandaku-dojo` avant toute publication. La Preview Vercel sur `dev` et la production sur `main` nécessitent chacune un accord explicite.
+- Consulter les contrôles du [hors-ligne](livraison-hors-ligne.md), du [cache](cache-techniques.md) et du [référencement](referencement.md).
+
+## Historique de la migration
+
+Les références, commandes, nombres de pages et résultats ci-dessous correspondent aux étapes successives du projet. Les mentions de OnePage, de la branche `refonte` et de GitHub Pages décrivent les anciennes configurations.
+
+### Références de la phase de refonte
 
 - Dépôt GitHub : Kandaku-Git/kandaku-dojo.
 - Base historique de refonte : 116508e02f195a4ec2ef3d0ebffee7a7cdc8dfe2.
@@ -13,7 +34,7 @@
 Le clone est dans `C:\workspace\kandaku-dojo`, hors kDrive. Le dossier kDrive
 reste la réserve des variantes, archives et illustrations en cours.
 
-## Procédure locale
+## Procédure locale historique de la refonte
 
 Le clone a été créé avec `git clone https://github.com/Kandaku-Git/kandaku-dojo.git C:\workspace\kandaku-dojo`,
 puis `git switch -c refonte 116508e02f195a4ec2ef3d0ebffee7a7cdc8dfe2` dans le clone.
@@ -755,3 +776,15 @@ Dans « Gestion des enregistrements », chaque catégorie affiche les fiches par
 Les deux builds locaux, Preview et production, passent les 19 tests et le contrôle KPlayer. Dans Chromium à 390 et 1 280 px, vérifier les trois catégories en ligne et hors connexion, la suppression suivie d’un nouvel enregistrement, le retour du lecteur et « Tout enregistrer » (65 techniques et 8 katas détaillés). Cas reproduit avant et après mise à jour du service worker avec les mêmes copies de Zuki, Tate Nukite, Shuto Uchi et Awase Zuki. Après mise à jour, Awase Zuki apparaît en premier et Zuki en dernier.
 
 Une page déjà ouverte peut conserver l’ancien script. La recharger en ligne pour actualiser l’affichage. Pour revenir à l’ordre précédent, inverser ce commit et republier sans supprimer les enregistrements.
+
+### Consignes locales pour les assistants dans kDrive
+
+Mise à jour de `AGENTS.md` pour séparer les sources et les archives, éviter de cibler une branche disparue et distinguer les autorisations Dev et production. Vérification des branches distantes, des chemins cités et des versions de Node.js et d’Eleventy dans le projet. Aucun changement du site ni déploiement. Pour annuler cette révision locale, restaurer uniquement `AGENTS.md` depuis le commit `b655634d24ba9cd5d49d911d3c28de4e54b299db` et retirer cette entrée. L’ancienne consigne de branche sera alors obsolète.
+
+### Mise à jour du README dans kDrive
+
+Le guide distingue les sources, les archives et la copie de test. Il décrit les cibles Vercel et les contrôles du hors-ligne pour éviter de confondre le serveur local par défaut avec une Preview. Les liens locaux et les deux configurations de génération ont été vérifiés. Aucun changement du code du site. Pour revenir au guide précédent, restaurer uniquement le README depuis le commit `b655634d24ba9cd5d49d911d3c28de4e54b299db` et retirer cette entrée.
+
+### 23 décembre 2026 — Actualisation des guides techniques dans kDrive
+
+Les consignes actuelles sont séparées des anciennes procédures pour éviter de qualifier le site avec des chiffres périmés. Le journal, les résultats du pilote et la procédure initiale de livraison et de repli sont conservés. Contrôles effectués sur le catalogue, les renvois, les ressources versionnées, les règles d’indexation et les liens locaux. Aucune nouvelle génération ni publication. Pour revenir en arrière, restaurer uniquement les cinq guides Markdown de cette révision depuis leur version kDrive précédente en préservant les entrées locales antérieures et le CSV.
