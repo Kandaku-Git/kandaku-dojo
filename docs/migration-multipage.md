@@ -800,3 +800,7 @@ Yumi Zuki passe de Dachi à Zuki Waza, après Yama Zuki. La fiche conserve son a
 ### 23 décembre 2026 — Fiche Yumi Zuki
 
 La description du coup de poing de l’arc remplace celle de la posture. Les deux légendes ciblent Yumi_Zuki_1 pour éviter un affichage vide. Générations Preview et production, contrôle KPlayer et 19 tests réussis par cible. En affichage mobile, vérification des légendes et de l’ouverture puis de la fermeture du descriptif. Pour revenir en arrière, restaurer techniques/Yumi_Zuki/Yumi_Zuki.js depuis a869a1b et republier.
+
+### 23 décembre 2026 — Titre de Yumi Zuki
+
+Suppression du saut de ligne imposé après (zuki). Le titre peut revenir à la ligne sur un écran étroit. Les deux générations, les 19 tests par cible et la consultation du descriptif dans le KPlayer mobile ont réussi. Pour annuler, restaurer Yumi_Zuki.js depuis ebe28a3 et republier.

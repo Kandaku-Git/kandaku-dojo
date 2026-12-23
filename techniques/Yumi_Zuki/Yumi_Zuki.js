@@ -12,7 +12,7 @@ window.COUNT = `1`;
 
 // --- 3. Description ---
 window.DESCRIPTION = `
-<center><b>Coup-de-poing</b> (zuki) <br><b>de l'arc</b> (Yumi)</center>
+<center><b>Coup-de-poing</b> (zuki) <b>de l'arc</b> (Yumi)</center>
 <br>
 <br>
 Cette technique combine :<br>
