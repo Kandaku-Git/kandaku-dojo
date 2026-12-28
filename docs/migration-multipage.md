@@ -832,3 +832,7 @@ Le délai de retour du KPlayer passe à 500 ms. Les 19 tests Preview et les 16 p
 ### 23 décembre 2026 — Dégradé rouge au retour du KPlayer
 
 La ligne retrouvée prend pendant 500 ms un dégradé rouge à 135 degrés, avec le même centre sombre que les lignes vertes et bleues. Le contour a été retiré. Contrôle du retour à la couleur initiale, y compris au retour de fiches locales, sur 17 parcours. Les 19 tests Preview passent. En cas de contraste insuffisant, restaurer le style de retour de c784241 dans scripts/styles.css.
+
+### 28 décembre 2026 — Heian Yondan
+
+Les WebP 9 à 14 reprennent les fichiers locaux sans réencodage. Le référentiel conserve les données d’origine et actualise les poids et empreintes SHA-256. Les 37 images ont été vérifiées. Les six nouvelles illustrations sont transparentes, en 350 × 350 pixels, avec une seule trame. La génération Preview, le contrôle KPlayer et les 19 tests passent. Dans Chrome, la navigation jusqu’à la vue 14 confirme le chargement des six images. Une fiche enregistrée hors ligne peut conserver les anciennes vues jusqu’à son renouvellement. Pour revenir en arrière, restaurer les six WebP et les lignes du référentiel depuis 9281339, puis reconstruire le site.
